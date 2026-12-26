@@ -17,15 +17,13 @@ test("the home page is English at / and Vietnamese at /vi", async ({
 test("no English section heading or label is left on /vi", async ({ page }) => {
   const read = async (path: string) => {
     await page.goto(path);
-    return page
-      .locator("h2, .section-label, nav a, header button, h3")
-      .allInnerTexts();
+    return page.locator("h2, nav a, header button, h3").allInnerTexts();
   };
   const english = await read("/");
   const vietnamese = new Set(await read("/vi"));
   // Names stay the same in both languages: people, products, "CV", "GitHub".
   const names =
-    /^(Jade|CV|GitHub|Email|Ops Platform|Mau Heritage Hub|Kwook-career|Dinh Ngoc Edu|saasmath|Browser tools|Face recognition in the browser|Nguyễn .*|AI visor|Firmware hub|Tiếng Việt|English|.*\.dev)$/;
+    /^(Jade|CV|GitHub|Email|Ops Platform|Mau Heritage Hub|Kwook-career|Dinh Ngoc Edu|saasmath|Browser tools|Face recognition in the browser|Nguyễn .*|Auto Trading Terminal|Live Game Engine|AI Visor|Voice Studio|Cloud AI Engine|Firmware Hub|Tiếng Việt|English|.*\.dev)$/;
   const left = english.filter(
     (t) => t.trim() && vietnamese.has(t) && !names.test(t.trim()),
   );

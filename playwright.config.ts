@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
-const localChromium = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome";
+const localChromium = "/opt/pw-browsers/chromium";
 
 export default defineConfig({
   testDir: "./e2e",
@@ -27,7 +27,11 @@ export default defineConfig({
   webServer: process.env.BASE_URL
     ? undefined
     : {
-        command: "npx astro dev; npx astro dev logs --follow",
+        // The built site, not the dev server: only the build carries the real
+        // security policy, which once refused the gallery's own script.
+        command:
+          "npx astro build && npx astro preview; npx astro preview logs --follow",
+        timeout: 120_000,
         url: "http://localhost:4321",
         reuseExistingServer: !process.env.CI,
       },

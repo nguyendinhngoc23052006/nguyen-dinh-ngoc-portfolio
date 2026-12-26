@@ -1,10 +1,10 @@
 ---
 // biome-ignore-all lint/correctness/noUnusedImports: symbols used in the Astro template below the frontmatter fence, which biome cannot see
 // biome-ignore-all lint/correctness/noUnusedVariables: constants used in the Astro template below the frontmatter fence, which biome cannot see
-// A project's screens in use, one slide each: the screen, then what the person
-// does and what then happens. Swipe, the arrow buttons or the arrow keys move
-// between slides; every slide is a plain image and text, so the deck reads in
-// order with no script, in print and in a screen reader.
+// A product's screens in use: one large screen, what is happening on it, and a
+// row of thumbnails. One pair of arrows, the arrow keys, a swipe or a thumbnail
+// move it. Every slide is a plain image and text, so the deck reads in order
+// with no script, in print and in a screen reader.
 import type { Lang } from "../data/portfolio";
 import screens from "../data/screens.json";
 import { decks } from "../data/slides";
@@ -36,131 +36,175 @@ const L = {
 }[lang];
 ---
 
-<section class="deck" aria-roledescription={lang === "vi" ? "trình chiếu" : "carousel"} aria-label={label} data-deck>
-  <p class="deck-note">{d.note[lang]}</p>
-  <div class="deck-track" tabindex="0" aria-label={label}>
-    {d.slides.map((s, i) => (
-      <figure class="deck-slide" role="group" aria-roledescription={lang === "vi" ? "trang" : "slide"} aria-label={`${i + 1} ${L.of} ${total}`}>
-        <a class="deck-frame" href={`/work/${s.image}.webp`} target="_blank" rel="noopener" title={L.full}>
-          <img
-            src={`/work/${s.image}.webp`}
-            width={size[s.image].width}
-            height={size[s.image].height}
-            alt={s.title[lang]}
-            loading={i === 0 ? "eager" : "lazy"}
-            decoding="async"
-          />
-        </a>
-        <figcaption>
-          <p class="deck-count">{i + 1} {L.of} {total}</p>
-          <h3 class="deck-title">{s.title[lang]}</h3>
-          <p class="deck-text">{s.text[lang]}</p>
-        </figcaption>
-      </figure>
-    ))}
+<section class="deck" aria-roledescription={lang === "vi" ? "trình chiếu" : "carousel"} aria-label={label} data-deck data-sep={L.of}>
+  <div class="deck-stage">
+    <div class="deck-track" tabindex="0" aria-label={label}>
+      {d.slides.map((s, i) => (
+        <figure class="deck-slide" role="group" aria-roledescription={lang === "vi" ? "trang" : "slide"} aria-label={`${i + 1} ${L.of} ${total}`}>
+          <a class="deck-frame" href={`/work/${s.image}.webp`} target="_blank" rel="noopener" title={L.full}>
+            <img
+              src={`/work/${s.image}.webp`}
+              width={size[s.image].width}
+              height={size[s.image].height}
+              alt={s.title[lang]}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <figcaption>
+            <h3 class="deck-title">{s.title[lang]}</h3>
+            <p class="deck-text">{s.text[lang]}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    {total > 1 && (
+      <>
+        <button type="button" class="deck-btn deck-prev" data-prev aria-label={L.prev}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <button type="button" class="deck-btn deck-next" data-next aria-label={L.next}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      </>
+    )}
   </div>
   {total > 1 && (
-    <div class="deck-controls">
-      <button type="button" class="deck-btn" data-prev aria-label={L.prev}>←</button>
+    <div class="deck-foot">
       <span class="deck-pos" aria-live="polite" data-pos>1 {L.of} {total}</span>
-      <button type="button" class="deck-btn" data-next aria-label={L.next}>→</button>
+      <div class="deck-thumbs">
+        {d.slides.map((s, i) => (
+          <button type="button" class="deck-thumb" data-to={i} aria-label={s.title[lang]} aria-current={i === 0 ? "true" : undefined}>
+            <img src={`/work/${s.image}.webp`} alt="" width="96" height="60" loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
     </div>
   )}
+  <p class="deck-note">{d.note[lang]}</p>
 </section>
 
 <script>
-  // One handler per deck on the page. The counter and the deck's height follow
-  // the scroll position itself, so a swipe, a button and an arrow key all agree,
-  // and the deck is only as tall as the slide on screen.
+  // The slide on screen is whichever one the track shows most of, so a swipe, a
+  // button, a key and a thumbnail always agree. Nothing is measured at load:
+  // most decks start inside a closed dialog, where every size is zero.
   for (const deck of document.querySelectorAll<HTMLElement>("[data-deck]")) {
     const track = deck.querySelector<HTMLElement>(".deck-track");
-    const pos = deck.querySelector<HTMLElement>("[data-pos]");
     if (!track) continue;
     const slides = [...track.querySelectorAll<HTMLElement>(".deck-slide")];
-    const sep = pos?.textContent?.match(/^\d+ (\S+) \d+$/)?.[1] ?? "of";
+    const pos = deck.querySelector<HTMLElement>("[data-pos]");
+    const thumbs = [...deck.querySelectorAll<HTMLElement>("[data-to]")];
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const left = (i: number) => slides[i].offsetLeft - slides[0].offsetLeft;
     let current = 0;
-    const show = () => {
-      const step = slides.length > 1 ? left(1) : 1;
-      current = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step)));
-      if (pos) pos.textContent = `${current + 1} ${sep} ${slides.length}`;
-      track.style.height = `${slides[current].offsetHeight}px`;
+    const fit = () => {
+      const h = slides[current].offsetHeight;
+      if (h) track.style.height = `${h}px`;
     };
+    const show = (i: number) => {
+      current = i;
+      to = i;
+      if (pos) pos.textContent = `${i + 1} ${deck.dataset.sep} ${slides.length}`;
+      thumbs.forEach((t, n) => {
+        if (n === i) t.setAttribute("aria-current", "true");
+        else t.removeAttribute("aria-current");
+      });
+      const row = thumbs[i]?.parentElement;
+      if (row) row.scrollLeft = thumbs[i].offsetLeft - row.offsetLeft - row.clientWidth / 2 + thumbs[i].clientWidth / 2;
+      fit();
+    };
+    // Where the track is heading, so two quick clicks move two slides.
+    let to = 0;
     const go = (i: number) => {
-      const to = Math.max(0, Math.min(slides.length - 1, i));
-      track.scrollTo({ left: left(to), behavior: still.matches ? "auto" : "smooth" });
+      to = (i + slides.length) % slides.length;
+      track.scrollTo({ left: slides[to].offsetLeft - slides[0].offsetLeft, behavior: still.matches ? "auto" : "smooth" });
     };
-    deck.querySelector("[data-prev]")?.addEventListener("click", () => go(current - 1));
-    deck.querySelector("[data-next]")?.addEventListener("click", () => go(current + 1));
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) show(slides.indexOf(e.target as HTMLElement));
+      },
+      { root: track, rootMargin: "0px -49% 0px -49%" },
+    );
+    const sized = new ResizeObserver(fit);
+    for (const s of slides) {
+      seen.observe(s);
+      sized.observe(s);
+    }
+    deck.querySelector("[data-prev]")?.addEventListener("click", () => go(to - 1));
+    deck.querySelector("[data-next]")?.addEventListener("click", () => go(to + 1));
+    thumbs.forEach((t, i) => { t.addEventListener("click", () => go(i)); });
     track.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      go(to + (e.key === "ArrowRight" ? 1 : -1));
     });
-    let frame = 0;
-    const soon = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(show); };
-    track.addEventListener("scroll", soon, { passive: true });
-    window.addEventListener("resize", soon);
-    for (const img of track.querySelectorAll("img")) img.addEventListener("load", soon);
-    show();
   }
 </script>
 
 <style>
-  .deck { margin-top: 1.5rem; }
-  .deck-note { font-size: 0.8125rem; color: var(--muted-foreground); line-height: 1.5; }
+  .deck { --frame: min(66vh, 40rem); }
+  .deck-stage { position: relative; }
   .deck-track {
-    margin-top: 0.75rem;
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 100%;
     gap: 1rem;
-    overflow-x: auto;
+    align-items: start;
+    overflow: auto hidden;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    align-items: start;
-    overflow-y: hidden;
-    transition: height 0.2s ease;
-    border-radius: 0.25rem;
+    scrollbar-width: none;
+    transition: height 0.25s ease;
+    border-radius: 0.5rem;
   }
-  .deck-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .deck-slide { scroll-snap-align: start; margin: 0; min-width: 0; }
+  .deck-track::-webkit-scrollbar { display: none; }
+  .deck-slide { scroll-snap-align: start; scroll-snap-stop: always; margin: 0; min-width: 0; }
   .deck-frame {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: min(62vh, 560px);
-    background: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 0.25rem;
+    height: var(--frame);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
     overflow: hidden;
     cursor: zoom-in;
   }
   .deck-frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-  .deck-count { margin-top: 0.75rem; font-size: 0.75rem; color: var(--muted-foreground); letter-spacing: 0.04em; }
-  .deck-title { margin-top: 0.25rem; font-weight: 600; font-size: 1.0625rem; line-height: 1.35; }
-  .deck-text { margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.6; }
-  .deck-controls { margin-top: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+  .deck-title { margin-top: 1rem; font-weight: 700; font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.01em; }
+  .deck-text { margin-top: 0.375rem; max-width: 68ch; line-height: 1.6; color: var(--soft); }
   .deck-btn {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    border: 1px solid var(--border);
-    border-radius: 0.25rem;
-    background: var(--card);
-    font-size: 1.125rem;
+    position: absolute;
+    top: calc(var(--frame) / 2 - 1.625rem);
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--hot);
+    color: var(--on-hot);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.28);
+    cursor: pointer;
   }
-  .deck-btn:hover { border-color: var(--accent); }
-  .deck-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .deck-pos { font-size: 0.875rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .deck-btn svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
+  .deck-btn:hover { transform: scale(1.07); }
+  .deck-btn:active { transform: scale(0.96); }
+  .deck-prev { left: 0.75rem; }
+  .deck-next { right: 0.75rem; }
+  .deck-foot { margin-top: 1rem; display: flex; align-items: center; gap: 1rem; }
+  .deck-pos { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .deck-thumbs { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding: 4px; min-width: 0; }
+  .deck-thumbs::-webkit-scrollbar { display: none; }
+  .deck-thumb { flex: none; border-radius: 0.375rem; overflow: hidden; border: 2px solid transparent; opacity: 0.6; cursor: pointer; }
+  .deck-thumb img { width: 5.5rem; height: 3.5rem; object-fit: cover; object-position: top; background: var(--panel); }
+  .deck-thumb:hover { opacity: 1; }
+  .deck-thumb[aria-current] { opacity: 1; border-color: var(--hot); }
+  .deck-note { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--soft); line-height: 1.5; max-width: 80ch; }
   @media (max-width: 640px) {
-    .deck-frame { height: auto; max-height: 70vh; }
-    .deck-frame img { max-height: 70vh; }
+    .deck { --frame: 58vh; }
+    .deck-btn { width: 2.75rem; height: 2.75rem; }
+    .deck-prev { left: 0.375rem; }
+    .deck-next { right: 0.375rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .deck-track { scroll-behavior: auto; transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .deck-track { transition: none; } }
   @media print {
     .deck-track { display: block; overflow: visible; height: auto !important; }
     .deck-slide { break-inside: avoid; margin-bottom: 1rem; }
-    .deck-controls { display: none; }
+    .deck-btn, .deck-foot { display: none; }
   }
 </style>

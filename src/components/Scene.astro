@@ -1,0 +1,28 @@
+---
+// biome-ignore-all lint/correctness/noUnusedVariables: constants used in the Astro template below the frontmatter fence, which biome cannot see
+// One screen where the stone takes a new shape (src/scripts/stone.ts reads
+// data-shape and this section's palette). The words are ordinary page text.
+interface Props {
+  id?: string;
+  shape: string;
+  world: string;
+  status?: string;
+  title: string;
+  name?: string;
+  text: string;
+  more?: { href: string; label: string };
+}
+const { id, shape, world, status, title, name, text, more } = Astro.props;
+---
+
+<section id={id} class={`scene world w-${world}`} data-shape={shape} data-world={world}>
+  <div class="scene-in wrap">
+    <div class="scene-say">
+      {(name || status) && <p class="scene-tag">{name && <b>{name}</b>}{status && <span>{status}</span>}</p>}
+      <h2 class="display" data-words>{title}</h2>
+      <p class="scene-text">{text}</p>
+      <slot />
+      {more && <a class="btn btn-hot" href={more.href} aria-label={name ? `${more.label}: ${name}` : undefined}>{more.label}</a>}
+    </div>
+  </div>
+</section>

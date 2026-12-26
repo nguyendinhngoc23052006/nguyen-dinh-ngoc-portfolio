@@ -1,0 +1,100 @@
+---
+// biome-ignore-all lint/correctness/noUnusedImports: symbols used in the Astro template below the frontmatter fence, which biome cannot see
+// biome-ignore-all lint/correctness/noUnusedVariables: constants used in the Astro template below the frontmatter fence, which biome cannot see
+// Every game on one ring of screens, with the reader standing in the middle.
+// Scrolling turns the ring; dragging spins it. Only screens in front play.
+// With reduced motion, or no script, it is a plain grid.
+import { games } from "../data/flagships";
+---
+
+<div class="arena" data-arena style={`--n:${games.length}`}>
+  <div class="arena-view">
+    <ul class="ring" data-ring>
+      {games.map((g, i) => (
+        <li style={`--i:${i}`}>
+          <video src={`/media/games/${g.id}.mp4`} data-poster={`/media/games/${g.id}.webp`} width="480" height="480" muted loop playsinline preload="none" aria-label={g.name} />
+          <span>{g.name}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  for (const arena of document.querySelectorAll<HTMLElement>("[data-arena]")) {
+    const ring = arena.querySelector<HTMLElement>("[data-ring]");
+    const view = ring?.parentElement;
+    if (!ring || !view) continue;
+    const videos = [...ring.querySelectorAll("video")];
+    const screens = [...ring.querySelectorAll<HTMLElement>("li")];
+    new IntersectionObserver((es, o) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      o.disconnect();
+      for (const v of ring.querySelectorAll("video")) v.poster = v.dataset.poster ?? "";
+    }, { rootMargin: "800px" }).observe(arena);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) continue;
+    arena.classList.add("round");
+    let on = false;
+    let spin = 0;
+    let push = 0;
+    let at = 0;
+    let dragging: number | null = null;
+    view.addEventListener("pointerdown", (e) => { dragging = e.clientX; });
+    for (const end of ["pointerup", "pointercancel"]) window.addEventListener(end, () => { dragging = null; });
+    window.addEventListener("pointermove", (e) => {
+      if (dragging === null) return;
+      push = (dragging - e.clientX) * 0.16;
+      dragging = e.clientX;
+    }, { passive: true });
+    const step = 360 / screens.length;
+    const frame = () => {
+      if (!on) return;
+      const box = arena.getBoundingClientRect();
+      const through = -box.top / Math.max(1, box.height - window.innerHeight);
+      spin += push;
+      push *= 0.92;
+      const goal = through * 330 + spin;
+      at += (goal - at) * 0.12;
+      ring.style.setProperty("--turn", `${at.toFixed(2)}deg`);
+      screens.forEach((s, i) => {
+        let away = Math.abs((i * step - at) % 360);
+        if (away > 180) away = 360 - away;
+        const video = videos[i];
+        s.style.setProperty("--dim", Math.min(0.72, (away / 62) ** 2 * 0.72).toFixed(2));
+        s.style.visibility = away < 84 ? "visible" : "hidden";
+        if (away < 58 && video.paused) video.play().catch(() => {});
+        else if (away >= 58 && !video.paused) video.pause();
+      });
+      requestAnimationFrame(frame);
+    };
+    new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      if (on) requestAnimationFrame(frame);
+      else for (const v of ring.querySelectorAll("video")) v.pause();
+    }).observe(arena);
+  }
+</script>
+
+<style>
+  .ring { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 14rem), 1fr)); gap: 0.75rem; }
+  li { position: relative; overflow: hidden; border-radius: 0.75rem; background: var(--panel); aspect-ratio: 1; }
+  video { width: 100%; height: 100%; object-fit: cover; }
+  span { position: absolute; inset: auto 0 0; padding: 3rem 1.25rem 1rem; font-weight: 700; font-size: 1.125rem; color: #fff; background: linear-gradient(transparent, rgb(20 0 4 / 0.9)); }
+  .round { height: 340vh; margin-inline: calc(50% - 50vw); }
+  .round .arena-view {
+    --size: min(38rem, 72svh, 78vw);
+    /* The ring's radius: each screen as wide as its slice, plus a little air. */
+    --r: calc(var(--size) * var(--n) / 6.05);
+    position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: calc(var(--r) * 0.92);
+    cursor: grab; touch-action: pan-y; user-select: none;
+  }
+  .round .arena-view:active { cursor: grabbing; }
+  .round .ring { display: block; position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--r) * var(--in, 0.56))) rotateX(-3deg) rotateY(var(--turn, 0deg)); }
+  .round li {
+    position: absolute; width: var(--size); height: var(--size); left: calc(var(--size) / -2); top: calc(var(--size) / -2);
+    backface-visibility: hidden; pointer-events: none;
+    transform: rotateY(calc(var(--i) * -360deg / var(--n))) translateZ(calc(var(--r) * -1));
+  }
+  .round li::after { content: ""; position: absolute; inset: 0; background: var(--bg); opacity: var(--dim, 0); }
+  @media (max-width: 760px) { .round .arena-view { --in: 0.78; } }
+</style>

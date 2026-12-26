@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { type Flagship, flagships, games } from "./flagships";
 import metrics from "./metrics.json";
 import * as portfolio from "./portfolio";
 import {
@@ -13,21 +14,15 @@ import {
   cvTitle,
   education,
   experience,
-  heroSubhead,
   home,
   howIShip,
   howIVerify,
   howIWork,
-  inTheWorks,
   languages,
   n,
   navLinks,
   projects,
-  projectsHeading,
-  projectsSubhead,
-  projectsTail,
   shipRules,
-  stats,
   type T,
   traits,
 } from "./portfolio";
@@ -54,7 +49,6 @@ const texts: T[] = [
     ...c.discuss,
     ...(c.model?.layers.flatMap((l) => [l.name, ...l.blocks]) ?? []),
   ]),
-  ...inTheWorks.flatMap((x) => [x.title, x.line]),
   ...projects.map((p) => p.line),
   ...cvSkills.map((s) => s.group),
   ...education.flatMap((e) => [e.degree, e.institution, e.location, e.period]),
@@ -64,12 +58,7 @@ const texts: T[] = [
   ...howIShip.flatMap((x) => x.lines),
   ...shipRules,
   // The home page, in both languages from the same entries.
-  heroSubhead,
   aboutIntro,
-  projectsHeading,
-  projectsSubhead,
-  projectsTail,
-  ...stats.flatMap((s) => [s.number, s.label]),
   ...projects.map((p) => p.desc),
   ...navLinks.map((l) => l.label),
   ...Object.values(home),
@@ -118,6 +107,58 @@ function namesPrivateSetup(text: string): boolean {
         return true;
   return false;
 }
+
+// Every text of a product I built on my own.
+const flagshipTexts = (f: Flagship): T[] => [
+  f.status,
+  f.line,
+  f.cv,
+  f.headline,
+  f.intro,
+  ...f.facts.flatMap((x) => [x.value, x.label]),
+  ...f.story.flatMap((x) => [x.title, x.text]),
+  f.honest,
+];
+const FIGURE = /(?<![\p{L}\d])\d(?:[\d.,]*\d)?(?!\p{L})/gu;
+
+describe("products I built on my own", () => {
+  it("have both languages, and every figure names the file it was read from", () => {
+    for (const f of flagships)
+      for (const x of flagshipTexts(f))
+        for (const text of [x.en, x.vi]) {
+          expect(text.trim(), f.slug).not.toBe("");
+          for (const figure of text.match(FIGURE) ?? [])
+            expect(f.figures[figure], `"${figure}" in: ${text}`).toBeTruthy();
+        }
+  });
+
+  it("list no figure the texts no longer use", () => {
+    for (const f of flagships) {
+      const all = flagshipTexts(f)
+        .flatMap((x) => [x.en, x.vi])
+        .join("\n");
+      const used = new Set(all.match(FIGURE) ?? []);
+      for (const k of Object.keys(f.figures))
+        expect(used.has(k), `${f.slug}: ${k}`).toBe(true);
+    }
+  });
+
+  it("never pass a backtest off as live profit", () => {
+    const trading = flagships.find((f) => f.slug === "auto-trading-terminal");
+    expect(trading?.honest.en).toMatch(/not live profit/);
+    expect(trading?.honest.vi).toMatch(/không phải lợi nhuận thực tế/);
+    expect(trading?.cv.en).toMatch(/backtest/);
+  });
+
+  it("say how many games the wall really shows", () => {
+    const live = flagships.find((f) => f.slug === "live-game-engine");
+    expect(live?.facts[0].value.en).toBe(String(games.length));
+  });
+
+  it("never name the private orchestration setup", () => {
+    expect(namesPrivateSetup(JSON.stringify(flagships))).toBe(false);
+  });
+});
 
 describe("CV content", () => {
   it("has both languages for every text", () => {
