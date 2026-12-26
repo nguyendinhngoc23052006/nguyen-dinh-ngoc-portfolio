@@ -1061,7 +1061,6 @@ export const home = {
   seeBuilt: { en: "See the work", vi: "Xem sản phẩm" },
   cvButton: { en: "Read my CV", vi: "Xem CV" },
   avatarAlt: { en: "Jade, Nguyen Dinh Ngoc", vi: "Jade, Nguyễn Đình Ngọc" },
-  reel: { en: "A look at the products", vi: "Lướt qua các sản phẩm" },
   pause: { en: "Pause", vi: "Tạm dừng" },
   resume: { en: "Play", vi: "Chạy tiếp" },
   workHeading: {

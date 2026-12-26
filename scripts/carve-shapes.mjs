@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Turns two real models into the point clouds the home page's stone is carved
-// into, public/media/shapes.bin:
+// into, public/media/knight.bin and visor.bin:
 //
 //   node scripts/carve-shapes.mjs <knight.glb> <visor.glb>
 //
 //   knight.glb  the Live Game Engine's assets/models/kaykit/Knight.glb (CC0)
 //   visor.glb   public/media/visor.glb
 //
-// Format: for each shape in turn, 48,000 points of four little-endian int16
+// Format: 48,000 points a file, each four little-endian int16
 // (x, y, z, tint) scaled by 1/16000. Points are in random order, so a phone can
 // draw the first part of each shape and still get the whole of it.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -147,9 +147,7 @@ console.log(
   "|",
   out.clips.filter((c) => /1H|Cheer/.test(c)).join(" "),
 );
-writeFileSync(
-  "public/media/shapes.bin",
-  Buffer.concat(out.data.map((d) => Buffer.from(d, "base64"))),
-);
+for (const [i, name] of ["knight", "visor"].entries())
+  writeFileSync(`public/media/${name}.bin`, Buffer.from(out.data[i], "base64"));
 await browser.close();
 await server.close();

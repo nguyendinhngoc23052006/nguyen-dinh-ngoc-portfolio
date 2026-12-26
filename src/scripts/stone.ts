@@ -86,7 +86,7 @@ interface Look {
   hot: T.Color;
 }
 
-export async function start(canvas: HTMLCanvasElement) {
+export function start(canvas: HTMLCanvasElement) {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scenes = [...document.querySelectorAll<HTMLElement>("[data-shape]")];
   if (!scenes.length) return;
@@ -100,7 +100,6 @@ export async function start(canvas: HTMLCanvasElement) {
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.75 : 1.5));
   const names = scenes.map((s) => s.dataset.shape ?? "stone");
-  const shapes = await carve(names, n);
 
   const looks: Look[] = scenes.map((s) => {
     const css = getComputedStyle(s);
@@ -113,8 +112,13 @@ export async function start(canvas: HTMLCanvasElement) {
     };
   });
   const buffers: Record<string, T.BufferAttribute> = {};
-  for (const k of new Set(names))
-    buffers[k] = new T.BufferAttribute(shapes[k], 4);
+  for (const k of new Set(names)) {
+    const points = carve(k, n, (real) => {
+      buffers[k].array.set(real);
+      buffers[k].needsUpdate = true;
+    });
+    buffers[k] = new T.BufferAttribute(points, 4);
+  }
   const rand = new Float32Array(n * 4).map(() => Math.random());
   const geometry = new T.BufferGeometry();
   geometry.setAttribute(
@@ -154,6 +158,7 @@ export async function start(canvas: HTMLCanvasElement) {
   const camera = new T.PerspectiveCamera(32, 1, 0.1, 50);
   camera.position.z = 6;
 
+  let cuts = 0;
   let halfH = 1;
   let halfW = 1;
   const resize = () => {
@@ -165,7 +170,7 @@ export async function start(canvas: HTMLCanvasElement) {
     halfH = Math.tan((16 * Math.PI) / 180) * 6;
     halfW = halfH * camera.aspect;
     uniforms.uSize.value =
-      h * renderer.getPixelRatio() * (small ? 0.03 : 0.0215);
+      h * renderer.getPixelRatio() * (small ? 0.03 : 0.0215) * 1.14 ** cuts;
   };
   window.addEventListener("resize", resize);
   resize();
@@ -210,7 +215,6 @@ export async function start(canvas: HTMLCanvasElement) {
   let time = 0;
   let before = performance.now();
   let slow = 0;
-  let cuts = 0;
   let turn = 0;
   let zoom = 1;
 
@@ -223,11 +227,8 @@ export async function start(canvas: HTMLCanvasElement) {
       cuts++;
       slow = 0;
       geometry.setDrawRange(0, Math.round(n * 0.62 ** cuts));
-      if (cuts === 1) {
-        renderer.setPixelRatio(1);
-        resize();
-      }
-      uniforms.uSize.value *= 1.14;
+      if (cuts === 1) renderer.setPixelRatio(1);
+      resize();
     }
     if (!still) time += dt;
     const target = place();

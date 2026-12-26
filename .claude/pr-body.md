@@ -1,36 +1,36 @@
-Restore `.github/workflows/uptime.yml` (removed in PR #39) and disguise the curl request as a real Chrome navigation so Cloudflare Bot Fight Mode's default-UA fingerprint no longer 403s the probe. PR #39 misread "disguise the bot as an agent" (a browser User-Agent) as "migrate to an external monitoring agent" and deleted the workflow without approval — this reverses that direction and applies the disguise instead.
+Rebuilds the portfolio so a visitor sees everything I have made, and fixes the galleries whose arrows did nothing.
+
+The home page opens on a jade stone made of particles (Ngọc means jade). As the reader scrolls, the same particles become each product: an organisation, real trading results, a game hero, the visor's own CAD model, and a sound wave that moves with the audio.
 
 ## Changes
-- `.github/workflows/uptime.yml` — recreated. Same cron (`*/30 * * * *`), same `PRODUCTION_URL` guard, same `200`-or-fail semantics, same workflow name `Uptime`. The curl call now sends:
-  - `User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36`
-  - `Accept`, `Accept-Language`, `Accept-Encoding`, `Upgrade-Insecure-Requests`, `Sec-Fetch-Site: none`, `Sec-Fetch-Mode: navigate`, `Sec-Fetch-User: ?1`, `Sec-Fetch-Dest: document` — headers a top-level browser navigation would send.
-  - `--compressed` so the `Accept-Encoding` claim is honest.
-  - One retry on HTTP 403 (5s sleep) — a managed BFM challenge occasionally clears on a second hit.
-- Added `permissions: contents: read` at the `health` job (parity with `ci.yml` / `deploy-production.yml`; workflow needs no write scope).
+- **Products:** six I built for myself (Auto Trading Terminal, Live Game Engine, AI Visor, Voice Studio, Cloud AI Engine, Firmware Hub) join the three built at work, each with its own page. The site and the CV keep the two groups apart.
+- **Galleries:** the site's security policy refused the script on the product pages, so only the browser's scrollbar arrows worked. On the home page, one hidden gallery stopped all those after it. There is now one pair of arrows, with thumbnails, swipe and keys.
+- **CV:** new summary, skills and products, in English and Vietnamese, two pages each.
+- **Tests:** the browser tests now run on the built site, since only the build carries the real security policy. They open every gallery and click through it.
+- **New dependency:** three.js, for the particles and the 3D visor. It loads after the words.
 
 ## Honest limits
-UA disguise beats BFM's cheapest fingerprint (the literal `curl/x.y.z` string). BFM also weighs TLS JA3 and source-IP reputation, and GitHub-hosted Azure runners share reputation with a lot of noisy traffic. If 403s recur after this lands, the compliant no-terminal fallback is a **Cloudflare WAF Custom Rule** on the `nguyendinhngoc.dev` zone — expression `http.request.uri.path eq "/health"`, action `Skip → all security features` — set in the CF dashboard. Not bundled here; the ask was the disguise, not the WAF change.
-
-## Verification
-- Workflow syntax: hand-verified against the CI/deploy siblings in `.github/workflows/`.
-- No code, migrations, `src/types`, or Supabase touched — nothing for `lint`/`typecheck`/`test`/`e2e` to exercise on this diff. Those suites remain green on `main`.
-- The workflow's live behavior is only observable on the schedule (or via `workflow_dispatch`) once merged, because it needs the `PRODUCTION_URL` variable and a real production hit through Cloudflare.
+- The trading figures are backtests, and the page says so. Its screens use demo data.
+- Not measured on a real phone or graphics card.
+- Abuse case: the page shows my email and phone, which can be scraped. Both were already public here, and nothing new is exposed.
 
 ## Self-check
 - [x] base = main; exactly one PR
 - [~] no migrations
-- [~] no code changes — nothing for `lint`/`typecheck`/`test`/`e2e` to newly exercise; existing suites unaffected
-- [x] scripts named `lint`, `typecheck`, `test`, `e2e` (unchanged)
-- [~] no Supabase env change; middleware unaffected; no secret in code
-- [~] no irreversible actions; `workflow_dispatch` lets you dry-run manually after merge before trusting the cron
-- [x] no avoidable debt; memory unchanged (no reusable lesson beyond what PR #39 already surfaced)
+- [x] tests/lint/typecheck green; happy AND unhappy paths exercised; e2e green
+- [x] scripts named exactly `lint`, `typecheck`, `test`, `e2e`
+- [x] nothing hardcoded that belongs in config; no secret in code
+- [~] no irreversible actions
+- [x] no avoidable debt; memory updated and pruned
 - [~] no migrations to explain
-- [x] reviewers ran — `.claude/review/security-reviewer.md`, `.claude/review/code-reviewer.md`, `.claude/review/scale-reviewer.md` refreshed this PR (all APPROVE)
-- [x] every subagent dispatched on a model below the orchestrator's — reviewers ran on Haiku (below the session's Opus tier)
+- [x] reviewers ran — `.claude/review/*` verdicts refreshed this PR
+- [x] every subagent dispatched on a model below the orchestrator's
 
 ## For you
-**What changed:** the `Uptime` GitHub Actions workflow is back and now presents itself as a Chrome browser instead of default `curl`, so Cloudflare Bot Fight Mode's cheap UA fingerprint stops 403-ing the `/health` probe.
+**What changed:** a new home page, a page for every product, working galleries and an updated CV.
+**What you do next:** open the preview link on your phone and your computer, then say "merge it into main".
+**How to roll it back:** revert this PR; the old site returns on the next deploy.
 
-**What you do next:** review, then merge. After it lands, open `Actions → Uptime → Run workflow` once to confirm the first real run goes green against production. If it still 403s, tell me and I'll follow up with the CF WAF Skip rule on `/health` (dashboard-only, no code).
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-**How to roll it back:** revert this PR — the workflow file goes away again and the current post-#39 state (no workflow) returns. No other undo needed.
+https://claude.ai/code/session_01SV2i4JYdiVCd1ikQw7EZwW

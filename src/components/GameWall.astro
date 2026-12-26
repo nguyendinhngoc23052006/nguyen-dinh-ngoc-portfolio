@@ -12,7 +12,7 @@ import { games } from "../data/flagships";
     <ul class="ring" data-ring>
       {games.map((g, i) => (
         <li style={`--i:${i}`}>
-          <video src={`/media/games/${g.id}.mp4`} poster={`/media/games/${g.id}.webp`} width="480" height="480" muted loop playsinline preload="none" aria-label={g.name} />
+          <video src={`/media/games/${g.id}.mp4`} data-poster={`/media/games/${g.id}.webp`} width="480" height="480" muted loop playsinline preload="none" aria-label={g.name} />
           <span>{g.name}</span>
         </li>
       ))}
@@ -25,7 +25,13 @@ import { games } from "../data/flagships";
     const ring = arena.querySelector<HTMLElement>("[data-ring]");
     const view = ring?.parentElement;
     if (!ring || !view) continue;
+    const videos = [...ring.querySelectorAll("video")];
     const screens = [...ring.querySelectorAll<HTMLElement>("li")];
+    new IntersectionObserver((es, o) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      o.disconnect();
+      for (const v of ring.querySelectorAll("video")) v.poster = v.dataset.poster ?? "";
+    }, { rootMargin: "800px" }).observe(arena);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) continue;
     arena.classList.add("round");
     let on = false;
@@ -34,7 +40,7 @@ import { games } from "../data/flagships";
     let at = 0;
     let dragging: number | null = null;
     view.addEventListener("pointerdown", (e) => { dragging = e.clientX; });
-    window.addEventListener("pointerup", () => { dragging = null; });
+    for (const end of ["pointerup", "pointercancel"]) window.addEventListener(end, () => { dragging = null; });
     window.addEventListener("pointermove", (e) => {
       if (dragging === null) return;
       push = (dragging - e.clientX) * 0.16;
@@ -53,10 +59,9 @@ import { games } from "../data/flagships";
       screens.forEach((s, i) => {
         let away = Math.abs((i * step - at) % 360);
         if (away > 180) away = 360 - away;
-        const video = s.querySelector("video");
+        const video = videos[i];
         s.style.setProperty("--dim", Math.min(0.72, (away / 62) ** 2 * 0.72).toFixed(2));
         s.style.visibility = away < 84 ? "visible" : "hidden";
-        if (!video) return;
         if (away < 58 && video.paused) video.play().catch(() => {});
         else if (away >= 58 && !video.paused) video.pause();
       });

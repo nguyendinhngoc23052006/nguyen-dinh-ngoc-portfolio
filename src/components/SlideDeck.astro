@@ -98,6 +98,7 @@ const L = {
     };
     const show = (i: number) => {
       current = i;
+      to = i;
       if (pos) pos.textContent = `${i + 1} ${deck.dataset.sep} ${slides.length}`;
       thumbs.forEach((t, n) => {
         if (n === i) t.setAttribute("aria-current", "true");
@@ -107,8 +108,10 @@ const L = {
       if (row) row.scrollLeft = thumbs[i].offsetLeft - row.offsetLeft - row.clientWidth / 2 + thumbs[i].clientWidth / 2;
       fit();
     };
+    // Where the track is heading, so two quick clicks move two slides.
+    let to = 0;
     const go = (i: number) => {
-      const to = (i + slides.length) % slides.length;
+      to = (i + slides.length) % slides.length;
       track.scrollTo({ left: slides[to].offsetLeft - slides[0].offsetLeft, behavior: still.matches ? "auto" : "smooth" });
     };
     const seen = new IntersectionObserver(
@@ -122,13 +125,13 @@ const L = {
       seen.observe(s);
       sized.observe(s);
     }
-    deck.querySelector("[data-prev]")?.addEventListener("click", () => go(current - 1));
-    deck.querySelector("[data-next]")?.addEventListener("click", () => go(current + 1));
+    deck.querySelector("[data-prev]")?.addEventListener("click", () => go(to - 1));
+    deck.querySelector("[data-next]")?.addEventListener("click", () => go(to + 1));
     thumbs.forEach((t, i) => { t.addEventListener("click", () => go(i)); });
     track.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       e.preventDefault();
-      go(current + (e.key === "ArrowRight" ? 1 : -1));
+      go(to + (e.key === "ArrowRight" ? 1 : -1));
     });
   }
 </script>

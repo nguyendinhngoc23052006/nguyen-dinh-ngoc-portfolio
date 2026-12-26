@@ -24,11 +24,13 @@ for (const h of document.querySelectorAll<HTMLElement>("[data-words]")) {
   ).observe(h);
 }
 
-// Clips play only while they are on screen.
+// Clips play only while they are on screen, and not once the reader has
+// paused them. With reduced motion they start paused.
+let paused = still;
 const loops = new IntersectionObserver((es) => {
   for (const e of es) {
     const v = e.target as HTMLVideoElement;
-    if (e.isIntersecting && !still) v.play().catch(() => {});
+    if (e.isIntersecting && !paused) v.play().catch(() => {});
     else v.pause();
   }
 });
@@ -37,13 +39,20 @@ for (const v of document.querySelectorAll<HTMLVideoElement>("[data-loop]"))
 
 const reel = document.querySelector<HTMLElement>("[data-reel]");
 const pause = document.querySelector<HTMLButtonElement>("[data-reel-pause]");
+const label = () => {
+  reel?.classList.toggle("off", paused);
+  if (pause)
+    pause.textContent =
+      (paused ? pause.dataset.play : pause.dataset.stop) ?? "";
+};
 pause?.addEventListener("click", () => {
-  const off = reel?.classList.toggle("off") ?? false;
-  pause.textContent = (off ? pause.dataset.play : pause.dataset.stop) ?? "";
+  paused = !paused;
+  label();
   for (const v of reel?.querySelectorAll("video") ?? [])
-    if (off) v.pause();
+    if (paused) v.pause();
     else v.play().catch(() => {});
 });
+label();
 
 const menu = document.querySelector<HTMLElement>("[data-menu]");
 menu?.addEventListener("click", (e) => {

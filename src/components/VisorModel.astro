@@ -62,6 +62,7 @@ const L = {
     const scene = new T.Scene();
     const env = new T.PMREMGenerator(renderer);
     scene.environment = env.fromScene(new RoomEnvironment(), 0.03).texture;
+    env.dispose();
     const key = new T.DirectionalLight(0xffffff, 2.4);
     key.position.set(-260, 420, -300);
     scene.add(key);
@@ -77,7 +78,7 @@ const L = {
     cad.add(hinge);
     scene.add(cad);
     const middle = new T.Vector3(0, 30, 45);
-    const parts: { o: import("three").Object3D; out: import("three").Vector3 }[] = [];
+    const parts: { o: import("three").Object3D; home: import("three").Vector3; out: import("three").Vector3 }[] = [];
     model.updateMatrixWorld(true);
     for (const o of [...model.children]) {
       const c = new T.Box3().setFromObject(o).getCenter(new T.Vector3());
@@ -87,7 +88,7 @@ const L = {
       if (o.name === "display_unit") out.set(0, 0, -78);
       if (o.name === "display_cover") out.set(0, 20, -125);
       (front ? inner : cad).add(o);
-      parts.push({ o, out });
+      parts.push({ o, home: o.position.clone(), out });
     }
 
     const camera = new T.PerspectiveCamera(30, 1, 10, 4000);
@@ -128,7 +129,7 @@ const L = {
       hinge.rotation.x = f * OPEN;
       // Taken apart it is half as big again, so it steps back.
       cad.scale.setScalar(1 - a * 0.34);
-      for (const p of parts) p.o.position.copy(p.out).multiplyScalar(a);
+      for (const p of parts) p.o.position.copy(p.home).addScaledVector(p.out, a);
       controls.update();
       renderer.render(scene, camera);
     };
@@ -148,7 +149,7 @@ const L = {
   .vm-stage { position: relative; height: clamp(22rem, 64vh, 44rem); cursor: grab; }
   .vm-stage:active { cursor: grabbing; }
   .vm-stage img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-  .live .vm-stage img { visibility: hidden; }
+  .live .vm-stage img { opacity: 0; }
   .vm-stage :global(canvas) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
   .vm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; font-weight: 600; }
   .vm-bar label { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; flex: 1 1 15rem; max-width: 24rem; white-space: nowrap; }

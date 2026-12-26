@@ -75,6 +75,11 @@ test("every project's screens open, move with one pair of arrows and a thumbnail
     // The arrows wrap round, so neither one is ever a dead button.
     await pop.locator("[data-next]").click();
     await expect(pos, `${id}`).toHaveText(`1 of ${total}`);
+    // Two quick clicks move two slides, where there are two to move.
+    if (total > 2) {
+      await pop.locator("[data-next]").dblclick();
+      await expect(pos, `${id}`).toHaveText(`3 of ${total}`);
+    }
     // No second set of arrows: the track's own scrollbar is hidden.
     expect(
       await pop

@@ -1,14 +1,10 @@
-# Scale Review — restore uptime.yml with browser UA disguise
+# Scale Review — portfolio overhaul
 
-**Date:** 2026-07-28
-**Branch:** `claude/portfolio-pr39-bot-disguise-9t0046`
-**Scope:** `.github/workflows/uptime.yml` (added — PR #39 removed it from `main`)
+**Date:** 2026-12-26
+**Branch:** `claude/peaceful-maxwell-zbsyo7`
 
-**Verdict:** APPROVE.
+**Verdict:** APPROVE after fixes. No blockers. Reviewed from code and file sizes, not on a real device.
 
-No scale findings.
-
-- Cron `*/30 * * * *` — GitHub Actions schedules cannot overlap themselves at this cadence in practice.
-- Retry: single 5s sleep + one extra request on 403. Bounded, cheap, non-recursive.
-- HTTP GET to `/health` — idempotent by definition.
-- No queries, no writes, no data access, no pagination/index concerns.
+- Applied: the stone draws before the two sampled shapes arrive, and a phone stops reading them early; game stills load near their section; reel images are lazy; the visor model went from 2.1 MB to 0.5 MB.
+- Left as is: the reel uses the full screenshots (up to 129 KB each), and the shapes are generated in one go at start.
+- Loops stop when their section is off screen or the tab is hidden; a slow device draws fewer grains.

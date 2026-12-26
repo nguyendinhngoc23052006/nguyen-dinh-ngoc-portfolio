@@ -1,9 +1,6 @@
 html {
   scroll-behavior: smooth;
 }
-body {
-  overflow-x: clip;
-}
 #stone {
   position: fixed;
   top: 0;
@@ -913,7 +910,7 @@ dl.skills {
   .reel {
     overflow-x: auto;
   }
-  .reel ul[aria-hidden] {
+  .reel .copy {
     display: none;
   }
   .scene {
@@ -923,4 +920,7 @@ dl.skills {
   .framed {
     transform: none;
   }
+}
+.system :focus-visible {
+  outline-color: #fff;
 }

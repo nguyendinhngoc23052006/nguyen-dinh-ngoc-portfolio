@@ -97,7 +97,11 @@ const L = {
         requestAnimationFrame(tick);
       };
       audio.addEventListener("ended", stop);
-      listen(audio).then(() => audio.play()).then(tick, stop);
+      // Another row, or this one again, may be pressed before the sound starts.
+      const mine = () => playing?.audio === audio;
+      listen(audio)
+        .then(() => (mine() ? audio.play() : undefined))
+        .then(tick, () => { if (mine()) stop(); });
     });
 </script>
 

@@ -233,17 +233,18 @@ const lines = (x: T) => t(x).split("\n");
       </section>
 
       <section class="reel-band world w-jade solid">
-        <div class="reel" role="group" aria-label={t(home.reel)} data-reel>
+        {/* A moving copy of the index below, for the mouse; keyboards and screen readers use the index. */}
+        <div class="reel" aria-hidden="true" data-reel>
           <div class="reel-row">
             {[false, true].map((copy) => (
-              <ul aria-hidden={copy ? "true" : undefined}>
+              <ul class:list={[copy && "copy"]}>
                 {reel.map((r) => (
                   <li class:list={[r.wide && "wide"]}>
-                    <a href={r.href} tabindex={copy ? -1 : undefined}>
+                    <a href={r.href} tabindex="-1">
                       {r.video ? (
                         <video src={`/media/games/${r.video}.mp4`} poster={`/media/games/${r.video}.webp`} width="480" height="480" muted loop playsinline preload="none" data-loop aria-hidden="true" />
                       ) : (
-                        <img src={r.image} alt="" width="640" height="400" decoding="async" />
+                        <img src={r.image} alt="" width="640" height="400" loading="lazy" decoding="async" />
                       )}
                       <span>{r.name}</span>
                     </a>

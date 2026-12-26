@@ -324,24 +324,34 @@ const drawn: Record<string, (n: number) => Shape> = {
 };
 const sampled = ["knight", "visor"];
 
-/** All shapes by name; the sampled two arrive when their file does. */
-export async function carve(
-  names: string[],
-  n: number,
-): Promise<Record<string, Shape>> {
-  const out: Record<string, Shape> = {};
-  for (const k of names) if (drawn[k]) out[k] = drawn[k](n);
-  if (names.some((k) => sampled.includes(k))) {
-    const raw = new Int16Array(
-      await (await fetch("/media/shapes.bin")).arrayBuffer(),
-    );
-    sampled.forEach((k, s) => {
-      const from = s * FULL * 4;
-      out[k] = Float32Array.from(
-        raw.subarray(from, from + n * 4),
-        (v) => v / 16000,
-      );
-    });
+/** The first n points of a sampled shape. The points are in random order, so a
+    phone reads the start of the file and stops there. */
+async function read(name: string, n: number): Promise<Shape> {
+  const res = await fetch(`/media/${name}.bin`);
+  if (!res.ok || !res.body) throw new Error(`${name}.bin: ${res.status}`);
+  const want = n * 8;
+  const bytes = new Uint8Array(want);
+  const reader = res.body.getReader();
+  let got = 0;
+  while (got < want) {
+    const { done, value } = await reader.read();
+    if (done) throw new Error(`${name}.bin is short`);
+    bytes.set(value.subarray(0, want - got), got);
+    got += value.length;
   }
-  return out;
+  reader.cancel().catch(() => {});
+  return Float32Array.from(new Int16Array(bytes.buffer), (v) => v / 16000);
+}
+
+/** One shape. The sampled two start as the plain stone and call `ready` with
+    their own points once their file is here, so nothing waits for them. */
+export function carve(
+  name: string,
+  n: number,
+  ready: (points: Shape) => void,
+): Shape {
+  if (!sampled.includes(name)) return drawn[name](n);
+  // A failed download leaves the stone where the model would have been.
+  read(name, n).then(ready, () => {});
+  return drawn.stone(n);
 }
