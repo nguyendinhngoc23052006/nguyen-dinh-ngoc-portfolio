@@ -322,7 +322,7 @@ export async function start(canvas: HTMLCanvasElement) {
       visor: 1.4,
       market: 0.84,
       wave: 0.86,
-      wall: 0.9,
+      wall: 0.82,
       board: 1.12,
     };
     zoom += ((fit[near] ?? 1) - zoom) * 0.06;

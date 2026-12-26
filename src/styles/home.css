@@ -90,7 +90,7 @@ footer {
   padding-block: 5.5rem 3rem;
 }
 .scene-say {
-  width: min(100%, 36rem);
+  width: min(100%, 36rem, 45vw);
 }
 .scene .display {
   font-size: clamp(2.375rem, min(4.3vw, 7.4svh), 4.75rem);
@@ -766,7 +766,7 @@ dl.skills {
   font-size: clamp(2.75rem, 6.4vw, 6.5rem);
 }
 .contact .scene-say {
-  width: min(100%, 46rem);
+  width: min(100%, 46rem, 52vw);
 }
 .mail {
   display: inline-block;
@@ -835,6 +835,10 @@ dl.skills {
 }
 @media (max-width: 760px), (max-aspect-ratio: 1.05) {
   /* The stone has the screen to itself, then the words slide up over it. */
+  .scene-say,
+  .contact .scene-say {
+    width: 100%;
+  }
   .scene:not(.hero) {
     min-height: 0;
     padding-top: 66svh;
