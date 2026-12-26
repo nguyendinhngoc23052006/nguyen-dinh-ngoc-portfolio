@@ -24,6 +24,11 @@ const MAU = "mau-heritage-hub e2e/walkthrough.spec.ts";
 const OPS = "ops-platform on its demo seed (supabase/seed.sql)";
 const CAREER = "kwook-career web/ (app.js, rsvp.js)";
 
+const ATT = "auto-trading-terminal docs/design";
+const AVS = "voice-studio docs/screenshots";
+const VSR = "iot-ai-visor hardware/v6, rendered from its CAD model";
+const LGE = "automated-game-livestream-engine tools/render/peek.mjs";
+
 export const decks: Record<string, Deck> = {
   "mau-heritage-hub": {
     note: {
@@ -723,6 +728,203 @@ export const decks: Record<string, Deck> = {
           vi: "Chương cuối nêu rõ điều Lê Khanh mong muốn làm tiếp theo và cách liên hệ. Nội dung được tách khỏi mã nguồn, có cả tiếng Việt và tiếng Anh.",
         },
         src: "nguyen-le-khanh-portfolio.pages.dev; project README (react-i18next, copy kept out of JSX)",
+      },
+    ],
+  },
+  "auto-trading-terminal": {
+    note: {
+      en: "The app's own screens filled with made-up demo data. None of these balances, gains or accounts are real.",
+      vi: "Giao diện thật của ứng dụng với dữ liệu mẫu tự tạo. Không có số dư, khoản lãi hay tài khoản nào ở đây là thật.",
+    },
+    slides: [
+      {
+        image: "auto-trading-terminal/01-session",
+        title: {
+          en: "One account at a glance (demo data)",
+          vi: "Toàn cảnh một tài khoản (dữ liệu mẫu)",
+        },
+        text: {
+          en: "The bot's money against simply holding the same coins, then every coin with its trend line, its stop order at the exchange and the reason for the last decision in plain words. A gap in the chart means nothing was recorded, so nothing is drawn.",
+          vi: "Số tiền của bot so với việc chỉ nắm giữ cùng các đồng coin, kèm từng đồng coin với đường xu hướng, lệnh dừng lỗ tại sàn và lý do của quyết định gần nhất bằng lời dễ hiểu. Khoảng trống trên biểu đồ nghĩa là không có dữ liệu ghi nhận nên không vẽ gì.",
+        },
+        src: `${ATT}: 01-session`,
+      },
+      {
+        image: "auto-trading-terminal/02-overview",
+        title: {
+          en: "Several accounts, one screen (demo data)",
+          vi: "Nhiều tài khoản trên một màn hình (dữ liệu mẫu)",
+        },
+        text: {
+          en: "Each session trades on its own key with its own limits. The overview adds them up and puts the one that needs attention at the very top, with the button that fixes it.",
+          vi: "Mỗi phiên giao dịch bằng khóa riêng với giới hạn riêng. Trang tổng quan cộng dồn tất cả và đưa phiên cần xử lý lên trên cùng, kèm nút để khắc phục.",
+        },
+        src: `${ATT}: 02-overview`,
+      },
+      {
+        image: "auto-trading-terminal/03-add-key",
+        title: {
+          en: "Setting up a key that cannot withdraw",
+          vi: "Tạo khóa không thể rút tiền",
+        },
+        text: {
+          en: "The app walks through making the exchange key and names every permission to leave unticked. A key that could withdraw or transfer money is refused.",
+          vi: "Ứng dụng hướng dẫn từng bước tạo khóa trên sàn và nêu rõ những quyền không được chọn. Khóa có thể rút hoặc chuyển tiền sẽ bị từ chối.",
+        },
+        src: `${ATT}: 03-add-key`,
+      },
+    ],
+  },
+  "live-game-engine": {
+    note: {
+      en: "Frames from the real engine with a simulated audience. The viewers, gifts and comments are generated.",
+      vi: "Khung hình từ bộ máy thật với khán giả mô phỏng. Người xem, quà tặng và bình luận đều do phần mềm tạo ra.",
+    },
+    slides: [
+      {
+        image: "live-game-engine/01-boss-raid",
+        title: {
+          en: "Boss Raid: the whole chat against one giant",
+          vi: "Boss Raid: cả khung chat đấu với một con trùm",
+        },
+        text: {
+          en: "Every tap and comment lands as damage. When the boss winds up a slam, the screen tells the crowd what stops it.",
+          vi: "Mỗi lượt chạm và bình luận đều gây sát thương. Khi trùm chuẩn bị ra đòn, màn hình chỉ cho khán giả cách chặn lại.",
+        },
+        src: `${LGE}: 01-boss-raid`,
+      },
+      {
+        image: "live-game-engine/02-football",
+        title: {
+          en: "Football Showdown: viewers are the players",
+          vi: "Football Showdown: người xem chính là cầu thủ",
+        },
+        text: {
+          en: "Viewers who join take a place on the pitch, and heroes from history and myth fill the rest. Here Boudica has just scored.",
+          vi: "Người xem tham gia sẽ có vị trí trên sân, phần còn lại do các nhân vật lịch sử và thần thoại đảm nhận. Trong hình, Boudica vừa ghi bàn.",
+        },
+        src: `${LGE}: 02-football`,
+      },
+      {
+        image: "live-game-engine/03-champion",
+        title: {
+          en: "Champion Clash: a big gift changes the camera",
+          vi: "Champion Clash: món quà lớn đổi cả góc máy",
+        },
+        text: {
+          en: "A large gift summons a titan and the camera dives in on it. Balance rules keep a single gift from deciding the match.",
+          vi: "Món quà lớn triệu hồi một người khổng lồ và máy quay lao cận cảnh. Luật cân bằng không để một món quà quyết định cả trận.",
+        },
+        src: `${LGE}: 03-champion`,
+      },
+      {
+        image: "live-game-engine/04-survivors",
+        title: {
+          en: "Arena Survivors: last one standing",
+          vi: "Arena Survivors: người trụ lại cuối cùng",
+        },
+        text: {
+          en: "Everyone fights for themselves while the arena shrinks. The panel on the left always lists what each gift does.",
+          vi: "Mỗi người tự chiến đấu trong khi đấu trường thu hẹp dần. Bảng bên trái luôn cho biết từng món quà có tác dụng gì.",
+        },
+        src: `${LGE}: 04-survivors`,
+      },
+    ],
+  },
+  "ai-visor": {
+    note: {
+      en: "Pictures rendered from the sixth version's CAD model. No unit has been printed yet.",
+      vi: "Hình dựng từ mô hình CAD của phiên bản thứ sáu. Chưa có chiếc nào được in ra.",
+    },
+    slides: [
+      {
+        image: "ai-visor/01-down",
+        title: {
+          en: "Down: both eyes on one screen",
+          vi: "Lật xuống: hai mắt cùng nhìn một màn hình",
+        },
+        text: {
+          en: "The front holds the camera, screen, mirror and lens. The picture is folded by the mirror so the front can stay shallow.",
+          vi: "Mặt trước chứa camera, màn hình, gương và thấu kính. Hình ảnh được gập qua gương để mặt trước gọn hơn.",
+        },
+        src: `${VSR}: 01-down`,
+      },
+      {
+        image: "ai-visor/02-up",
+        title: { en: "Up: out of the way", vi: "Lật lên: không còn vướng" },
+        text: {
+          en: "The hinge lifts the whole front clear of both eyes, and a switch in it turns the screen off.",
+          vi: "Bản lề nâng toàn bộ mặt trước khỏi tầm mắt, và công tắc bên trong tắt màn hình.",
+        },
+        src: `${VSR}: 02-up`,
+      },
+      {
+        image: "ai-visor/03-side",
+        title: {
+          en: "The weight is balanced front to back",
+          vi: "Khối lượng cân bằng trước và sau",
+        },
+        text: {
+          en: "The battery sits behind the head to counter the front. The balance is computed for every version.",
+          vi: "Pin nằm sau đầu để đối trọng với mặt trước. Độ cân bằng được tính lại ở mỗi phiên bản.",
+        },
+        src: `${VSR}: 03-side`,
+      },
+      {
+        image: "ai-visor/04-back",
+        title: {
+          en: "The battery comes off with its own lid",
+          vi: "Pin tháo được qua nắp riêng",
+        },
+        text: {
+          en: "Battery, charger and power button share one pod on the strap, and the cell can be swapped without opening anything else.",
+          vi: "Pin, mạch sạc và nút nguồn nằm chung một hộp trên dây đeo, có thể thay pin mà không cần mở phần khác.",
+        },
+        src: `${VSR}: 04-back`,
+      },
+    ],
+  },
+  "voice-studio": {
+    note: {
+      en: "The shipped app on a sample script. Its interface is in Vietnamese, for the team that uses it.",
+      vi: "Ứng dụng đã phát hành với một kịch bản mẫu. Giao diện hoàn toàn bằng tiếng Việt.",
+    },
+    slides: [
+      {
+        image: "voice-studio/01-sentences",
+        title: {
+          en: "Every sentence is checked",
+          vi: "Từng câu đều được kiểm tra",
+        },
+        text: {
+          en: "The script is on the left with tags for laughs, pauses and speed. On the right each sentence gets a tick once speech recognition has heard the same words back.",
+          vi: "Bên trái là kịch bản với các thẻ cười, ngắt nghỉ và tốc độ. Bên phải, mỗi câu được đánh dấu đạt khi phần nhận dạng giọng nói nghe lại đúng nội dung.",
+        },
+        src: `${AVS}: 01-sentences`,
+      },
+      {
+        image: "voice-studio/02-voices",
+        title: {
+          en: "A cloned voice needs a name and a yes",
+          vi: "Nhân bản giọng cần họ tên và sự đồng ý",
+        },
+        text: {
+          en: "Record or upload a short sample, then name the person who agreed and when. Built-in voices from the North, Center and South need no sample.",
+          vi: "Ghi âm hoặc tải lên một đoạn mẫu ngắn, rồi ghi tên người đồng ý và thời điểm. Các giọng có sẵn thuộc ba miền Bắc, Trung, Nam không cần mẫu.",
+        },
+        src: `${AVS}: 02-voices`,
+      },
+      {
+        image: "voice-studio/03-video",
+        title: {
+          en: "From voice to finished vertical video",
+          vi: "Từ giọng đọc đến video dọc hoàn chỉnh",
+        },
+        text: {
+          en: "Clips, spoken lines, music and subtitles come together in four steps. The clip here is a test pattern.",
+          vi: "Đoạn phim, lời thoại, nhạc và phụ đề được ghép trong bốn bước. Đoạn phim trong hình là mẫu thử.",
+        },
+        src: `${AVS}: 03-video`,
       },
     ],
   },

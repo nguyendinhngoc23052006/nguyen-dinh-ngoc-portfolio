@@ -1,4 +1,46 @@
 {
+  "ai-visor/01-down": {
+    "width": 1440,
+    "height": 960,
+    "from": "iot-ai-visor-with-own-ai-api@acb8e11 hardware/viewer/render_hero.cjs, CAD version 6",
+    "taken": "2026-12-26"
+  },
+  "ai-visor/02-up": {
+    "width": 1440,
+    "height": 960,
+    "from": "iot-ai-visor-with-own-ai-api@acb8e11 hardware/viewer/render_hero.cjs, CAD version 6",
+    "taken": "2026-12-26"
+  },
+  "ai-visor/03-side": {
+    "width": 1440,
+    "height": 960,
+    "from": "iot-ai-visor-with-own-ai-api@acb8e11 hardware/viewer/render_hero.cjs, CAD version 6",
+    "taken": "2026-12-26"
+  },
+  "ai-visor/04-back": {
+    "width": 1440,
+    "height": 960,
+    "from": "iot-ai-visor-with-own-ai-api@acb8e11 hardware/viewer/render_hero.cjs, CAD version 6",
+    "taken": "2026-12-26"
+  },
+  "auto-trading-terminal/01-session": {
+    "width": 1440,
+    "height": 1310,
+    "from": "auto-trading-terminal@b492cd4 docs/design, its own screens on made-up demo data",
+    "taken": "2026-12-26"
+  },
+  "auto-trading-terminal/02-overview": {
+    "width": 1440,
+    "height": 1000,
+    "from": "auto-trading-terminal@b492cd4 docs/design, its own screens on made-up demo data",
+    "taken": "2026-12-26"
+  },
+  "auto-trading-terminal/03-add-key": {
+    "width": 1440,
+    "height": 1000,
+    "from": "auto-trading-terminal@b492cd4 docs/design, its own screens on made-up demo data",
+    "taken": "2026-12-26"
+  },
   "browser-tools/01-pdf-merger-empty": {
     "width": 1440,
     "height": 900,
@@ -130,6 +172,30 @@
     "height": 900,
     "from": "the live site, nguyen-le-khanh-portfolio.pages.dev",
     "taken": "2026-11-27"
+  },
+  "live-game-engine/01-boss-raid": {
+    "width": 1080,
+    "height": 1920,
+    "from": "automated-game-livestream-engine@e9b35ca tools/render/peek.mjs, the real engine with a simulated audience",
+    "taken": "2026-12-26"
+  },
+  "live-game-engine/02-football": {
+    "width": 1080,
+    "height": 1920,
+    "from": "automated-game-livestream-engine@e9b35ca tools/render/peek.mjs, the real engine with a simulated audience",
+    "taken": "2026-12-26"
+  },
+  "live-game-engine/03-champion": {
+    "width": 1080,
+    "height": 1920,
+    "from": "automated-game-livestream-engine@e9b35ca tools/render/peek.mjs, the real engine with a simulated audience",
+    "taken": "2026-12-26"
+  },
+  "live-game-engine/04-survivors": {
+    "width": 1080,
+    "height": 1920,
+    "from": "automated-game-livestream-engine@e9b35ca tools/render/peek.mjs, the real engine with a simulated audience",
+    "taken": "2026-12-26"
   },
   "mau-heritage-hub/04-owner-stores": {
     "width": 1280,
@@ -316,5 +382,23 @@
     "height": 900,
     "from": "the live site, saasmath.pages.dev",
     "taken": "2026-11-27"
+  },
+  "voice-studio/01-sentences": {
+    "width": 1440,
+    "height": 923,
+    "from": "voice-studio@bd971a5 docs/screenshots, the app on a sample script",
+    "taken": "2026-12-26"
+  },
+  "voice-studio/02-voices": {
+    "width": 1440,
+    "height": 923,
+    "from": "voice-studio@bd971a5 docs/screenshots, the app on a sample script",
+    "taken": "2026-12-26"
+  },
+  "voice-studio/03-video": {
+    "width": 1440,
+    "height": 923,
+    "from": "voice-studio@bd971a5 docs/screenshots, the app on a sample script",
+    "taken": "2026-12-26"
   }
 }

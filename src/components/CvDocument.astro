@@ -6,6 +6,7 @@
 // The 2-page ceiling is enforced at build time by scripts/generate-cv-pdf.mjs.
 // Order follows how recruiters read: who, what I do, where I worked, what I
 // built, how, then skills and education. Depth lives on the case-study pages.
+import { flagships } from "../data/flagships";
 import {
   availability,
   caseStudies,
@@ -21,6 +22,7 @@ import {
   projects,
   SITE_URL,
 } from "../data/portfolio";
+import Head from "./Head.astro";
 import "../styles/globals.css";
 
 interface Props {
@@ -37,9 +39,10 @@ const L = {
     pdfName: "Nguyen-Dinh-Ngoc-CV-EN.pdf",
     summary: "Summary",
     experience: "Experience",
-    systems: "Systems I solo-developed",
+    systems: "Built on the job, as the only developer",
+    own: "Built on my own, end to end",
     method: "How I build",
-    projects: "Public projects",
+    projects: "Public sites and tools",
     skills: "Skills",
     education: "Education & languages",
     languages: "Languages",
@@ -55,9 +58,10 @@ const L = {
     pdfName: "Nguyen-Dinh-Ngoc-CV-VI.pdf",
     summary: "Tóm tắt",
     experience: "Kinh nghiệm",
-    systems: "Hệ thống tôi phát triển độc lập",
+    systems: "Xây dựng cho công việc, là lập trình viên duy nhất",
+    own: "Tự xây dựng một mình, từ đầu đến cuối",
     method: "Cách tôi xây dựng",
-    projects: "Dự án công khai",
+    projects: "Trang web và công cụ công khai",
     skills: "Kỹ năng",
     education: "Học vấn & ngoại ngữ",
     languages: "Ngoại ngữ",
@@ -77,17 +81,11 @@ const caseUrl = (slug: string) =>
 <!doctype html>
 <html lang={lang}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Head />
     <meta name="description" content={`Nguyễn Đình Ngọc (Jade) — CV — ${cvTitle[lang]}`} />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={`${SITE_URL}${lang === "en" ? "/cv" : "/cv/vi"}`} />
     <title>Jade — CV</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script is:inline src="/theme-init.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body class="min-h-screen bg-background font-sans antialiased">
     <div class="cv-page mx-auto max-w-3xl px-6 py-16">
@@ -163,7 +161,7 @@ const caseUrl = (slug: string) =>
               </div>
               <p class="text-xs text-muted-foreground">{c.status[lang]}</p>
               <ul class="cv-points mt-1">
-                {c.highlights.map((h) => <li class="text-sm leading-snug">{h[lang]}</li>)}
+                {c.highlights.slice(0, 2).map((h) => <li class="text-sm leading-snug">{h[lang]}</li>)}
               </ul>
             </div>
           ))}
@@ -171,9 +169,21 @@ const caseUrl = (slug: string) =>
       </section>
 
       <section class="mt-6">
+        <h2 class="cv-section-title">{L.own}</h2>
+        <ul class="mt-2 space-y-1.5">
+          {flagships.map((f) => (
+            <li class="cv-block text-sm leading-snug">
+              <a href={caseUrl(f.slug)} class="font-semibold">{f.name}</a> <span class="text-muted-foreground">({f.status[lang]}).</span>
+              <span> {f.cv[lang]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="mt-6">
         <h2 class="cv-section-title">{L.method}</h2>
         <ul class="cv-points mt-2">
-          {cvMethod.map((m) => (
+          {cvMethod.slice(0, 3).map((m) => (
             <li class="cv-block text-sm leading-snug"><span class="font-semibold">{m.label[lang]}.</span> {m.text[lang]}</li>
           ))}
         </ul>

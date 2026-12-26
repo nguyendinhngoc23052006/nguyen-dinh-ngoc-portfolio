@@ -1,0 +1,158 @@
+---
+// biome-ignore-all lint/correctness/noUnusedVariables: constants used in the Astro template below the frontmatter fence, which biome cannot see
+// The visor's CAD model, live: drag to turn it, flip the front up, pull it
+// apart. public/media/visor.glb is exported from the visor repository (see
+// docs/media.md). three.js and the model load only when this comes near.
+import type { Lang } from "../data/portfolio";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const L = {
+  en: {
+    alt: "The AI visor: a headband with a flip-up front, a speaker at the ear and a battery at the back",
+    drag: "Drag to turn it",
+    flip: "Flip up",
+    apart: "Take apart",
+  },
+  vi: {
+    alt: "Kính AI đeo đầu: dây đeo với mặt trước lật lên được, loa cạnh tai và pin ở phía sau",
+    drag: "Kéo để xoay",
+    flip: "Lật lên",
+    apart: "Tháo rời",
+  },
+}[lang];
+---
+
+<div class="vm" data-visor>
+  <div class="vm-stage" data-stage>
+    <img src="/media/visor.webp" alt={L.alt} width="1600" height="1067" loading="lazy" decoding="async" data-poster />
+  </div>
+  <div class="vm-bar">
+    <label>{L.flip}<input type="range" min="0" max="100" value="0" data-flip disabled /></label>
+    <label>{L.apart}<input type="range" min="0" max="100" value="0" data-apart disabled /></label>
+    <span>{L.drag}</span>
+  </div>
+</div>
+
+<script>
+  // Parts that swing with the front, and the hinge they swing on (mm, z up),
+  // from the visor's own geometry.json.
+  const FRONT = new Set("camera_ffc_m camera_adapter camera_ribbon camera lens_ring screw_cover0 screw_cover1 display_cover plug_light_sensor plug_expander plug_imu imu pullups io_expander work_light light_sensor screen screen_slide mirror lens display_unit".split(" "));
+  const HINGE = [0, 128.656, 47.1] as const;
+  const OPEN = (100 * Math.PI) / 180;
+
+  async function start(root: HTMLElement) {
+    const stage = root.querySelector<HTMLElement>("[data-stage]");
+    const flip = root.querySelector<HTMLInputElement>("[data-flip]");
+    const apart = root.querySelector<HTMLInputElement>("[data-apart]");
+    if (!stage || !flip || !apart) return;
+    const [T, { GLTFLoader }, { OrbitControls }, { RoomEnvironment }] = await Promise.all([
+      import("three"),
+      import("three/examples/jsm/loaders/GLTFLoader.js"),
+      import("three/examples/jsm/controls/OrbitControls.js"),
+      import("three/examples/jsm/environments/RoomEnvironment.js"),
+    ]);
+    const { scene: model } = await new GLTFLoader().loadAsync("/media/visor.glb");
+    const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    const scene = new T.Scene();
+    const env = new T.PMREMGenerator(renderer);
+    scene.environment = env.fromScene(new RoomEnvironment(), 0.03).texture;
+    const key = new T.DirectionalLight(0xffffff, 2.4);
+    key.position.set(-260, 420, -300);
+    scene.add(key);
+
+    // CAD is z-up; three.js is y-up.
+    const cad = new T.Group();
+    cad.rotation.x = -Math.PI / 2;
+    const hinge = new T.Group();
+    hinge.position.set(...HINGE);
+    const inner = new T.Group();
+    inner.position.set(-HINGE[0], -HINGE[1], -HINGE[2]);
+    hinge.add(inner);
+    cad.add(hinge);
+    scene.add(cad);
+    const middle = new T.Vector3(0, 30, 45);
+    const parts: { o: import("three").Object3D; out: import("three").Vector3 }[] = [];
+    model.updateMatrixWorld(true);
+    for (const o of [...model.children]) {
+      const c = new T.Box3().setFromObject(o).getCenter(new T.Vector3());
+      const front = FRONT.has(o.name);
+      const from = front ? new T.Vector3(0, 95, 28) : middle;
+      const out = c.sub(from).multiplyScalar(front ? 1.15 : 0.75);
+      if (o.name === "display_unit") out.set(0, 0, -78);
+      if (o.name === "display_cover") out.set(0, 20, -125);
+      (front ? inner : cad).add(o);
+      parts.push({ o, out });
+    }
+
+    const camera = new T.PerspectiveCamera(30, 1, 10, 4000);
+    camera.position.set(-400, 250, -560);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 38, -45);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.minPolarAngle = 0.25;
+    controls.maxPolarAngle = 1.9;
+    controls.autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    controls.autoRotateSpeed = 0.9;
+    controls.addEventListener("start", () => { controls.autoRotate = false; });
+    // Up and down on a phone still scrolls the page; sideways turns the model.
+    renderer.domElement.style.touchAction = "pan-y";
+
+    const resize = () => {
+      const { clientWidth: w, clientHeight: h } = stage;
+      if (!w || !h) return;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.fov = w / h < 1 ? 42 : 27;
+      camera.updateProjectionMatrix();
+    };
+    new ResizeObserver(resize).observe(stage);
+    resize();
+    let f = 0;
+    let a = 0;
+    renderer.domElement.setAttribute("aria-hidden", "true");
+    stage.append(renderer.domElement);
+    root.classList.add("live");
+    flip.disabled = false;
+    apart.disabled = false;
+    const draw = () => {
+      f += (Number(flip.value) / 100 - f) * 0.14;
+      a += (Number(apart.value) / 100 - a) * 0.14;
+      hinge.rotation.x = f * OPEN;
+      // Taken apart it is half as big again, so it steps back.
+      cad.scale.setScalar(1 - a * 0.34);
+      for (const p of parts) p.o.position.copy(p.out).multiplyScalar(a);
+      controls.update();
+      renderer.render(scene, camera);
+    };
+    new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? draw : null)).observe(stage);
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-visor]"))
+    new IntersectionObserver((es, o) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      o.disconnect();
+      // No WebGL, or a failed download: the picture stays and the sliders go.
+      start(root).catch(() => root.classList.add("still"));
+    }, { rootMargin: "600px" }).observe(root);
+</script>
+
+<style>
+  .vm-stage { position: relative; height: clamp(22rem, 64vh, 44rem); cursor: grab; }
+  .vm-stage:active { cursor: grabbing; }
+  .vm-stage img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .live .vm-stage img { visibility: hidden; }
+  .vm-stage :global(canvas) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+  .vm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; font-weight: 600; }
+  .vm-bar label { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; flex: 1 1 15rem; max-width: 24rem; white-space: nowrap; }
+  .vm-bar input { flex: 1; min-width: 0; height: 2rem; accent-color: var(--hot); }
+  .vm-bar span { color: var(--soft); font-weight: 400; }
+  .still .vm-bar { display: none; }
+</style>

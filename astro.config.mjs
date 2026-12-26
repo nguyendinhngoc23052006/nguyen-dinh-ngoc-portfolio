@@ -51,6 +51,9 @@ export default defineConfig({
           "'self'",
           "'unsafe-inline'",
           "https://fonts.googleapis.com",
+          // style="--i:3" on repeated items. The hashes Astro adds to
+          // style-src switch its own 'unsafe-inline' off, for attributes too.
+          { resource: "'unsafe-inline'", kind: "attribute" },
         ],
       },
       scriptDirective: {
@@ -59,6 +62,9 @@ export default defineConfig({
     },
   },
   vite: {
+    // Every script ships as a file. An inlined one is refused on prerendered
+    // pages, whose policy (public/_headers) allows scripts from this site only.
+    build: { assetsInlineLimit: 0 },
     plugins: [tailwindcss()],
   },
 });

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { flagships, games } from "./flagships";
 import { caseStudies, projects } from "./portfolio";
 import screens from "./screens.json";
 import { decks } from "./slides";
@@ -23,6 +24,24 @@ describe("slide decks", () => {
     ]) {
       expect(decks[slug]?.slides.length ?? 0, slug).toBeGreaterThan(0);
     }
+  });
+
+  it("belong to a product on the site", () => {
+    const known = new Set([
+      ...caseStudies.map((c) => c.slug),
+      ...projects.map((p) => p.deck),
+      ...flagships.map((f) => f.slug),
+    ]);
+    for (const k of Object.keys(decks)) expect(known.has(k), k).toBe(true);
+  });
+
+  it("have a clip and a still for every game", () => {
+    for (const g of games)
+      for (const ext of ["mp4", "webp"])
+        expect(
+          existsSync(join("public", "media", "games", `${g.id}.${ext}`)),
+          g.id,
+        ).toBe(true);
   });
 
   it("show only images the import script produced, each with its origin and date", () => {

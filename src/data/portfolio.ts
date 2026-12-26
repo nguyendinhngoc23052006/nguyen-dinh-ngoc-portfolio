@@ -2,14 +2,9 @@ import metrics from "./metrics.json";
 
 export const SITE_URL = "https://nguyendinhngoc.dev";
 
-export const heroSubhead: T = {
-  en: "Full-stack developer who builds apps tailored to the job, end to end: business platforms (people records, face-recognition attendance, recruiting, payroll), AI learning apps, computer vision in the browser, founder calculators, motion-rich portfolio sites and private-by-design browser tools. Solo, on React/TypeScript, Supabase and Cloudflare, directing AI agents as my engineering team. Three of my systems have run real businesses.",
-  vi: "Lập trình viên full-stack xây dựng trọn vẹn các ứng dụng được thiết kế riêng theo từng nhu cầu: nền tảng quản trị doanh nghiệp (hồ sơ nhân sự, chấm công nhận diện khuôn mặt, tuyển dụng, tính lương), ứng dụng học tập tích hợp AI, thị giác máy tính chạy trên trình duyệt, công cụ tính cho nhà sáng lập, website portfolio giàu hiệu ứng và công cụ trình duyệt bảo vệ quyền riêng tư ngay từ thiết kế. Phát triển độc lập trên React/TypeScript, Supabase và Cloudflare, điều phối các AI agent như một đội ngũ kỹ sư. Ba hệ thống do tôi xây dựng đã được đưa vào vận hành tại doanh nghiệp thực tế.",
-};
-
 export const aboutIntro: T = {
-  en: `I study international economics at Foreign Trade University and taught myself the rest — production software, cloud infrastructure, AI-directed engineering. The combination isn't padding, it's leverage. Macroeconomic reasoning for the business case. Creative problem-solving for the jobs no template fits. Infrastructure-deep understanding of the systems the code actually runs on. All three in one head at once. Self-taught means I picked up every tool because I needed it, not because a syllabus said to — each system here needed a field I learned from published sources first: labour law, cash control, pay regulations, face recognition. I direct AI systems the way most developers use search: as an amplifier on the work, not a substitute for the understanding underneath. Most public projects here are live: open them. The systems companies run on are private, and I'll gladly walk you through them.`,
-  vi: `Tôi theo học ngành Kinh tế quốc tế tại Trường Đại học Ngoại thương và tự học phần còn lại: phát triển phần mềm thực tế, hạ tầng đám mây và kỹ thuật phần mềm với AI do tôi điều phối. Sự kết hợp này không phải để trang trí, mà là lợi thế: tư duy kinh tế vĩ mô để hiểu bài toán kinh doanh, khả năng sáng tạo cho những vấn đề không có khuôn mẫu sẵn, và hiểu biết sâu về hạ tầng mà mã nguồn thực sự vận hành trên đó. Cả ba hội tụ trong cùng một người. Tự học nghĩa là tôi tiếp cận mỗi công cụ vì công việc cần đến, không phải vì giáo trình yêu cầu; mỗi hệ thống ở đây đòi hỏi một lĩnh vực tôi đã tìm hiểu trước từ các nguồn chính thống: pháp luật lao động, kiểm soát tiền mặt, quy định về tiền lương, nhận diện khuôn mặt. Tôi điều phối AI như cách nhiều lập trình viên dùng công cụ tìm kiếm: để khuếch đại hiệu quả công việc, không thay thế cho sự hiểu biết nền tảng. Phần lớn dự án công khai ở đây đang hoạt động, mời anh chị mở trực tiếp. Các hệ thống mà doanh nghiệp vận hành không công khai, và tôi sẵn lòng trình bày chi tiết.`,
+  en: "I study international economics at Foreign Trade University and taught myself engineering by needing things that did not exist. I ran the stores before I wrote their software, learned labour law before I calculated anyone's pay, and learned optics before I placed a lens. I direct AI agents as my engineering team; the design, the hard decisions and the final check are mine.",
+  vi: "Tôi học Kinh tế quốc tế tại Đại học Ngoại thương và tự học kỹ thuật vì cần những thứ chưa ai làm sẵn. Tôi quản lý cửa hàng trước khi viết phần mềm cho cửa hàng, tìm hiểu pháp luật lao động trước khi tính lương cho người khác, và học quang học trước khi đặt một thấu kính. Tôi điều phối các AI agent như đội ngũ kỹ sư của mình; thiết kế, quyết định khó và khâu kiểm tra cuối cùng là của tôi.",
 };
 
 // ---------------------------------------------------------------------------
@@ -33,13 +28,13 @@ const md = metrics.systems.mauHeritageHub.design;
 const kd = metrics.systems.kwookCareer.design;
 
 export const cvTitle: T = {
-  en: "Full-stack & AI engineer · Supabase + Cloudflare",
-  vi: "Kỹ sư Full-stack & AI · Supabase + Cloudflare",
+  en: "Full-stack & AI engineer · web, desktop and hardware",
+  vi: "Kỹ sư Full-stack & AI · web, desktop và phần cứng",
 };
 
 export const cvSummary: T = {
-  en: "Self-taught full-stack engineer and solo developer in Hanoi. I build apps tailored to what each client or business needs, end to end: operations platforms (people records, face-recognition attendance, recruiting, shifts and payroll), AI learning apps, computer vision, calculators and portfolio sites; three of my systems have run real companies. I build with Claude Code and own the design, data model, review and testing. I learn the business first: I ran the stores and wrote the procedures, and learned labour law, cash control and pay regulations to build them in.",
-  vi: "Kỹ sư full-stack tự học, phát triển độc lập, tại Hà Nội. Tôi xây dựng trọn vẹn các ứng dụng được thiết kế riêng theo nhu cầu của từng khách hàng và doanh nghiệp: nền tảng vận hành (hồ sơ nhân sự, chấm công nhận diện khuôn mặt, tuyển dụng, xếp ca và tính lương), ứng dụng học tập ứng dụng AI, thị giác máy tính, công cụ tính toán và website portfolio; ba hệ thống đã được đưa vào vận hành tại doanh nghiệp. Tôi phát triển cùng Claude Code và trực tiếp đảm nhận thiết kế, mô hình dữ liệu, rà soát và kiểm thử. Tôi tìm hiểu nghiệp vụ trước khi xây dựng: đã trực tiếp quản lý cửa hàng, soạn thảo quy trình, và nghiên cứu pháp luật lao động, kiểm soát tiền mặt, quy chế tiền lương.",
+  en: "Self-taught engineer in Hanoi who designs, builds, tests and ships whole products alone. Three business systems I solo-developed have run real companies: people records, face attendance, recruiting, shifts, cash and payroll. On my own I have built an automated trading terminal, a 3D game engine for livestreams, an offline Vietnamese voice studio and the design of an AI visor. I work with Claude Code as my engineering team and own the design, the data model, the review and the testing.",
+  vi: "Kỹ sư tự học tại Hà Nội, một mình thiết kế, xây dựng, kiểm thử và phát hành trọn vẹn sản phẩm. Ba hệ thống doanh nghiệp do tôi phát triển độc lập đã vận hành thực tế: hồ sơ nhân sự, chấm công khuôn mặt, tuyển dụng, ca làm, tiền mặt và tiền lương. Với sản phẩm riêng, tôi đã xây dựng ứng dụng giao dịch tự động, bộ máy game 3D cho livestream, phần mềm giọng đọc tiếng Việt chạy offline và bản thiết kế kính AI. Tôi dùng Claude Code như đội ngũ kỹ sư và trực tiếp đảm nhận thiết kế, mô hình dữ liệu, rà soát và kiểm thử.",
 };
 
 // How I work, condensed for the CV. The site's "How I work" section has the detail.
@@ -739,24 +734,6 @@ export const projects: Project[] = [
   },
 ];
 
-// Designs in progress, shown on the site only; details on request.
-export const inTheWorks: { title: T; line: T }[] = [
-  {
-    title: { en: "AI visor", vi: "Kính đeo đầu tích hợp AI" },
-    line: {
-      en: "A head-worn visor that labels what is in view, gives step-by-step guidance on a captured photo, and translates a two-person conversation, with the owner's own AI providers. Hardware, firmware and app designed together.",
-      vi: "Kính đeo đầu nhận biết và gắn nhãn các đối tượng trong tầm nhìn, hướng dẫn từng bước dựa trên ảnh chụp và dịch hội thoại giữa hai người, sử dụng nhà cung cấp AI do chính chủ sở hữu thiết bị lựa chọn. Phần cứng, firmware và ứng dụng được thiết kế đồng bộ.",
-    },
-  },
-  {
-    title: { en: "Firmware hub", vi: "Trung tâm firmware" },
-    line: {
-      en: "A private store for every device's firmware releases: flash a board from the browser, register each device with its own credential, and let devices update themselves with signed releases.",
-      vi: "Kho riêng cho mọi bản phát hành firmware: nạp firmware từ trình duyệt, đăng ký từng thiết bị với khóa riêng, và cho thiết bị tự cập nhật bằng bản phát hành có chữ ký.",
-    },
-  },
-];
-
 // Skills shown on the CV, grouped by what a hiring team looks for. Only what
 // the systems and projects above actually use.
 export const cvSkills: { group: T; items: string[] }[] = [
@@ -785,8 +762,13 @@ export const cvSkills: { group: T; items: string[] }[] = [
     ],
   },
   {
+    group: { en: "Desktop, 3D & hardware", vi: "Desktop, 3D & phần cứng" },
+    items: ["Electron", "three.js", "WebGL", "CadQuery", "ESP32-S3"],
+  },
+  {
     group: { en: "Integrations", vi: "Tích hợp" },
     items: [
+      "Binance API",
       "Telegram Bot API",
       "Facebook via Make",
       "Gmail SMTP",
@@ -800,6 +782,7 @@ export const cvSkills: { group: T; items: string[] }[] = [
       "MCP",
       "LLM & vision APIs",
       "ONNX Runtime",
+      "Speech synthesis & recognition",
       "MediaPipe",
       "OpenCV",
     ],
@@ -952,72 +935,14 @@ export const shipRules: T[] = [
   },
 ];
 
-export const projectsHeading: T = {
-  en: "More things I shipped",
-  vi: "Các sản phẩm khác đã phát hành",
-};
-export const projectsSubhead: T = {
-  en: "Public sites and tools. Open them, or read the source on GitHub.",
-  vi: "Các trang web và công cụ công khai. Anh chị có thể mở trực tiếp hoặc xem mã nguồn trên GitHub.",
-};
-export const projectsTail: T = {
-  en: "Follow along on GitHub — more shipping this quarter.",
-  vi: "Mời anh chị theo dõi trên GitHub; các sản phẩm mới sẽ tiếp tục ra mắt trong quý này.",
-};
-
 // "/cv" is the English CV; pages in Vietnamese link "/cv/vi" instead.
 export const navLinks: { href: string; label: T }[] = [
-  { href: "#work", label: { en: "Work", vi: "Hệ thống" } },
+  { href: "#work", label: { en: "For work", vi: "Cho công việc" } },
+  { href: "#own", label: { en: "My own", vi: "Sản phẩm riêng" } },
   { href: "#method", label: { en: "How I work", vi: "Cách làm việc" } },
-  { href: "#projects", label: { en: "Projects", vi: "Dự án" } },
   { href: "#about", label: { en: "About", vi: "Giới thiệu" } },
-  { href: "#skills", label: { en: "Skills", vi: "Kỹ năng" } },
   { href: "/cv", label: { en: "CV", vi: "CV" } },
   { href: "#contact", label: { en: "Contact", vi: "Liên hệ" } },
-];
-
-export const stats: { number: T; label: T }[] = [
-  {
-    number: { en: "3 systems", vi: "3 hệ thống" },
-    label: {
-      en: "Solo-developed and run by real companies",
-      vi: "Phát triển độc lập và đã vận hành tại doanh nghiệp thực tế",
-    },
-  },
-  {
-    number: {
-      en: `${n(od.faceMatch.people, "en")} people`,
-      vi: `${n(od.faceMatch.people, "vi")} người`,
-    },
-    label: {
-      en: `Face matched in under ${n(od.faceMatch.ms, "en")} ms on Ops Platform`,
-      vi: `So khớp một khuôn mặt dưới ${n(od.faceMatch.ms, "vi")} ms trên Ops Platform`,
-    },
-  },
-  {
-    number: { en: "123 people", vi: "123 người" },
-    label: {
-      en: "Face recognition tuned across six ethnic groups",
-      vi: "Nhận diện khuôn mặt được hiệu chỉnh trên sáu nhóm dân tộc",
-    },
-  },
-];
-
-export const techMarquee = [
-  "Cloudflare Workers",
-  "Supabase",
-  "Claude Code",
-  "TypeScript",
-  "MCP",
-  "Astro",
-  "Svelte",
-  "React",
-  "Hono",
-  "Python",
-  "PostgreSQL",
-  "GitHub Actions",
-  "Anthropic API",
-  "Tailwind",
 ];
 
 export const contactInfo = {
@@ -1105,65 +1030,81 @@ export const experience: {
 
 // Every word on the home page that is not content above: the page reads its
 // labels from here in the visitor's language, so /, /vi and the tests share one
-// source. "{n}" and "{title}" are filled in by the page.
+// source. "{n}" and "{title}" are filled in by the page; "\n" separates items.
 export const home = {
   description: {
-    en: "Nguyen Dinh Ngoc (Jade) is a full-stack developer who builds tailored web apps end to end: business platforms, AI and computer-vision tools, calculators and portfolio sites, on React/TypeScript, Supabase and Cloudflare. Hanoi, open to remote.",
-    vi: "Nguyễn Đình Ngọc (Jade) là lập trình viên full-stack xây dựng trọn vẹn các ứng dụng web được thiết kế riêng: nền tảng quản trị doanh nghiệp, công cụ AI và thị giác máy tính, công cụ tính toán và website portfolio, trên React/TypeScript, Supabase và Cloudflare. Sống tại Hà Nội, sẵn sàng làm việc từ xa.",
+    en: "Nguyen Dinh Ngoc (Jade) designs and builds whole products alone: a trading terminal, live 3D games, an AI visor, a Vietnamese voice studio and the business systems companies run on. Hanoi, open to remote.",
+    vi: "Nguyễn Đình Ngọc (Jade) một mình thiết kế và xây dựng trọn vẹn sản phẩm: ứng dụng giao dịch tự động, game 3D cho livestream, kính AI, phần mềm giọng đọc tiếng Việt và các hệ thống doanh nghiệp đang vận hành. Hà Nội, sẵn sàng làm việc từ xa.",
   },
   title: {
     en: "Jade — Full-stack Developer | Nguyen Dinh Ngoc",
     vi: "Jade — Lập trình viên Full-stack | Nguyễn Đình Ngọc",
   },
-  // The name as each language writes it, in two lines for the hero.
-  name: { en: "Nguyen\nDinh Ngoc", vi: "Nguyễn\nĐình Ngọc" },
+  name: { en: "Nguyen Dinh Ngoc", vi: "Nguyễn Đình Ngọc" },
   role: { en: "Full-stack Developer", vi: "Lập trình viên Full-stack" },
+  claim: {
+    en: "{n} products. One developer, end to end.",
+    vi: "{n} sản phẩm. Một người làm, từ đầu đến cuối.",
+  },
+  heroText: {
+    en: "Business systems, desktop apps, AI, games and hardware. I design it, build it, test it and ship it myself.",
+    vi: "Hệ thống doanh nghiệp, ứng dụng máy tính, AI, game và phần cứng. Tôi tự thiết kế, xây dựng, kiểm thử và phát hành.",
+  },
+  ngoc: {
+    en: "Ngọc is Vietnamese for jade.",
+    vi: "Ngọc, trong tiếng Anh là Jade.",
+  },
   otherLanguage: { en: "Tiếng Việt", vi: "English" },
-  menuOpen: { en: "Open menu", vi: "Mở menu" },
-  menuClose: { en: "Close menu", vi: "Đóng menu" },
+  menu: { en: "Menu", vi: "Danh mục" },
   mainNav: { en: "Main navigation", vi: "Điều hướng chính" },
   skip: { en: "Skip to content", vi: "Chuyển đến nội dung" },
-  seeBuilt: { en: "See what I built", vi: "Xem các sản phẩm đã xây dựng" },
-  cvButton: { en: "CV (EN / VI)", vi: "CV (VI / EN)" },
-  avatarAlt: {
-    en: "Jade — Nguyen Dinh Ngoc, full-stack developer",
-    vi: "Jade — Nguyễn Đình Ngọc, lập trình viên full-stack",
-  },
-  keyFacts: { en: "Key facts", vi: "Thông tin nổi bật" },
-  workLabel: { en: "Work", vi: "Hệ thống" },
+  seeBuilt: { en: "See the work", vi: "Xem sản phẩm" },
+  cvButton: { en: "Read my CV", vi: "Xem CV" },
+  avatarAlt: { en: "Jade, Nguyen Dinh Ngoc", vi: "Jade, Nguyễn Đình Ngọc" },
+  reel: { en: "A look at the products", vi: "Lướt qua các sản phẩm" },
+  pause: { en: "Pause", vi: "Tạm dừng" },
+  resume: { en: "Play", vi: "Chạy tiếp" },
   workHeading: {
-    en: "Systems I solo-developed",
-    vi: "Các hệ thống tôi phát triển độc lập",
+    en: "Built for the companies I worked at",
+    vi: "Xây dựng cho nơi tôi làm việc",
   },
   workIntro: {
-    en: "Each began inside a business I worked in. They run on private company data, so each is told as a design: the problem, the model, the decisions, what is built and what proves it.",
-    vi: "Mỗi hệ thống bắt đầu từ chính doanh nghiệp tôi từng làm việc. Các hệ thống vận hành trên dữ liệu riêng của doanh nghiệp, nên mỗi hệ thống được trình bày dưới dạng thiết kế: vấn đề, mô hình, các quyết định, những gì đã xây dựng và bằng chứng xác nhận.",
+    en: "Real people clocked in, got hired and got paid through these. I was the only developer on all three.",
+    vi: "Nhân viên đã chấm công, được tuyển và nhận lương qua các hệ thống này. Tôi là lập trình viên duy nhất của cả ba.",
   },
-  readCase: { en: "Read the case study →", vi: "Đọc chi tiết →" },
-  inWorksHeading: { en: "In the works", vi: "Đang thiết kế" },
-  inWorksIntro: {
-    en: "Hardware and AI products still in design. Details on request.",
-    vi: "Các sản phẩm phần cứng và AI đang trong giai đoạn thiết kế. Thông tin chi tiết xin được trao đổi khi có nhu cầu.",
+  ownHeading: { en: "Built for myself", vi: "Xây dựng cho chính tôi" },
+  ownIntro: {
+    en: "Nobody asked for these. I wanted them to exist, so I made them, alone and end to end.",
+    vi: "Không ai yêu cầu. Tôi muốn chúng tồn tại nên đã tự làm, một mình, từ đầu đến cuối.",
   },
-  inDesign: { en: "In design · ask me", vi: "Đang thiết kế · xin liên hệ" },
-  methodLabel: { en: "How I work", vi: "Cách làm việc" },
-  methodHeading: {
-    en: "AI agents build. Gates decide what ships.",
-    vi: "AI agent xây dựng. Các bước kiểm soát quyết định điều gì được phát hành.",
+  readCase: { en: "Read the case study", vi: "Đọc chi tiết" },
+  fullStory: { en: "The full story", vi: "Xem toàn bộ câu chuyện" },
+  howGotThere: { en: "How it got there", vi: "Hành trình đi đến kết quả" },
+  honest: { en: "To be clear", vi: "Nói rõ thêm" },
+  line: {
+    en: "Never crosses this line",
+    vi: "Không bao giờ vượt qua ranh giới này",
   },
-  methodIntro: {
-    en: "I direct AI coding agents through a process that does not rely on trusting them: a plan I approve, hooks that enforce it, specialist reviewers, evidence before every pull request, and a human merge.",
-    vi: "Tôi điều phối các AI agent lập trình theo một quy trình không dựa vào việc tin tưởng chúng: kế hoạch do tôi phê duyệt, các cơ chế tự động bảo đảm kế hoạch được tuân thủ, các bước rà soát chuyên trách, bằng chứng trước mỗi pull request, và việc hợp nhất mã do con người thực hiện.",
+  lineItems: {
+    en: "code, keys, prompts, logs",
+    vi: "mã nguồn, khóa, câu lệnh, nhật ký",
   },
-  step: { en: "Step", vi: "Bước" },
-  verifyHeading: {
-    en: "How I know the agent did what it says",
-    vi: "Cách tôi kiểm chứng agent đã làm đúng như báo cáo",
+  platformSide: { en: "The platform", vi: "Nền tảng" },
+  platformItems: {
+    en: "Accounts and teams\nAgent and routing settings\nApprovals\nUsage counts",
+    vi: "Tài khoản và nhóm\nCấu hình agent và định tuyến\nPhê duyệt\nSố lượng sử dụng",
   },
-  shipHeading: { en: "How I ship", vi: "Cách tôi phát hành" },
-  everySystem: { en: "On every system:", vi: "Trên mọi hệ thống:" },
-  projectsLabel: { en: "Projects", vi: "Dự án" },
-  live: { en: "Live", vi: "Đang hoạt động" },
+  yourSide: { en: "Your side", vi: "Phía bạn" },
+  yourItems: {
+    en: "Your code and files\nYour model keys\nThe agents, on your machines\nEvery log and result",
+    vi: "Mã nguồn và tệp của bạn\nKhóa mô hình của bạn\nCác agent chạy trên máy của bạn\nToàn bộ nhật ký và kết quả",
+  },
+  projectsHeading: { en: "Free to open right now", vi: "Mở ra dùng ngay" },
+  projectsIntro: {
+    en: "Public sites and tools, with their source on GitHub.",
+    vi: "Các trang web và công cụ công khai, kèm mã nguồn trên GitHub.",
+  },
+  live: { en: "Open it", vi: "Mở trang" },
   source: { en: "Source", vi: "Mã nguồn" },
   seeInUse: {
     en: "See it in use ({n} screens)",
@@ -1171,45 +1112,35 @@ export const home = {
   },
   deckLabel: { en: "{title} screens", vi: "Màn hình {title}" },
   closeDeck: { en: "Close {title} screens", vi: "Đóng màn hình {title}" },
-  followGithub: { en: "Follow on GitHub", vi: "Theo dõi trên GitHub" },
-  aboutLabel: { en: "About", vi: "Giới thiệu" },
+  methodHeading: {
+    en: "AI agents build. Gates decide what ships.",
+    vi: "AI agent xây dựng. Các bước kiểm soát quyết định điều gì được phát hành.",
+  },
+  methodIntro: {
+    en: "This is how one person ships this much without shipping junk: the agents are never simply trusted.",
+    vi: "Đây là cách một người làm được nhiều sản phẩm mà vẫn giữ chất lượng: không bao giờ chỉ dựa vào việc tin agent.",
+  },
+  verifyHeading: {
+    en: "How I know the agent did what it says",
+    vi: "Cách tôi kiểm chứng agent đã làm đúng như báo cáo",
+  },
+  shipHeading: {
+    en: "How each system ships",
+    vi: "Cách từng hệ thống được phát hành",
+  },
+  everySystem: { en: "On every system:", vi: "Trên mọi hệ thống:" },
   aboutHeading: {
-    en: "Building from Vietnam, shipping globally",
-    vi: "Xây dựng từ Việt Nam, phát hành ra toàn cầu",
+    en: "Economics student, self-taught engineer",
+    vi: "Sinh viên kinh tế, kỹ sư tự học",
   },
-  aboutMore: {
-    en: "The work covers the whole stack — schema to UI to edge, every seam in between. Business platforms, AI apps, client sites, calculators and tools, each tailored to a job no template will fit. If the problem needs someone who can hold the business logic, the data model, and the deploy pipeline in one head at once, that's the seat I was built for.",
-    vi: "Công việc của tôi trải rộng toàn bộ hệ thống, từ cấu trúc dữ liệu, giao diện đến hạ tầng biên, cùng mọi điểm nối giữa chúng: nền tảng doanh nghiệp, ứng dụng AI, website cho khách hàng, công cụ tính toán và tiện ích, mỗi sản phẩm được thiết kế riêng cho một bài toán không có khuôn mẫu sẵn. Nếu bài toán cần một người nắm cùng lúc nghiệp vụ, mô hình dữ liệu và quy trình triển khai, đây là vị trí tôi có thể đóng góp tốt.",
-  },
-  location: { en: "Location", vi: "Địa điểm" },
-  locationValue: { en: "Hanoi, Vietnam", vi: "Hà Nội, Việt Nam" },
-  education: { en: "Education", vi: "Học vấn" },
-  educationValue: {
-    en: "Foreign Trade University (FTU)",
-    vi: "Trường Đại học Ngoại thương (FTU)",
-  },
-  focus: { en: "Focus", vi: "Lĩnh vực" },
-  focusValue: {
-    en: "Full-stack apps · Business platforms · AI · Computer vision · Web design",
-    vi: "Ứng dụng full-stack · Nền tảng doanh nghiệp · AI · Thị giác máy tính · Thiết kế web",
-  },
-  status: { en: "Status", vi: "Trạng thái" },
-  bring: { en: "What I bring", vi: "Điểm mạnh" },
-  fullCv: { en: "Full CV & résumé", vi: "Xem CV đầy đủ" },
-  stackLabel: { en: "Stack", vi: "Công nghệ" },
-  stackHeading: {
-    en: "Technologies I work with",
-    vi: "Các công nghệ tôi sử dụng",
-  },
-  contactLabel: { en: "Contact", vi: "Liên hệ" },
-  contactHeading: { en: "Get in touch", vi: "Liên hệ với tôi" },
-  contactLine: {
-    en: "Based in Hanoi. Call or email me directly.",
-    vi: "Hiện sống tại Hà Nội. Anh chị có thể gọi điện hoặc gửi email trực tiếp cho tôi.",
+  stackHeading: { en: "What I work with", vi: "Công nghệ tôi sử dụng" },
+  contactHeading: {
+    en: "Have something hard to build?",
+    vi: "Bạn có bài toán khó cần giải?",
   },
   phone: { en: "Phone", vi: "Điện thoại" },
   footer: {
-    en: "Full-stack developer, Hanoi",
-    vi: "Lập trình viên full-stack, Hà Nội",
+    en: "Designed and built by Jade, Hanoi",
+    vi: "Thiết kế và xây dựng bởi Jade, Hà Nội",
   },
 } satisfies Record<string, T>;
