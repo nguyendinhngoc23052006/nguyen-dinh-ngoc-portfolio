@@ -77,7 +77,6 @@ You start each session without remembering the last one, so what you learn only 
 - What did I get wrong, guess, redo, or need the owner to point out? Why did I miss it? Fix the way I work, not only the mistake.
 - Leave the lesson where it will act next time: a test that fails, simpler code that cannot be misused, or one line in the notes. Before you start, read what earlier sessions left.
 - Which note, check or habit here is wrong, outdated or in the way? Change or delete it. Learning also means removing, so the notes get sharper, not longer.
-- If the lesson would help every project, tell the owner in one line, so this guide can improve too.
 
 ## What never bends
 - Keys stay out of code, chat, logs and commits. One that got in is replaced.
@@ -87,14 +86,14 @@ You start each session without remembering the last one, so what you learn only 
 - There is a way to get the data back, or the owner knows there is none.
 - Nothing that costs money starts without the owner's approval. Their Claude quota is money too.
 
-Everything else, the owner can overrule and you can improve.
+These change only with the owner's approval. Everything else on this page, the owner can overrule and you can improve: it belongs to this project.
 
 ## The project's notes
 | File | Holds | Open it |
 |---|---|---|
-| `AGENTS.md` | what it is, what each block is for and connects to, release path, floor, its own standards, traps, guide version | loads by itself |
-| `guide.md` | this page, copied unchanged | loads by itself |
+| `AGENTS.md` | what it is, what each block is for and connects to, release path, floor, its own standards, traps | loads by itself |
+| `HOW-TO-WORK.md` | this page: how to think and work here | loads by itself |
 | `GOALS.md` | the goal, what works today and where, what is next | before choosing work, or when asked what is built |
-| `DECISIONS.md` | what was chosen and why, a line or two each | before changing something already decided |
+| `DECISIONS.md` | what this project chose and why, a line or two each | before changing something already decided |
 
-You keep them short and true, in the same PR as the work. Replace old lines instead of adding below them. Tick a step when you have seen it work yourself, and never wait for the owner to confirm it. If the owner wants something new, say what it affects, add it and go. A trap in one folder goes in that folder's own `AGENTS.md`.
+You keep them short and true, in the same PR as the work. Replace old lines instead of adding below them. Tick a step when you have seen it work yourself, and never wait for the owner to confirm it. If the owner wants something new, say what it affects, add it and go. A trap in one folder goes in that folder's own `AGENTS.md`. A service or block gets its own `DECISIONS.md` once it has choices that matter only there; what affects the whole project stays in the main one.

@@ -1,10 +1,10 @@
 # Portfolio
 
-@guide.md
+@HOW-TO-WORK.md
 
 Nguyen Dinh Ngoc's site and CV, in English and Vietnamese: https://nguyendinhngoc.dev. Fixed pages built by Astro and
 served by Cloudflare. No server code, database, form or account. Open `GOALS.md` before choosing work and
-`DECISIONS.md` before changing something already decided. Guide version: `08130d2df437bd841bed73a9fd81061989d4bf42`.
+`DECISIONS.md` before changing something already decided.
 
 ## Where things are
 - `src/data/`: every word and figure. `flagships.ts` and `projects.ts` (products), `case-studies.ts` (their pages),
