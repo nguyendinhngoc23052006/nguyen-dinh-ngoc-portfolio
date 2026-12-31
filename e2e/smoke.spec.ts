@@ -26,6 +26,23 @@ test("responses include security headers", async ({ request }) => {
   );
 });
 
+test("old CV links in sent applications still open the CV", async ({
+  request,
+}) => {
+  for (const old of ["/jade-cv.pdf", "/jade-cv-vi.pdf"]) {
+    const res = await request.get(old);
+    expect(res.status(), old).toBe(200);
+    expect(res.headers()["content-type"], old).toContain("application/pdf");
+  }
+});
+
+test("a wrong address says so and leads home", async ({ page }) => {
+  const res = await page.goto("/work/nothing-here");
+  expect(res?.status()).toBe(404);
+  await page.getByRole("link", { name: "Home" }).click();
+  await expect(page).toHaveURL("/");
+});
+
 test("cv page loads and has download link", async ({ page }) => {
   await page.goto("/cv");
   await expect(page).toHaveTitle(/Jade — CV/);

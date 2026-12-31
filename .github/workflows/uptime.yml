@@ -1,7 +1,7 @@
 name: Uptime
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 jobs:
   health:
@@ -14,8 +14,8 @@ jobs:
           PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
         run: |
           if [ -z "$PRODUCTION_URL" ]; then
-            echo "PRODUCTION_URL not set — skipping (add it in Settings → Actions → Variables after step 10.5)"
-            exit 0
+            echo "PRODUCTION_URL not set: nothing checked"
+            exit 1
           fi
           # Cloudflare Bot Fight Mode 403s the default `curl/x.y.z` UA before the
           # Worker sees the request. Present as a current Chrome top-level navigation.

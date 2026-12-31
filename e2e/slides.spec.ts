@@ -92,7 +92,7 @@ test("every project's screens open, move with one pair of arrows and a thumbnail
 });
 
 test.describe("on a phone", () => {
-  test.use({ viewport: { width: 390, height: 844 } });
+  test.use({ viewport: { width: 360, height: 780 } });
   test("a swipe moves the counter, and the deck is as tall as the slide on screen", async ({
     page,
   }) => {
@@ -126,17 +126,16 @@ test.describe("on a phone", () => {
       }
     }
   });
-  test("case studies fit the width, in both languages", async ({ page }) => {
-    for (const path of await caseStudyPaths(page)) {
-      for (const p of [path, `${path}/vi`]) {
-        await page.goto(p);
-        expect(
-          await page.evaluate(
-            () => document.documentElement.scrollWidth > window.innerWidth,
-          ),
-          p,
-        ).toBe(false);
-      }
+  test("every page fits the width, in both languages", async ({ page }) => {
+    const paths = (await caseStudyPaths(page)).flatMap((p) => [p, `${p}/vi`]);
+    // Not window.innerWidth: a phone widens it to fit a page that is too wide.
+    const width = page.viewportSize()?.width ?? 0;
+    for (const p of ["/", "/vi", "/cv", "/cv/vi", ...paths]) {
+      await page.goto(p);
+      const wide = await page.evaluate(
+        () => document.documentElement.scrollWidth,
+      );
+      expect(wide, p).toBeLessThanOrEqual(width);
     }
   });
 });

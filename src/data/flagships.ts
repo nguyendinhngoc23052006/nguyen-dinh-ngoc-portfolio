@@ -1,5 +1,5 @@
 // The products I built on my own, each with its own world on the home page and
-// its own page at /work/<slug>. Same rules as the case studies in portfolio.ts:
+// its own page at /work/<slug>. Same rules as the case studies in case-studies.ts:
 // both languages for every text, and every figure listed in `figures` with the
 // file in that product's repository it was read from; a test fails otherwise.
 import type { T } from "./text";

@@ -161,6 +161,8 @@ export function start(canvas: HTMLCanvasElement) {
   let cuts = 0;
   let halfH = 1;
   let halfW = 1;
+  // The free space between the name and the words, in the scene's units.
+  const room = { size: 0, middle: 0 };
   const resize = () => {
     const w = window.innerWidth;
     const h = canvas.clientHeight || window.innerHeight;
@@ -169,6 +171,14 @@ export function start(canvas: HTMLCanvasElement) {
     camera.updateProjectionMatrix();
     halfH = Math.tan((16 * Math.PI) / 180) * 6;
     halfW = halfH * camera.aspect;
+    const name = document.querySelector(".hero .display");
+    const words = document.querySelector(".hero-say");
+    if (name && words) {
+      const from = name.getBoundingClientRect().bottom + window.scrollY;
+      const to = words.getBoundingClientRect().top + window.scrollY;
+      room.size = Math.max(0, ((to - from) / h) * 2 * halfH);
+      room.middle = halfH * (1 - (from + to) / h);
+    }
     uniforms.uSize.value =
       h * renderer.getPixelRatio() * (small ? 0.03 : 0.0215) * 1.14 ** cuts;
   };
@@ -327,12 +337,14 @@ export function start(canvas: HTMLCanvasElement) {
       board: 1.12,
     };
     zoom += ((fit[near] ?? 1) - zoom) * 0.06;
-    points.scale.setScalar(scale * zoom);
-    // On a phone the opening stone sits between the name and the words below it.
-    const top = Math.max(0, 1 - at);
+    // On a phone the opening stone fits between the name and the words below it.
+    const top = wide ? 0 : Math.max(0, 1 - at);
+    points.scale.setScalar(
+      (scale + (Math.min(scale, room.size * 0.6) - scale) * top) * zoom,
+    );
     points.position.set(
       wide ? halfW * 0.44 : 0,
-      wide ? 0 : halfH * (0.38 - 0.36 * top),
+      wide ? 0 : halfH * 0.38 * (1 - top) + room.middle * top,
       0,
     );
     renderer.render(scene, camera);

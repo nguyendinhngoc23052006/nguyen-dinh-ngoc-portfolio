@@ -9,6 +9,7 @@ responsibly.
 **Subject line:** `[SECURITY] nguyen-dinh-ngoc-portfolio`
 
 Please include:
+
 - A description of the vulnerability
 - Steps to reproduce
 - Potential impact
@@ -24,7 +25,6 @@ security policies.
 
 ## Security Measures
 
-- **Server-side input validation** on all API endpoints
-- **Security headers** (CSP, HSTS, X-Frame-Options, etc.)
-- **Automated dependency scanning** via Dependabot and CodeQL
-- **Secret scanning** enabled on the repository
+- **No server code**, so nothing on the site takes input
+- **Security headers** (CSP, HSTS, X-Frame-Options, etc.) on every page
+- **Dependabot** for dependency updates and alerts

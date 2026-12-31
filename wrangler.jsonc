@@ -1,14 +1,14 @@
+// Serves the built site from Cloudflare. No code runs there: headers are in public/_headers, old addresses in
+// public/_redirects.
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nguyen-dinh-ngoc-portfolio",
-  "compatibility_date": "2026-07-11",
-  "compatibility_flags": ["nodejs_compat"],
-  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-12-10",
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
-    // Astro emits /cv as the canonical URL (trailingSlash: "never") but the
-    // built file is /cv/index.html. Without this setting Cloudflare Assets'
-    // default `auto-trailing-slash` 301s /cv → /cv/, which then loops against
-    // any explicit trailing-slash-strip rule.
-    "html_handling": "drop-trailing-slash"
+    // Astro writes /cv as cv/index.html; this serves it at /cv, the address every link and the sitemap use.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
   }
 }
