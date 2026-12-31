@@ -36,7 +36,10 @@ for (const path of [
   // A new address takes a few seconds to answer.
   for (let tries = 0; tries < 12 && status !== 200; tries++) {
     if (tries) await sleep(5000);
-    status = await fetch(url + path, { redirect: "manual" }).then(
+    status = await fetch(url + path, {
+      method: "HEAD",
+      redirect: "manual",
+    }).then(
       (r) => r.status,
       (e) => e.message,
     );
