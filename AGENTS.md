@@ -4,7 +4,7 @@
 
 Nguyen Dinh Ngoc's site and CV, in English and Vietnamese: https://nguyendinhngoc.dev. Fixed pages built by Astro and
 served by Cloudflare. No server code, database, form or account. Open `GOALS.md` before choosing work and
-`DECISIONS.md` before changing something already decided. Guide version: `f51e6b25379967f6113231b162ac9958cc1bf17b`.
+`DECISIONS.md` before changing something already decided. Guide version: `08130d2df437bd841bed73a9fd81061989d4bf42`.
 
 ## Where things are
 - `src/data/`: every word and figure. `flagships.ts` and `projects.ts` (products), `case-studies.ts` (their pages),
@@ -20,12 +20,12 @@ A new product is an entry in `flagships.ts`, a palette in `worlds.css`, a shape 
 `HomePage.astro`.
 
 ## Release path: straight to live
-`main` is live. The agent does all of it; the owner gives a yes to go live.
+`main` is live. The agent does all of it; the owner approves going live.
 - PR: `CI` runs lint, types, unit and browser tests, then puts that same build at its own address and links it on the PR.
 - Merge: `Deploy Production` builds, uploads, opens the pages at the new version's address, then switches everyone over.
   The branch rule only lets in what was tested on top of the latest `main`, so nothing is tested twice.
 - Undo: run `Rollback`, then revert the PR.
-- Nothing comes after the preview, so open it as a visitor would, on a phone and a desktop, before asking for the yes.
+- Nothing comes after the preview, so open it as a visitor would, on a phone and a desktop, before asking for approval.
 - `npm run check` runs everything here. Small updates merge and deploy themselves; big ones wait for you.
 - `Uptime` opens the live site every 30 minutes and emails the owner when it fails.
 
