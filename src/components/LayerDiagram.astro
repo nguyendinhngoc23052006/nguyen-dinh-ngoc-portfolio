@@ -2,8 +2,9 @@
 // biome-ignore-all lint/correctness/noUnusedImports: symbols used in the Astro template below the frontmatter fence, which biome cannot see
 // biome-ignore-all lint/correctness/noUnusedVariables: constants used in the Astro template below the frontmatter fence, which biome cannot see
 // A system's model as layers of blocks, left to right. Drawn from the
-// case study's `model` in src/data/portfolio.ts, so it cannot drift from it.
-import type { CaseStudy, Lang } from "../data/portfolio";
+// case study's `model` in src/data/case-studies.ts, so it cannot drift from it.
+import type { CaseStudy } from "../data/case-studies";
+import type { Lang } from "../data/text";
 
 interface Props {
   model: NonNullable<CaseStudy["model"]>;

@@ -1,5 +1,4 @@
 import cloudflare from "@astrojs/cloudflare";
-import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
@@ -25,14 +24,10 @@ export default defineConfig({
   },
   adapter: cloudflare({ imageService: "compile" }),
   integrations: [
-    react(),
     sitemap({
       // /cv is meta robots="noindex"; keep it out of the sitemap too.
-      // /api/* and /health are Astro endpoints, not indexable pages.
-      filter: (page) =>
-        !page.includes("/cv") &&
-        !page.includes("/api/") &&
-        !page.includes("/health"),
+      // /health is an endpoint, not an indexable page.
+      filter: (page) => !page.includes("/cv") && !page.includes("/health"),
     }),
   ],
   security: {

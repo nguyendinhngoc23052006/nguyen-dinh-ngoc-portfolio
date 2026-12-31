@@ -1,29 +1,22 @@
 ---
+import { caseStudies } from "../data/case-studies";
+import { availability, cvSkills, education, languages } from "../data/cv";
 // biome-ignore-all lint/correctness/noUnusedVariables: constants used in the Astro template below the frontmatter fence, which biome cannot see
 // biome-ignore-all lint/correctness/noUnusedImports: symbols used in the Astro template below the frontmatter fence, which biome cannot see
 import { flagship, flagships } from "../data/flagships";
 import {
   aboutIntro,
-  availability,
-  caseStudies,
   contactInfo,
-  cvSkills,
-  education,
   home,
-  howIShip,
-  howIVerify,
-  howIWork,
-  type Lang,
-  languages,
   navLinks,
-  projects,
   SITE_URL,
-  shipRules,
-  type T,
   traits,
-} from "../data/portfolio";
+} from "../data/home";
+import { howIShip, howIVerify, howIWork, shipRules } from "../data/how-i-work";
+import { projects } from "../data/projects";
 import screens from "../data/screens.json";
 import { decks } from "../data/slides";
+import type { Lang, T } from "../data/text";
 import GameWall from "./GameWall.astro";
 import Head from "./Head.astro";
 import Scene from "./Scene.astro";

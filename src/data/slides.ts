@@ -3,7 +3,7 @@
 // and capture date live in screens.json, written by scripts/import-screens.mjs.
 // The three systems run on invented demo data (no real staff, applicants,
 // faces or pay); the public projects are their live sites.
-import type { T } from "./portfolio";
+import type { T } from "./text";
 
 export interface Slide {
   /** `<deck>/<file>` — a key of screens.json and public/work/<deck>/<file>.webp */

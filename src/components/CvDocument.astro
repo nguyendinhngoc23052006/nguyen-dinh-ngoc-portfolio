@@ -1,27 +1,26 @@
 ---
-// biome-ignore-all lint/correctness/noUnusedImports: symbols used in the Astro template below the frontmatter fence, which biome cannot see
-// biome-ignore-all lint/correctness/noUnusedVariables: constants used in the Astro template below the frontmatter fence, which biome cannot see
-// The CV in one language. /cv renders it in English, /cv/vi in Vietnamese;
-// both read the same entries in src/data/portfolio.ts, so they cannot drift.
-// The 2-page ceiling is enforced at build time by scripts/generate-cv-pdf.mjs.
-// Order follows how recruiters read: who, what I do, where I worked, what I
-// built, how, then skills and education. Depth lives on the case-study pages.
-import { flagships } from "../data/flagships";
+import { caseStudies } from "../data/case-studies";
 import {
   availability,
-  caseStudies,
-  contactInfo,
   cvMethod,
   cvSkills,
   cvSummary,
   cvTitle,
   education,
   experience,
-  type Lang,
   languages,
-  projects,
-  SITE_URL,
-} from "../data/portfolio";
+} from "../data/cv";
+// biome-ignore-all lint/correctness/noUnusedImports: symbols used in the Astro template below the frontmatter fence, which biome cannot see
+// biome-ignore-all lint/correctness/noUnusedVariables: constants used in the Astro template below the frontmatter fence, which biome cannot see
+// The CV in one language. /cv renders it in English, /cv/vi in Vietnamese;
+// both read the same entries in src/data, so they cannot drift.
+// The 2-page ceiling is enforced at build time by scripts/generate-cv-pdf.mjs.
+// Order follows how recruiters read: who, what I do, where I worked, what I
+// built, how, then skills and education. Depth lives on the case-study pages.
+import { flagships } from "../data/flagships";
+import { contactInfo, SITE_URL } from "../data/home";
+import { projects } from "../data/projects";
+import type { Lang } from "../data/text";
 import Head from "./Head.astro";
 import "../styles/globals.css";
 

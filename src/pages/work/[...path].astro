@@ -13,15 +13,11 @@ import SlideDeck from "../../components/SlideDeck.astro";
 import TradingChart from "../../components/TradingChart.astro";
 import VisorModel from "../../components/VisorModel.astro";
 import VoiceSamples from "../../components/VoiceSamples.astro";
+import { type CaseStudy, caseStudies } from "../../data/case-studies";
 import { type Flagship, flagships } from "../../data/flagships";
-import {
-  type CaseStudy,
-  caseStudies,
-  type Lang,
-  SITE_URL,
-  type T,
-} from "../../data/portfolio";
+import { SITE_URL } from "../../data/home";
 import { decks } from "../../data/slides";
+import type { Lang, T } from "../../data/text";
 import "../../styles/globals.css";
 import "../../styles/worlds.css";
 import "../../styles/work.css";
