@@ -1,0 +1,22 @@
+---
+// What Cloudflare answers for an address that does not exist.
+import Head from "../components/Head.astro";
+import "../styles/globals.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head />
+    <title>Page not found | Nguyen Dinh Ngoc</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body class="grid min-h-screen place-content-center gap-4 p-6 text-center">
+    <h1 class="text-3xl font-bold">This page does not exist</h1>
+    <p lang="vi" class="text-muted-foreground">Trang này không tồn tại.</p>
+    <p class="flex justify-center gap-6">
+      <a class="py-3 text-accent underline" href="/">Home</a>
+      <a class="py-3 text-accent underline" href="/vi" lang="vi">Trang chủ</a>
+    </p>
+  </body>
+</html>

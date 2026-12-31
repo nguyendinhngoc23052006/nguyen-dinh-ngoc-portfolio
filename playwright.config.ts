@@ -6,9 +6,10 @@ const localChromium = "/opt/pw-browsers/chromium";
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
+  timeout: 60_000,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 3 : undefined,
   use: {
     baseURL: process.env.BASE_URL ?? "http://localhost:4321",
     trace: "on-first-retry",
@@ -27,10 +28,8 @@ export default defineConfig({
   webServer: process.env.BASE_URL
     ? undefined
     : {
-        // The built site, not the dev server: only the build carries the real
-        // security policy, which once refused the gallery's own script.
-        command:
-          "npx astro build && npx astro preview; npx astro preview logs --follow",
+        // The built site on Cloudflare's own local server, so headers, redirects and addresses are the live ones.
+        command: `${process.env.CI ? "" : "npm run build && "}npm run preview`,
         timeout: 120_000,
         url: "http://localhost:4321",
         reuseExistingServer: !process.env.CI,

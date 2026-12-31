@@ -1,43 +1,119 @@
+# Everything a change must pass, on its PR. The branch rule needs these five job names and a branch that holds main's
+# latest code, so what merges is exactly what was tested and nothing is tested again after it.
 name: CI
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
+concurrency:
+  group: ci-${{ github.head_ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
 jobs:
-  tests:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: lts/*
-          cache: npm
-      - run: npm ci
-      - run: npm test
   lint:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
+    timeout-minutes: 5
+    steps: &quick
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npm run lint
+      - run: npm run $JOB
+        env:
+          JOB: ${{ github.job == 'tests' && 'test' || github.job }}
   typecheck:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    timeout-minutes: 5
+    steps: *quick
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *quick
+
+  # Builds the site once, clicks through it on Cloudflare's local server, and hands that same build to the preview.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run build
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+          retention-days: 1
+
+  # Dependabot and forks get no deploy keys: skipping counts as passing.
+  deploy-preview:
+    needs: e2e
+    if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - id: upload
+        run: node scripts/upload-version.mjs --preview-alias "pr-$PR"
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Put the preview's address on the PR, once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          URL: ${{ steps.upload.outputs.url }}
+        run: |
+          mark="<!-- deploy-preview-comment -->"
+          at="repos/$GITHUB_REPOSITORY/issues"
+          id=$(gh api "$at/$PR/comments" --paginate --jq ".[] | select(.body | startswith(\"$mark\")) | .id" | head -1)
+          if [ -n "$id" ]; then to="$at/comments/$id" how=PATCH; else to="$at/$PR/comments" how=POST; fi
+          gh api -X "$how" "$to" -f body="$mark
+          **Preview:** $URL" --silent
+
+  # Small updates merge themselves once everything passed. GitHub starts nothing from a merge a workflow made, so this
+  # starts the deploy too. Big ones come alone and wait.
+  dependabot-merge:
+    needs: [lint, typecheck, tests, e2e]
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && contains(github.event.pull_request.title, 'minor-and-patch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - run: |
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f merge_method=squash -f sha="$SHA"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-production.yml/dispatches" -f ref=main

@@ -1,31 +1,25 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { type Flagship, flagships, games } from "./flagships";
-import metrics from "./metrics.json";
-import * as portfolio from "./portfolio";
+import { caseStudies } from "./case-studies";
 import {
-  aboutIntro,
   availability,
-  caseStudies,
-  contactInfo,
   cvMethod,
   cvSkills,
   cvSummary,
   cvTitle,
   education,
   experience,
-  home,
-  howIShip,
-  howIVerify,
-  howIWork,
   languages,
-  n,
-  navLinks,
-  projects,
-  shipRules,
-  type T,
-  traits,
-} from "./portfolio";
+} from "./cv";
+import { type Flagship, flagships, games } from "./flagships";
+import { aboutIntro, contactInfo, home, navLinks, traits } from "./home";
+import { howIShip, howIVerify, howIWork, shipRules } from "./how-i-work";
+import metrics from "./metrics.json";
+import { projects } from "./projects";
+import { n, type T } from "./text";
+
+// Every content file in this folder, so a new one is checked without being listed.
+const everyFile = import.meta.glob(["./*.ts", "!./*.test.ts"], { eager: true });
 
 // Every bilingual text the CV renders, so one missing translation or a
 // forgotten "[ĐIỀN: …]" placeholder fails here instead of in a sent CV.
@@ -218,7 +212,7 @@ describe("CV content", () => {
   });
 
   it("never names the private orchestration setup", () => {
-    const everything = JSON.stringify({ portfolio, metrics });
+    const everything = JSON.stringify([everyFile, metrics]);
     expect(namesPrivateSetup(everything)).toBe(false);
   });
 

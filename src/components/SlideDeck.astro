@@ -1,13 +1,11 @@
 ---
-// biome-ignore-all lint/correctness/noUnusedImports: symbols used in the Astro template below the frontmatter fence, which biome cannot see
-// biome-ignore-all lint/correctness/noUnusedVariables: constants used in the Astro template below the frontmatter fence, which biome cannot see
+import screens from "../data/screens.json";
+import { decks } from "../data/slides";
 // A product's screens in use: one large screen, what is happening on it, and a
 // row of thumbnails. One pair of arrows, the arrow keys, a swipe or a thumbnail
 // move it. Every slide is a plain image and text, so the deck reads in order
 // with no script, in print and in a screen reader.
-import type { Lang } from "../data/portfolio";
-import screens from "../data/screens.json";
-import { decks } from "../data/slides";
+import type { Lang } from "../data/text";
 
 interface Props {
   deck: string;

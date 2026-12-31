@@ -1,20 +1,19 @@
 import { expect, test } from "@playwright/test";
-import { HEALTH_PATH, HOME_PATH } from "./_mocks";
 
 test("home page has correct title", async ({ page }) => {
-  await page.goto(HOME_PATH);
+  await page.goto("/");
   await expect(page).toHaveTitle(
     "Jade — Full-stack Developer | Nguyen Dinh Ngoc",
   );
 });
 
 test("health endpoint returns 200", async ({ request }) => {
-  const response = await request.get(HEALTH_PATH);
+  const response = await request.get("/health");
   expect(response.ok()).toBeTruthy();
 });
 
 test("responses include security headers", async ({ request }) => {
-  const res = await request.get(HEALTH_PATH);
+  const res = await request.get("/health");
   expect(res.headers()["x-content-type-options"]).toBe("nosniff");
   expect(res.headers()["x-frame-options"]).toBe("DENY");
   expect(res.headers()["referrer-policy"]).toBe(
@@ -25,6 +24,23 @@ test("responses include security headers", async ({ request }) => {
   expect(page.headers()["content-security-policy"]).toContain(
     "script-src 'self'",
   );
+});
+
+test("old CV links in sent applications still open the CV", async ({
+  request,
+}) => {
+  for (const old of ["/jade-cv.pdf", "/jade-cv-vi.pdf"]) {
+    const res = await request.get(old);
+    expect(res.status(), old).toBe(200);
+    expect(res.headers()["content-type"], old).toContain("application/pdf");
+  }
+});
+
+test("a wrong address says so and leads home", async ({ page }) => {
+  const res = await page.goto("/work/nothing-here");
+  expect(res?.status()).toBe(404);
+  await page.getByRole("link", { name: "Home" }).click();
+  await expect(page).toHaveURL("/");
 });
 
 test("cv page loads and has download link", async ({ page }) => {

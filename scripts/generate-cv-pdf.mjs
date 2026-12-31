@@ -17,11 +17,11 @@ const PORT = 4322;
 const TARGETS = [
   {
     url: `http://127.0.0.1:${PORT}/cv/`,
-    out: "dist/client/Nguyen-Dinh-Ngoc-CV-EN.pdf",
+    out: "dist/Nguyen-Dinh-Ngoc-CV-EN.pdf",
   },
   {
     url: `http://127.0.0.1:${PORT}/cv/vi/`,
-    out: "dist/client/Nguyen-Dinh-Ngoc-CV-VI.pdf",
+    out: "dist/Nguyen-Dinh-Ngoc-CV-VI.pdf",
   },
 ];
 
@@ -60,9 +60,6 @@ function countPdfPages(path) {
 }
 
 async function main() {
-  // Serve the prerendered static output directly. `astro preview` boots the
-  // Cloudflare adapter's SSR harness which can 500 on /cv/ in this sandbox;
-  // the built dist/client/ already contains a valid cv/index.html.
   const server = spawn(
     "python3",
     [
@@ -70,7 +67,7 @@ async function main() {
       "http.server",
       String(PORT),
       "--directory",
-      "dist/client",
+      "dist",
       "--bind",
       "127.0.0.1",
     ],
@@ -125,7 +122,7 @@ async function main() {
       if (pages > MAX_PAGES) {
         throw new Error(
           `CV PDF is ${pages} pages; the ceiling is ${MAX_PAGES}. ` +
-            `Trim src/components/CvDocument.astro or src/data/portfolio.ts (compact cvSummary, ` +
+            `Trim src/components/CvDocument.astro or src/data/cv.ts (compact cvSummary, ` +
             `shorten trait notes, cap projects/skills, tighten @media print CSS in ` +
             `src/styles/globals.css).`,
         );

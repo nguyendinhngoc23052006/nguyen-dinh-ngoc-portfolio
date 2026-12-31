@@ -1,8 +1,9 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { caseStudies } from "./case-studies";
 import { flagships, games } from "./flagships";
-import { caseStudies, projects } from "./portfolio";
+import { projects } from "./projects";
 import screens from "./screens.json";
 import { decks } from "./slides";
 
