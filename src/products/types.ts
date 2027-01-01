@@ -3,7 +3,7 @@
 import type { T } from "../text";
 
 /** A claim about a system's design, with the place in that system's own design documents it comes from ("goals §5"). */
-export interface Claim extends T {
+interface Claim extends T {
   src: string;
 }
 
@@ -65,7 +65,7 @@ export interface Project {
   deck: string;
 }
 
-export interface Slide {
+interface Slide {
   /** `<deck>/<file>` — a key of screens.json and public/work/<deck>/<file>.webp */
   image: string;
   title: T;

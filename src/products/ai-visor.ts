@@ -2,8 +2,8 @@ import { same } from "../text";
 import type { Deck, Flagship } from "./types";
 
 const VISOR =
-  "iot-ai-visor docs/prototype/results/hardware.json, hardware/v1-v6";
-const VSR = "iot-ai-visor hardware/v6, rendered from its CAD model";
+  "iot-ai-visor@acb8e11 docs/prototype/results/hardware.json, hardware/v1-v6";
+const VSR = "iot-ai-visor@acb8e11 hardware/v6, rendered from its CAD model";
 
 export const product: Flagship = {
   slug: "ai-visor",

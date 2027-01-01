@@ -1,46 +1,15 @@
+# Once a day: does the live site answer? GitHub emails the owner when it does not. A deploy checks its own pages.
 name: Uptime
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "17 1 * * *"
   workflow_dispatch:
+permissions: {}
 jobs:
   health:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    timeout-minutes: 5
     steps:
-      - name: Check production health
+      - run: curl -fsS --retry 4 --retry-all-errors --retry-delay 20 "$PRODUCTION_URL/health"
         env:
           PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
-        run: |
-          if [ -z "$PRODUCTION_URL" ]; then
-            echo "PRODUCTION_URL not set: nothing checked"
-            exit 1
-          fi
-          # Cloudflare Bot Fight Mode 403s the default `curl/x.y.z` UA before the
-          # Worker sees the request. Present as a current Chrome top-level navigation.
-          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-          probe() {
-            curl -sS -o /dev/null -w "%{http_code}" \
-              -A "$UA" \
-              -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8' \
-              -H 'Accept-Language: en-US,en;q=0.9' \
-              -H 'Accept-Encoding: gzip, deflate, br' \
-              -H 'Upgrade-Insecure-Requests: 1' \
-              -H 'Sec-Fetch-Site: none' \
-              -H 'Sec-Fetch-Mode: navigate' \
-              -H 'Sec-Fetch-User: ?1' \
-              -H 'Sec-Fetch-Dest: document' \
-              --compressed \
-              "${PRODUCTION_URL}/health" || echo "000"
-          }
-          STATUS=$(probe)
-          if [ "$STATUS" = "403" ]; then
-            sleep 5
-            STATUS=$(probe)
-          fi
-          if [ "$STATUS" != "200" ]; then
-            echo "::error::Production health check failed — HTTP $STATUS from ${PRODUCTION_URL}/health"
-            exit 1
-          fi
-          echo "Health check passed — HTTP $STATUS"
