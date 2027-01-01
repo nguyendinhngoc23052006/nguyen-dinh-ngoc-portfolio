@@ -1,9 +1,10 @@
 import type { Deck, Flagship } from "./types";
 
-const EXAM = "auto-trading-terminal docs/evidence/holdout-5-trend50-result.txt";
+const EXAM =
+  "auto-trading-terminal@aeeeb20 docs/evidence/holdout-5-trend50-result.txt";
 const TRADING_LOG =
-  "auto-trading-terminal docs/evidence/RESULTS.md and intraday3-build.md";
-const ATT = "auto-trading-terminal docs/design";
+  "auto-trading-terminal@aeeeb20 docs/evidence/RESULTS.md and intraday3-build.md";
+const ATT = "auto-trading-terminal@b492cd4 docs/design";
 
 export const product: Flagship = {
   slug: "auto-trading-terminal",

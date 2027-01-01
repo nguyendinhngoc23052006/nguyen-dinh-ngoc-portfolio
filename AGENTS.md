@@ -28,7 +28,7 @@ palette in `worlds.css`, a shape in `shapes.ts` and a `<Scene>` in `home/OwnProd
 - Undo: run `Rollback`, then revert the PR.
 - Nothing comes after the preview, so open it as a visitor would, on a phone and a desktop, before asking for approval.
 - `npm run check` runs everything here. Small updates merge and deploy themselves; big ones wait for you.
-- `Uptime` opens the live site every 30 minutes and emails the owner when it fails.
+- `Uptime` opens the live site once a day; GitHub emails the owner when it fails.
 
 ## Standards
 - Only figures with a real source. Backtests are called backtests; trading screens use demo data, never a real account.
