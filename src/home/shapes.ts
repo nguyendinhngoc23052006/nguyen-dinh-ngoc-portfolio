@@ -329,7 +329,8 @@ const sampled = ["knight", "visor"];
 async function read(name: string, n: number): Promise<Shape> {
   const res = await fetch(`/media/${name}.bin`);
   if (!res.ok || !res.body) throw new Error(`${name}.bin: ${res.status}`);
-  const want = n * 8;
+  const have = Math.min(n, FULL);
+  const want = have * 8;
   const bytes = new Uint8Array(want);
   const reader = res.body.getReader();
   let got = 0;
@@ -340,7 +341,18 @@ async function read(name: string, n: number): Promise<Shape> {
     got += value.length;
   }
   reader.cancel().catch(() => {});
-  return Float32Array.from(new Int16Array(bytes.buffer), (v) => v / 16000);
+  const file = new Int16Array(bytes.buffer);
+  // More grains than the file holds: the rest sit a hair beside a real one.
+  const out = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) {
+    const k = (i % have) * 4;
+    const j = i < have ? 0 : 0.006;
+    out[i * 4] = file[k] / 16000 + (rnd() - 0.5) * j;
+    out[i * 4 + 1] = file[k + 1] / 16000 + (rnd() - 0.5) * j;
+    out[i * 4 + 2] = file[k + 2] / 16000 + (rnd() - 0.5) * j;
+    out[i * 4 + 3] = file[k + 3] / 16000;
+  }
+  return out;
 }
 
 /** One shape. The sampled two start as the plain stone and call `ready` with

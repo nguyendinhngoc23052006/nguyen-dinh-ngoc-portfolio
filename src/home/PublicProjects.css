@@ -5,9 +5,11 @@
   margin-top: 3.5rem;
 }
 .public > li > h3 {
-  margin-top: 1rem;
-  font-weight: 700;
+  margin-top: 1.25rem;
+  font-family: "Archivo", sans-serif;
+  font-weight: 600;
   font-size: 1.25rem;
+  letter-spacing: -0.02em;
 }
 .public > li > p {
   margin-top: 0.25rem;
@@ -31,11 +33,18 @@
   display: block;
   width: 100%;
   aspect-ratio: 1.55;
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   overflow: hidden;
   background: var(--panel);
   border: 1px solid var(--line);
   cursor: pointer;
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.cover:hover {
+  border-color: var(--edge);
+  box-shadow: 0 0 60px color-mix(in oklab, var(--hot) 18%, transparent);
 }
 .cover img {
   width: 100%;
@@ -54,10 +63,12 @@
   bottom: 0.75rem;
   padding: 0.375rem 0.75rem;
   border-radius: 0.375rem;
-  background: var(--hot);
-  color: var(--on-hot);
-  font-weight: 600;
-  font-size: 0.875rem;
+  background: rgb(2 10 8 / 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--edge);
+  color: var(--fg);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
 }
 .deck-pop {
   width: min(76rem, calc(100vw - 1.5rem));
@@ -65,11 +76,12 @@
   overflow-y: auto;
   margin: auto;
   padding: clamp(1rem, 2.5vw, 2rem);
-  border-radius: 1rem;
-  border: 0;
+  border-radius: 1.5rem;
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 120px rgb(0 0 0 / 0.7);
 }
 .deck-pop::backdrop {
-  background: rgb(0 40 30 / 0.7);
+  background: rgb(0 6 4 / 0.72);
   backdrop-filter: blur(6px);
 }
 .deck-pop:popover-open {
@@ -88,7 +100,8 @@
   gap: 1rem;
 }
 .deck-head h3 {
-  font-weight: 700;
+  font-family: "Archivo", sans-serif;
+  font-weight: 600;
   font-size: 1.5rem;
   letter-spacing: -0.02em;
 }
@@ -98,7 +111,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   cursor: pointer;
 }
 .deck-head svg {

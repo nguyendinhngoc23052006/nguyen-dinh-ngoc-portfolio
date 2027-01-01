@@ -10,15 +10,15 @@
   align-items: center;
   gap: 1.75rem;
   height: 4rem;
-  font-weight: 600;
-  font-size: 0.9375rem;
+  font-weight: 500;
+  font-size: 0.875rem;
   color: var(--fg);
   transition: color 0.4s;
 }
 .bar .mark {
   font-family: "Archivo", sans-serif;
-  font-variation-settings: "wdth" 118;
-  font-weight: 800;
+  font-variation-settings: "wdth" 110;
+  font-weight: 700;
   font-size: 1.375rem;
   letter-spacing: -0.02em;
   margin-right: auto;
@@ -35,7 +35,8 @@
   position: absolute;
   inset: 0 0 auto;
   height: 4rem;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
   backdrop-filter: blur(14px);
   transition: background-color 0.4s;
   z-index: -1;

@@ -17,7 +17,7 @@ const fill = (x: T, vars: Record<string, string | number>) =>
 const size = screens as Record<string, { width: number; height: number }>;
 ---
 
-<section id="projects" class="solid world w-paper"><div class="part wrap">
+<section id="projects" class="solid world w-paper" data-name={t(home.projectsHeading)}><div class="part wrap">
   <h2 class="display">{t(home.projectsHeading)}</h2>
   <p class="lead">{t(home.projectsIntro)}</p>
   <ul class="public">

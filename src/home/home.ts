@@ -109,3 +109,27 @@ if (canvas)
   requestAnimationFrame(() => {
     import("./stone").then((m) => m.start(canvas)).catch(() => canvas.remove());
   });
+
+// The chapter readout: the number and name of the section in the middle of the screen.
+const rail = document.querySelector<HTMLElement>("[data-rail]");
+const chapters = [...document.querySelectorAll<HTMLElement>("[data-name]")];
+if (rail && chapters.length) {
+  const num = rail.querySelector<HTMLElement>("[data-rail-num]");
+  const name = rail.querySelector<HTMLElement>("[data-rail-name]");
+  const total = String(chapters.length).padStart(2, "0");
+  const at = new IntersectionObserver(
+    (es) => {
+      for (const e of es) {
+        if (!e.isIntersecting) continue;
+        const i = chapters.indexOf(e.target as HTMLElement);
+        if (num)
+          num.textContent = `${String(i + 1).padStart(2, "0")} / ${total}`;
+        if (name) name.textContent = chapters[i].dataset.name ?? "";
+        // The opening screen has its own readout along the bottom.
+        rail.classList.toggle("first", i === 0);
+      }
+    },
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  for (const c of chapters) at.observe(c);
+}

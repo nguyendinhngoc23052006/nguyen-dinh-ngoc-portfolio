@@ -10,17 +10,22 @@
 .about p:not(.lead) {
   margin-top: 1rem;
   line-height: 1.6;
+  color: var(--soft);
 }
 .about .lead {
   margin-bottom: 1.5rem;
   color: var(--fg);
 }
 .face {
-  width: 9rem;
-  height: 9rem;
+  width: 7.5rem;
+  height: 7.5rem;
   object-fit: cover;
-  border-radius: 1rem;
+  border-radius: 50%;
   margin-bottom: 2rem;
+  border: 1px solid var(--edge);
+  box-shadow:
+    0 0 0 0.375rem rgb(255 255 255 / 0.03),
+    0 0 60px color-mix(in oklab, var(--hot) 25%, transparent);
 }
 .about .sub {
   margin-top: 0;
@@ -33,9 +38,17 @@ dl.skills > div {
   border-top: 1px solid var(--line);
   padding: 1rem 0;
 }
-.traits dt,
+.traits dt {
+  font-family: "Archivo", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
 dl.skills dt {
-  font-weight: 700;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hot);
 }
 .traits dd,
 dl.skills dd {

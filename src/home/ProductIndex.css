@@ -5,17 +5,25 @@
   padding-block: 6rem;
 }
 .index h2 {
+  font-family: "Archivo", sans-serif;
   font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.25rem;
+}
+.index ul {
+  counter-reset: row;
 }
 .index li {
   border-top: 1px solid var(--line);
 }
+.index li {
+  counter-increment: row;
+}
 .index a {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(9rem, 5fr) 8fr;
+  grid-template-columns: 2.25rem minmax(9rem, 5fr) 8fr;
   gap: 0.25rem 1.5rem;
   padding: 0.8125rem 0;
   line-height: 1.45;
@@ -23,14 +31,25 @@
     padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     background-color 0.2s;
 }
+.index a::before {
+  content: counter(row, decimal-leading-zero);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  padding-top: 0.2rem;
+  color: var(--soft);
+}
 .index a:hover {
   text-decoration: none;
-  background: var(--hot);
-  color: var(--on-hot);
   padding-inline: 1rem;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--hot) 14%, transparent),
+    transparent
+  );
 }
-.index a:hover span {
-  color: inherit;
+.index a:hover::before,
+.index a:hover b {
+  color: var(--hot);
 }
 .index span {
   color: var(--soft);
@@ -43,7 +62,10 @@
 }
 @media (max-width: 640px) {
   .index a {
-    grid-template-columns: 1fr;
+    grid-template-columns: 2.25rem 1fr;
+  }
+  .index a span {
+    grid-column: 2;
   }
   .index {
     padding-block: 4rem;

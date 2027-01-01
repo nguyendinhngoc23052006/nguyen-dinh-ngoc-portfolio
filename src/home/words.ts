@@ -86,6 +86,20 @@ export const home = {
     en: "Business systems, desktop apps, AI, games and hardware. I design it, build it, test it and ship it myself.",
     vi: "Hệ thống doanh nghiệp, ứng dụng máy tính, AI, game và phần cứng. Tôi tự thiết kế, xây dựng, kiểm thử và phát hành.",
   },
+  kicker: {
+    en: "Portfolio · Hanoi, Vietnam",
+    vi: "Portfolio · Hà Nội, Việt Nam",
+  },
+  ranCompanies: {
+    en: "systems ran real companies",
+    vi: "hệ thống đã vận hành tại doanh nghiệp",
+  },
+  builtMyself: {
+    en: "products built for myself",
+    vi: "sản phẩm tự xây dựng",
+  },
+  remote: { en: "Open to remote work", vi: "Sẵn sàng làm việc từ xa" },
+  scroll: { en: "Scroll", vi: "Cuộn xuống" },
   ngoc: {
     en: "Ngọc is Vietnamese for jade.",
     vi: "Ngọc, trong tiếng Anh là Jade.",
@@ -112,6 +126,10 @@ export const home = {
     en: "Nobody asked for these. I wanted them to exist, so I made them, alone and end to end.",
     vi: "Không ai yêu cầu. Tôi muốn chúng tồn tại nên đã tự làm, một mình, từ đầu đến cuối.",
   },
+  indexName: { en: "Index", vi: "Danh mục" },
+  methodName: { en: "How I work", vi: "Cách làm việc" },
+  aboutName: { en: "About", vi: "Giới thiệu" },
+  atWork: { en: "Built at work", vi: "Xây dựng cho công việc" },
   readCase: { en: "Read the case study", vi: "Đọc chi tiết" },
   fullStory: { en: "The full story", vi: "Xem toàn bộ câu chuyện" },
   howGotThere: { en: "How it got there", vi: "Hành trình đi đến kết quả" },
