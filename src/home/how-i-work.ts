@@ -1,4 +1,4 @@
-import type { T } from "./text";
+import type { T } from "../text";
 
 // How I work, verify and ship. The orchestration setup itself is private: it is
 // described here only by the kind of mechanism, never named or linked.

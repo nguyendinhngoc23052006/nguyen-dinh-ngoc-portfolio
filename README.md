@@ -1,6 +1,6 @@
 # Nguyen Dinh Ngoc — Portfolio
 
-Personal portfolio and CV site: who I am, the systems I built and how to reach me. Fixed pages built with Astro and Tailwind CSS, served by Cloudflare. The content lives in `src/data/`.
+Personal portfolio and CV site: who I am, the systems I built and how to reach me. Fixed pages built with Astro and Tailwind CSS, served by Cloudflare. Each product is one file in `src/products/`; `AGENTS.md` says where the rest is.
 
 ## Development
 

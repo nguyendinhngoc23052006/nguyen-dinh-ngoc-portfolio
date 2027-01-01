@@ -1,0 +1,119 @@
+---
+import "../styles/globals.css";
+import "../styles/worlds.css";
+import "./home.css";
+import Head from "../components/Head.astro";
+import { caseStudies, flagships, projects } from "../products";
+import type { Lang, T } from "../text";
+import About from "./About.astro";
+import AtWork from "./AtWork.astro";
+import Bar from "./Bar.astro";
+import Contact from "./Contact.astro";
+import Method from "./Method.astro";
+import OwnProducts from "./OwnProducts.astro";
+import ProductIndex from "./ProductIndex.astro";
+import PublicProjects from "./PublicProjects.astro";
+import Reel from "./Reel.astro";
+import Scene from "./Scene.astro";
+import { home, SITE_URL } from "./words";
+
+// The home page in one language: / renders it in English (the default) and /vi
+// in Vietnamese. Each section is a file beside this one.
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = (x: T) => x[lang];
+const fill = (x: T, vars: Record<string, string | number>) =>
+  t(x).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k]));
+const cvHref = lang === "en" ? "/cv" : "/cv/vi";
+const other: Lang = lang === "en" ? "vi" : "en";
+const url = (l: Lang) => `${SITE_URL}${l === "en" ? "" : "/vi"}`;
+const count = caseStudies.length + flagships.length + projects.length;
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Nguyen Dinh Ngoc",
+      alternateName: "Jade",
+      jobTitle: t(home.role),
+      description: t(home.description),
+      url: url(lang),
+      image: `${SITE_URL}/jade-avatar.jpg`,
+      sameAs: ["https://github.com/nguyendinhngoc23052006"],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Hanoi",
+        addressCountry: "VN",
+      },
+    },
+  ],
+}).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Head />
+    <meta name="description" content={t(home.description)} />
+    <meta name="author" content="Jade (Nguyen Dinh Ngoc)" />
+    <link rel="canonical" href={url(lang)} />
+    <link rel="alternate" hreflang="en" href={url("en")} />
+    <link rel="alternate" hreflang="vi" href={url("vi")} />
+    <link rel="alternate" hreflang="x-default" href={url("en")} />
+    <title>{t(home.title)}</title>
+    <meta property="og:title" content={`Jade — ${t(home.role)}`} />
+    <meta property="og:description" content={t(home.description)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:image" content={`${SITE_URL}/media/share.jpg`} />
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "vi_VN"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#00533f" />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body class="world w-paper">
+    <canvas id="stone" aria-hidden="true"></canvas>
+    <a href="#work" class="skip-link">{t(home.skip)}</a>
+
+    <Bar lang={lang} />
+
+    <main>
+      <section class="scene hero world w-jade" data-shape="stone" data-world="jade">
+        <div class="scene-in wrap">
+          <h1 class="display" data-words>{t(home.name)}</h1>
+          <div class="hero-say">
+            <p class="claim">{fill(home.claim, { n: count })}</p>
+            <p class="hero-text">{t(home.heroText)}</p>
+            <p class="acts">
+              <a href="#work" class="btn btn-hot">{t(home.seeBuilt)}</a>
+              <a href={cvHref} class="btn">{t(home.cvButton)}</a>
+            </p>
+            <p class="ngoc">{t(home.ngoc)}</p>
+          </div>
+        </div>
+      </section>
+
+      <Reel lang={lang} />
+
+      <ProductIndex lang={lang} />
+
+      <Scene id="work" shape="people" world="paper" title={t(home.workHeading)} text={t(home.workIntro)} />
+
+      <AtWork lang={lang} />
+
+      <OwnProducts lang={lang} />
+
+      <PublicProjects lang={lang} />
+
+      <Method lang={lang} />
+
+      <About lang={lang} />
+    </main>
+
+    <Contact lang={lang} />
+    <script>import "./home";</script>
+  </body>
+</html>

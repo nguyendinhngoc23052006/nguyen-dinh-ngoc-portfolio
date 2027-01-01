@@ -1,8 +1,8 @@
 ---
 // A system's model as layers of blocks, left to right. Drawn from the
-// case study's `model` in src/data/case-studies.ts, so it cannot drift from it.
-import type { CaseStudy } from "../data/case-studies";
-import type { Lang } from "../data/text";
+// case study's `model` in src/products, so it cannot drift from it.
+import type { CaseStudy } from "../products/types";
+import type { Lang } from "../text";
 
 interface Props {
   model: NonNullable<CaseStudy["model"]>;

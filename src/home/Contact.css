@@ -1,0 +1,49 @@
+.contact {
+  min-height: 130vh;
+}
+.contact .display {
+  font-size: clamp(2.75rem, 6.4vw, 6.5rem);
+}
+.contact .scene-say {
+  width: min(100%, 46rem, 52vw);
+}
+.mail {
+  display: inline-block;
+  margin-top: 2rem;
+  font-weight: 700;
+  font-size: clamp(1.0625rem, 2.1vw, 1.75rem);
+  color: var(--hot);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+}
+.contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-top: 1.5rem;
+}
+.contact li a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-block: 0.5rem;
+}
+.colophon {
+  margin-top: 3rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+@media (max-width: 760px), (max-aspect-ratio: 1.05) {
+  .contact .display {
+    font-size: clamp(2.125rem, 8.6vw, 3.5rem);
+  }
+  /* The stone has the screen to itself, then the words slide up over it. */
+  .contact .scene-say {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact {
+    min-height: 100svh;
+  }
+}

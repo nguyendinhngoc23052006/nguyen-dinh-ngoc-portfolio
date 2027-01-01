@@ -1,5 +1,13 @@
 ---
-import { caseStudies } from "../data/case-studies";
+import Head from "../components/Head.astro";
+// The CV in one language. /cv renders it in English, /cv/vi in Vietnamese;
+// both read the same entries, so they cannot drift.
+// The 2-page ceiling is enforced at build time by scripts/generate-cv-pdf.mjs.
+// Order follows how recruiters read: who, what I do, where I worked, what I
+// built, how, then skills and education. Depth lives on the case-study pages.
+import { contactInfo, SITE_URL } from "../home/words";
+import { caseStudies, flagships, projects } from "../products";
+import type { Lang } from "../text";
 import {
   availability,
   cvMethod,
@@ -9,17 +17,7 @@ import {
   education,
   experience,
   languages,
-} from "../data/cv";
-// The CV in one language. /cv renders it in English, /cv/vi in Vietnamese;
-// both read the same entries in src/data, so they cannot drift.
-// The 2-page ceiling is enforced at build time by scripts/generate-cv-pdf.mjs.
-// Order follows how recruiters read: who, what I do, where I worked, what I
-// built, how, then skills and education. Depth lives on the case-study pages.
-import { flagships } from "../data/flagships";
-import { contactInfo, SITE_URL } from "../data/home";
-import { projects } from "../data/projects";
-import type { Lang } from "../data/text";
-import Head from "./Head.astro";
+} from "./words";
 import "../styles/globals.css";
 
 interface Props {

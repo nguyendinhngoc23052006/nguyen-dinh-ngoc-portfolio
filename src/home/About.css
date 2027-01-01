@@ -1,0 +1,53 @@
+.about .display {
+  font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+  max-width: 18ch;
+}
+.about {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 4rem;
+}
+.about p:not(.lead) {
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+.about .lead {
+  margin-bottom: 1.5rem;
+  color: var(--fg);
+}
+.face {
+  width: 9rem;
+  height: 9rem;
+  object-fit: cover;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+}
+.about .sub {
+  margin-top: 0;
+}
+.traits {
+  margin-top: 2.5rem;
+}
+.traits > div,
+dl.skills > div {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+.traits dt,
+dl.skills dt {
+  font-weight: 700;
+}
+.traits dd,
+dl.skills dd {
+  margin-top: 0.25rem;
+  line-height: 1.6;
+  color: var(--soft);
+}
+dl.skills {
+  padding: 0;
+}
+@media (max-width: 1040px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,55 @@
+---
+// Every product in two lists, for who reads rather than scrolls.
+import { caseStudies, flagships, projects } from "../products";
+import type { Lang, T } from "../text";
+import { home } from "./words";
+import "./ProductIndex.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = (x: T) => x[lang];
+const caseHref = (slug: string) => `/work/${slug}${lang === "vi" ? "/vi" : ""}`;
+const index: {
+  heading: T;
+  rows: { name: string; note: string; href: string }[];
+}[] = [
+  {
+    heading: home.workHeading,
+    rows: caseStudies.map((c) => ({
+      name: c.name,
+      note: t(c.status),
+      href: caseHref(c.slug),
+    })),
+  },
+  {
+    heading: home.ownHeading,
+    rows: [
+      ...flagships.map((f) => ({
+        name: f.name,
+        note: t(f.status),
+        href: caseHref(f.slug),
+      })),
+      ...projects.map((p) => ({
+        name: p.title,
+        note: t(p.line),
+        href: p.url ?? p.source,
+      })),
+    ],
+  },
+];
+---
+
+<section class="solid world w-paper"><div class="index wrap">
+  {index.map((g) => (
+    <div>
+      <h2>{t(g.heading)}</h2>
+      <ul>
+        {g.rows.map((r) => (
+          <li><a href={r.href} {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}><b>{r.name}</b><span>{r.note}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div></section>

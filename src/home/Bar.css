@@ -1,0 +1,66 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 0;
+  background: none;
+}
+.bar nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  height: 4rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--fg);
+  transition: color 0.4s;
+}
+.bar .mark {
+  font-family: "Archivo", sans-serif;
+  font-variation-settings: "wdth" 118;
+  font-weight: 800;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+  margin-right: auto;
+}
+.links {
+  display: flex;
+  gap: 1.75rem;
+}
+.menu-btn {
+  display: none;
+}
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4rem;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  transition: background-color 0.4s;
+  z-index: -1;
+}
+.menu {
+  margin: 0;
+  inset: 4.5rem 1.25rem auto auto;
+  width: min(18rem, calc(100vw - 2.5rem));
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+}
+.menu a {
+  display: block;
+  padding: 0.875rem 1rem;
+  font-weight: 600;
+}
+@media (max-width: 1040px) {
+  .links {
+    display: none;
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+}

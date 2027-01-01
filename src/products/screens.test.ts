@@ -1,11 +1,9 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { caseStudies } from "./case-studies";
-import { flagships, games } from "./flagships";
-import { projects } from "./projects";
+import { caseStudies, decks, flagships, projects } from ".";
+import { games } from "./live-game-engine";
 import screens from "./screens.json";
-import { decks } from "./slides";
 
 const ledger = screens as Record<
   string,

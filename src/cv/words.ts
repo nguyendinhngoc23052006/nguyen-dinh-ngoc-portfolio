@@ -1,7 +1,7 @@
 // Everything only the CV says: /cv (English), /cv/vi (Vietnamese) and their
 // PDFs. "[ĐIỀN: …]" marks a fact the owner has not supplied yet; a test fails
 // while one is left.
-import type { T } from "./text";
+import type { T } from "../text";
 
 export const cvTitle: T = {
   en: "Full-stack & AI engineer · web, desktop and hardware",

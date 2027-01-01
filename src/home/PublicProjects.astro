@@ -1,0 +1,47 @@
+---
+// The public projects, each opening its screens over the page.
+import SlideDeck from "../components/SlideDeck.astro";
+import { decks, projects } from "../products";
+import screens from "../products/screens.json";
+import type { Lang, T } from "../text";
+import { home } from "./words";
+import "./PublicProjects.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = (x: T) => x[lang];
+const fill = (x: T, vars: Record<string, string | number>) =>
+  t(x).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k]));
+const size = screens as Record<string, { width: number; height: number }>;
+---
+
+<section id="projects" class="solid world w-paper"><div class="part wrap">
+  <h2 class="display">{t(home.projectsHeading)}</h2>
+  <p class="lead">{t(home.projectsIntro)}</p>
+  <ul class="public">
+    {projects.map((p) => (
+      <li>
+        <button type="button" popovertarget={`deck-${p.deck}`} class="cover" aria-label={`${fill(home.seeInUse, { n: decks[p.deck].slides.length })}: ${p.title}`}>
+          <img src={`/work/${decks[p.deck].slides[0].image}.webp`} alt="" width={size[decks[p.deck].slides[0].image].width} height={size[decks[p.deck].slides[0].image].height} loading="lazy" decoding="async" />
+          <span>{fill(home.seeInUse, { n: decks[p.deck].slides.length })}</span>
+        </button>
+        <h3>{p.title}</h3>
+        <p>{t(p.line)}</p>
+        <p class="go">
+          {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">{t(home.live)}</a>}
+          <a href={p.source} target="_blank" rel="noopener noreferrer">{t(home.source)}</a>
+        </p>
+        <div id={`deck-${p.deck}`} popover class="deck-pop world w-paper">
+          <div class="deck-head">
+            <h3>{p.title}</h3>
+            <button type="button" popovertarget={`deck-${p.deck}`} popovertargetaction="hide" aria-label={fill(home.closeDeck, { title: p.title })}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+          </div>
+          <p class="deck-desc">{t(p.desc)}</p>
+          <SlideDeck deck={p.deck} lang={lang} label={fill(home.deckLabel, { title: p.title })} />
+        </div>
+      </li>
+    ))}
+  </ul>
+</div></section>

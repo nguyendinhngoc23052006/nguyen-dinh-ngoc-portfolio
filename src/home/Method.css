@@ -1,0 +1,31 @@
+#method .steps {
+  margin: 3.5rem 0;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+details:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  padding: 1.25rem 0;
+  font-weight: 700;
+  font-size: 1.1875rem;
+  cursor: pointer;
+}
+details h3 {
+  font-weight: 700;
+  margin-top: 1rem;
+}
+details > p {
+  padding-bottom: 1.5rem;
+  line-height: 1.6;
+}
+.plain {
+  list-style: disc;
+  padding: 0 0 1.25rem 1.25rem;
+  max-width: 76ch;
+  line-height: 1.65;
+  display: grid;
+  gap: 0.5rem;
+}

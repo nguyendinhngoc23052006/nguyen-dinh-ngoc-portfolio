@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Turns screenshots of a project into the images its slide deck shows, and
-// records where each one came from in src/data/screens.json.
+// records where each one came from in src/products/screens.json.
 //
 //   node scripts/import-screens.mjs <deck> <source dir> "<where it came from>" <file[:top:height]>...
 //
@@ -14,7 +14,7 @@
 // Each image is written as WebP at most 1440 px wide. screens.json gets its
 // size (the deck reserves space with it, so nothing jumps while loading), its
 // origin and the date it was taken. Re-running with new screenshots replaces
-// them; src/data/slides.test.ts fails while a slide points at an image this
+// them; src/products/screens.test.ts fails while a slide points at an image this
 // script never produced.
 import {
   existsSync,
@@ -35,7 +35,7 @@ if (!deck || !sourceDir || !from || files.length === 0) {
 }
 
 const outDir = join("public", "work", deck);
-const ledgerPath = join("src", "data", "screens.json");
+const ledgerPath = join("src", "products", "screens.json");
 mkdirSync(outDir, { recursive: true });
 const ledger = existsSync(ledgerPath)
   ? JSON.parse(readFileSync(ledgerPath, "utf8"))

@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { caseStudies } from "./case-studies";
 import {
   availability,
   cvMethod,
@@ -10,16 +9,21 @@ import {
   education,
   experience,
   languages,
-} from "./cv";
-import { type Flagship, flagships, games } from "./flagships";
-import { aboutIntro, contactInfo, home, navLinks, traits } from "./home";
-import { howIShip, howIVerify, howIWork, shipRules } from "./how-i-work";
-import metrics from "./metrics.json";
-import { projects } from "./projects";
+} from "./cv/words";
+import { howIShip, howIVerify, howIWork, shipRules } from "./home/how-i-work";
+import { aboutIntro, contactInfo, home, navLinks, traits } from "./home/words";
+import { caseStudies, flagships, projects } from "./products";
+import { games } from "./products/live-game-engine";
+import metrics from "./products/metrics.json";
+import type { Flagship } from "./products/types";
 import { n, type T } from "./text";
 
-// Every content file in this folder, so a new one is checked without being listed.
-const everyFile = import.meta.glob(["./*.ts", "!./*.test.ts"], { eager: true });
+// The source of every page and word, so a new file is checked without being listed.
+const everyFile = import.meta.glob("./**/*.{ts,astro,json}", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
 
 // Every bilingual text the CV renders, so one missing translation or a
 // forgotten "[ĐIỀN: …]" placeholder fails here instead of in a sent CV.
@@ -212,7 +216,8 @@ describe("CV content", () => {
   });
 
   it("never names the private orchestration setup", () => {
-    const everything = JSON.stringify([everyFile, metrics]);
+    expect(Object.keys(everyFile)).toContain("./products/ops-platform.ts");
+    const everything = JSON.stringify(everyFile);
     expect(namesPrivateSetup(everything)).toBe(false);
   });
 

@@ -1,0 +1,99 @@
+---
+// What I built on my own: each product in its own colors, with something to try.
+import GameWall from "../components/GameWall.astro";
+import TradingChart from "../components/TradingChart.astro";
+import VisorModel from "../components/VisorModel.astro";
+import VoiceSamples from "../components/VoiceSamples.astro";
+import { decks, flagship } from "../products";
+import type { Lang, T } from "../text";
+import Scene from "./Scene.astro";
+import { home } from "./words";
+import "./OwnProducts.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = (x: T) => x[lang];
+const caseHref = (slug: string) => `/work/${slug}${lang === "vi" ? "/vi" : ""}`;
+const trading = flagship("auto-trading-terminal");
+const live = flagship("live-game-engine");
+const visor = flagship("ai-visor");
+const voice = flagship("voice-studio");
+const engine = flagship("cloud-ai-engine");
+const hub = flagship("firmware-hub");
+const story = (slug: string) => ({
+  href: caseHref(slug),
+  label: t(home.fullStory),
+});
+const lines = (x: T) => t(x).split("\n");
+---
+
+<section id="own" class="own world w-auto-trading-terminal solid">
+  <div class="wrap">
+    <h2 class="display" data-words>{t(home.ownHeading)}</h2>
+    <p class="lead">{t(home.ownIntro)}</p>
+  </div>
+</section>
+
+<Scene id={trading.slug} shape="market" world={trading.slug} name={trading.name} status={t(trading.status)} title={t(trading.headline)} text={t(trading.intro)} more={story(trading.slug)} />
+<section class={`chapter world solid w-${trading.slug}`}>
+  <div class="wrap">
+    <dl class="facts">{trading.facts.map((x) => <div><dd class="display">{t(x.value)}</dd><dt>{t(x.label)}</dt></div>)}</dl>
+    <TradingChart lang={lang} />
+    <h3 class="sub">{t(home.howGotThere)}</h3>
+    <ol class="steps">{trading.story.slice(0, 6).map((s) => <li><h4>{t(s.title)}</h4><p>{t(s.text)}</p></li>)}</ol>
+    <p class="honest"><b>{t(home.honest)}.</b> {t(trading.honest)}</p>
+  </div>
+</section>
+
+<Scene id={live.slug} shape="knight" world={live.slug} name={live.name} status={t(live.status)} title={t(live.headline)} text={t(live.intro)} more={story(live.slug)} />
+<section class={`chapter world solid w-${live.slug}`}>
+  <div class="wrap">
+    <GameWall />
+    <ul class="points">{live.story.map((s) => <li><h3>{t(s.title)}</h3><p>{t(s.text)}</p></li>)}</ul>
+    <p class="honest"><b>{t(home.honest)}.</b> {t(live.honest)}</p>
+  </div>
+</section>
+
+<Scene id={visor.slug} shape="visor" world={visor.slug} name={visor.name} status={t(visor.status)} title={t(visor.headline)} text={t(visor.intro)} more={story(visor.slug)} />
+<section class={`chapter world solid w-${visor.slug}`}>
+  <div class="wrap">
+    <VisorModel lang={lang} />
+    <dl class="facts">{visor.facts.map((x) => <div><dd class="display">{t(x.value)}</dd><dt>{t(x.label)}</dt></div>)}</dl>
+    <p class="honest"><b>{t(home.honest)}.</b> {t(visor.honest)}</p>
+  </div>
+</section>
+
+<Scene id={voice.slug} shape="wave" world={voice.slug} name={voice.name} status={t(voice.status)} title={t(voice.headline)} text={t(voice.intro)} more={story(voice.slug)}>
+  <VoiceSamples lang={lang} />
+</Scene>
+<section class={`chapter world solid w-${voice.slug}`}>
+  <div class="wrap">
+    <div class="tilt" data-tilt>
+      <img src="/work/voice-studio/01-sentences.webp" alt={t(decks["voice-studio"].slides[0].title)} width="1440" height="923" loading="lazy" decoding="async" class="framed" />
+    </div>
+    <ul class="points">{voice.story.map((s) => <li><h3>{t(s.title)}</h3><p>{t(s.text)}</p></li>)}</ul>
+    <p class="honest"><b>{t(home.honest)}.</b> {t(voice.honest)}</p>
+  </div>
+</section>
+
+<Scene id={engine.slug} shape="wall" world={engine.slug} name={engine.name} status={t(engine.status)} title={t(engine.headline)} text={t(engine.intro)} more={story(engine.slug)} />
+<section class={`chapter world solid w-${engine.slug}`}>
+  <div class="wrap">
+    <div class="border-map">
+      <div class="side"><h3>{t(home.platformSide)}</h3><ul>{lines(home.platformItems).map((x) => <li>{x}</li>)}</ul></div>
+      <p class="wall"><b>{t(home.line)}</b><span>{t(home.lineItems)}</span></p>
+      <div class="side yours"><h3>{t(home.yourSide)}</h3><ul>{lines(home.yourItems).map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+    <p class="honest"><b>{t(home.honest)}.</b> {t(engine.honest)}</p>
+  </div>
+</section>
+
+<Scene id={hub.slug} shape="board" world={hub.slug} name={hub.name} status={t(hub.status)} title={t(hub.headline)} text={t(hub.intro)} more={story(hub.slug)} />
+<section class={`chapter world solid w-${hub.slug}`}>
+  <div class="wrap">
+    <ol class="belt">{hub.story.map((s) => <li><h3>{t(s.title)}</h3><p>{t(s.text)}</p></li>)}</ol>
+    <p class="honest"><b>{t(home.honest)}.</b> {t(hub.honest)}</p>
+  </div>
+</section>

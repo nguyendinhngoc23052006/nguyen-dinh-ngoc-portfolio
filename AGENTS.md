@@ -7,17 +7,18 @@ served by Cloudflare. No server code, database, form or account. Open `GOALS.md`
 `DECISIONS.md` before changing something already decided.
 
 ## Where things are
-- `src/data/`: every word and figure. `flagships.ts` and `projects.ts` (products), `case-studies.ts` (their pages),
-  `slides.ts` (galleries), `cv.ts`, `home.ts`, `how-i-work.ts`. Pages only draw it; its tests check both languages.
-- `src/pages/`: `/` and `/vi`, `/cv`, `/work/<product>`. `src/components/`: what they are made of.
-- `src/scripts/stone.ts`: the particles behind the home page. They take the shape (`shapes.ts`) and colors
-  (`styles/worlds.css`) of the section on screen.
+- `src/products/`: one file per product with everything said about it and the screens shown. `index.ts` puts them in order.
+- `src/home/`: the home page, a file per section; `words.ts` holds its words. `stone.ts` is the particles behind it: they take
+  the shape (`shapes.ts`) and colors (`styles/worlds.css`) of the section on screen.
+- `src/work/`: what a product's own page adds. `src/cv/`: the CV and its words. `src/components/`: what the home page and a
+  product's page both show. `src/pages/` only gives each page its address.
+- `src/words.test.ts` checks every word: both languages, a source for every figure, nothing private.
 - `public/`: images, clips and models (`docs/media.md` says how each was made), `_headers` (security rules),
   `_redirects` (old addresses still in links sent to employers), `health`.
 - `scripts/generate-cv-pdf.mjs` prints both CVs to PDF in every build, and fails if one is over two pages.
 
-A new product is an entry in `flagships.ts`, a palette in `worlds.css`, a shape in `shapes.ts` and a `<Scene>` in
-`HomePage.astro`.
+A new product is a file in `src/products/` listed in its `index.ts`. One with its own place on the home page also needs a
+palette in `worlds.css`, a shape in `shapes.ts` and a `<Scene>` in `home/OwnProducts.astro`.
 
 ## Release path: straight to live
 `main` is live. The agent does all of it; the owner approves going live.
