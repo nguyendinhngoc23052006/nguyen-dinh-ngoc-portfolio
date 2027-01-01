@@ -129,6 +129,9 @@ footer {
 .vs + .btn {
   margin-top: 1rem;
 }
+.acts .btn {
+  margin-top: 0;
+}
 
 .hero {
   min-height: 140vh;
@@ -378,6 +381,11 @@ footer {
   }
   .hero .scene-in {
     padding-bottom: 1.5rem;
+  }
+  /* The opening stone gets its own room between the name and the words,
+     however large the phone sets its text. */
+  .hero-say {
+    padding-top: 30svh;
   }
   .rail {
     display: none;

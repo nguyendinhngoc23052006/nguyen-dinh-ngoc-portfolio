@@ -231,7 +231,7 @@ export function start(canvas: HTMLCanvasElement) {
     halfH = Math.tan((16 * Math.PI) / 180) * FOCUS;
     halfW = halfH * camera.aspect;
     const name = document.querySelector(".hero .display");
-    const words = document.querySelector(".hero-say");
+    const words = document.querySelector(".hero-say .claim");
     if (name && words) {
       const from = name.getBoundingClientRect().bottom + window.scrollY;
       const to = words.getBoundingClientRect().top + window.scrollY;
@@ -248,6 +248,8 @@ export function start(canvas: HTMLCanvasElement) {
   };
   window.addEventListener("resize", resize);
   resize();
+  // The room is measured from text, which moves once the fonts arrive.
+  document.fonts?.ready.then(resize);
 
   // The hand in the grains: a short trail of where the pointer was and how fast.
   const hand = new T.Vector2(9, 9);
@@ -408,8 +410,9 @@ export function start(canvas: HTMLCanvasElement) {
     zoom += ((fit[near] ?? 1) - zoom) * 0.06;
     // On a phone the opening stone fits between the name and the words below it.
     const top = wide ? 0 : Math.max(0, 1 - at);
-    const size =
-      (scale + (Math.min(scale, room.size * 0.5) - scale) * top) * zoom;
+    // Never smaller than half: packed any tighter, the grains burn into one white spot.
+    const fitted = Math.min(scale, Math.max(scale * 0.5, room.size * 0.5));
+    const size = (scale + (fitted - scale) * top) * zoom;
     points.scale.setScalar(size);
     // A shape drawn smaller packs the same grains into less screen: each gives less light.
     uniforms.uGain.value = gain * Math.min(1, (size / 1.18) ** 1.2 + 0.15);
