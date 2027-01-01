@@ -21,14 +21,15 @@ const covers: Record<string, string> = {
 const size = screens as Record<string, { width: number; height: number }>;
 ---
 
-<section class="solid world w-paper stack">
+<section class="solid world w-paper stack" data-name={t(home.workHeading)}>
   {caseStudies.map((c) => (
     <article class={`system world w-${c.slug}`}><div class="wrap">
-      <a class="shot" href={caseHref(c.slug)} tabindex="-1" aria-hidden="true">
+      <a class="shot glass" href={caseHref(c.slug)} tabindex="-1" aria-hidden="true">
         <img src={`/work/${covers[c.slug]}.webp`} alt="" width={size[covers[c.slug]].width} height={size[covers[c.slug]].height} loading="lazy" decoding="async" />
       </a>
       <div>
-        <p class="status">{t(c.status)}</p>
+        <p class="scene-tag label"><span class="num">{String(caseStudies.indexOf(c) + 1).padStart(2, "0")}</span>{t(home.atWork)}</p>
+        <p class="pill"><span class:list={["dot", c.slug === "mau-heritage-hub" && "live"]} />{t(c.status)}</p>
         <h3 class="display">{c.name}</h3>
         <p class="tagline">{t(c.tagline)}</p>
         <ul class="ticks">{c.decisions.slice(0, 4).map((d) => <li>{t(d.label)}</li>)}</ul>

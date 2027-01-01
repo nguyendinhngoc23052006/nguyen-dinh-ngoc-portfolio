@@ -9,11 +9,21 @@
   display: flex;
   align-items: center;
   padding-block: 2.5rem;
-  background: var(--hot);
-  color: #fff;
-  --fg: #fff;
-  --bg: var(--hot);
-  border-radius: 1.5rem 1.5rem 0 0;
+  background:
+    radial-gradient(
+      80% 60% at 80% 0%,
+      color-mix(in oklab, var(--hot) 22%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 50% at 0% 100%,
+      color-mix(in oklab, var(--hot) 10%, transparent),
+      transparent 70%
+    ),
+    var(--bg);
+  border-top: 1px solid var(--edge);
+  border-radius: 2rem 2rem 0 0;
+  box-shadow: 0 -2rem 4rem rgb(0 0 0 / 0.5);
 }
 .system > .wrap {
   display: grid;
@@ -24,6 +34,8 @@
 .shot {
   perspective: 1400px;
   display: block;
+  padding: 0.625rem;
+  border-radius: 1.25rem;
 }
 .shot img {
   width: 100%;
@@ -32,25 +44,24 @@
   object-fit: cover;
   object-position: top;
   border-radius: 0.75rem;
-  box-shadow: 0 30px 70px rgb(0 0 0 / 0.35);
-  transform: rotateY(9deg) rotateX(3deg);
+  box-shadow:
+    0 30px 80px rgb(0 0 0 / 0.55),
+    0 0 60px color-mix(in oklab, var(--hot) 18%, transparent);
+  transform: rotateY(7deg) rotateX(2deg);
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .system:hover .shot img {
   transform: none;
 }
-.status {
-  font-weight: 600;
-  opacity: 0.85;
-}
+
 .system .display {
-  margin-top: 0.5rem;
-  font-size: clamp(2.25rem, 4vw, 4rem);
+  font-size: clamp(2.5rem, 4.4vw, 4.5rem);
 }
 .tagline {
   margin-top: 1rem;
-  font-size: 1.125rem;
-  line-height: 1.55;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--soft);
 }
 .ticks {
   margin: 1.25rem 0 1.75rem;
@@ -69,23 +80,11 @@
   top: 0.35em;
   width: 0.375rem;
   height: 0.75rem;
-  border: solid currentColor;
+  border: solid var(--hot);
   border-width: 0 2.5px 2.5px 0;
   transform: rotate(42deg);
 }
-.system .btn-hot {
-  background: #fff;
-  color: #111;
-  border-color: #fff;
-}
-.system .btn-hot:hover {
-  background: #111;
-  color: #fff;
-  border-color: #111;
-}
-.system :focus-visible {
-  outline-color: #fff;
-}
+
 @media (max-width: 1040px) {
   .system > .wrap {
     grid-template-columns: 1fr;

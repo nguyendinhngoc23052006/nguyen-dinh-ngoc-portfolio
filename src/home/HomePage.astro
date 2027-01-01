@@ -30,6 +30,7 @@ const cvHref = lang === "en" ? "/cv" : "/cv/vi";
 const other: Lang = lang === "en" ? "vi" : "en";
 const url = (l: Lang) => `${SITE_URL}${l === "en" ? "" : "/vi"}`;
 const count = caseStudies.length + flagships.length + projects.length;
+const two = (x: number) => String(x).padStart(2, "0");
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
@@ -76,13 +77,16 @@ const jsonLd = JSON.stringify({
   </head>
   <body class="world w-paper">
     <canvas id="stone" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <p class="rail label" aria-hidden="true" data-rail><span data-rail-num>01</span><i></i><span data-rail-name>Jade</span></p>
     <a href="#work" class="skip-link">{t(home.skip)}</a>
 
     <Bar lang={lang} />
 
     <main>
-      <section class="scene hero world w-jade" data-shape="stone" data-world="jade">
+      <section class="scene hero world w-jade" data-shape="stone" data-world="jade" data-name="Jade">
         <div class="scene-in wrap">
+          <p class="label hero-kicker"><span class="dot live"></span>{t(home.kicker)}</p>
           <h1 class="display" data-words>{t(home.name)}</h1>
           <div class="hero-say">
             <p class="claim">{fill(home.claim, { n: count })}</p>
@@ -91,8 +95,13 @@ const jsonLd = JSON.stringify({
               <a href="#work" class="btn btn-hot">{t(home.seeBuilt)}</a>
               <a href={cvHref} class="btn">{t(home.cvButton)}</a>
             </p>
-            <p class="ngoc">{t(home.ngoc)}</p>
           </div>
+          <dl class="hud">
+            <div><dt class="label">{t(home.ranCompanies)}</dt><dd>{two(caseStudies.length)}</dd></div>
+            <div><dt class="label">{t(home.builtMyself)}</dt><dd>{two(flagships.length + projects.length)}</dd></div>
+            <div><dt class="label">{t(home.ngoc)}</dt><dd class="hud-word">{t(home.remote)}</dd></div>
+            <p class="label scroll-cue" aria-hidden="true">{t(home.scroll)}</p>
+          </dl>
         </div>
       </section>
 

@@ -1,23 +1,33 @@
-// The stone: one body of particles behind the whole home page. Each section
-// marked data-shape names what it is carved into and wears its own palette
-// (styles/worlds.css). Scrolling from one to the next flies the same particles
-// from the old shape to the new one, and the background follows.
-// Everything per particle happens on the graphics card; each frame the page
-// only sets a few numbers. With no WebGL the sections keep their plain colour.
+// The stone: one body of light behind the whole home page. Each section marked
+// data-shape names what it is carved into and wears its own palette
+// (styles/worlds.css). Scrolling from one to the next flies the same grains
+// from the old shape to the new one in a sweep, and the room's colour follows.
+// Grains add light where they overlap, blur with distance from the focus, and
+// a bloom pass lets the dense parts glow. Everything per grain happens on the
+// graphics card; each frame the page only sets a few numbers. With no WebGL the
+// sections keep their plain colour.
 import * as T from "three";
-import { carve, FULL } from "./shapes";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { carve, type Shape } from "./shapes";
 
 const TRAIL = 8;
 const BANDS = 24;
+const FOCUS = 6;
 
 const vertex = /* glsl */ `
 attribute vec4 aFrom; attribute vec4 aTo; attribute vec4 aRand;
-uniform float uMix, uTime, uSize, uStill, uFacetA, uFacetB, uWaveA, uWaveB, uTurn;
+uniform float uMix, uTime, uSize, uStill, uFacetA, uFacetB, uWaveA, uWaveB, uTurn, uIntro, uGain;
+uniform vec3 uMain, uSoft, uHot, uSpark;
 uniform vec4 uTrail[${TRAIL}]; uniform float uBands[${BANDS}];
-varying float vTint, vHeat, vGlint; varying float vShade;
+varying vec3 vColor; varying float vCore;
 
-vec3 swirl(vec3 p) {
-  return vec3(sin(p.y*2.1+uTime*.5)+cos(p.z*1.7-uTime*.3), sin(p.z*1.9-uTime*.4)+cos(p.x*2.3+uTime*.2), sin(p.x*1.8+uTime*.35)+cos(p.y*2.2-uTime*.45));
+vec3 flow(vec3 p) {
+  return vec3(sin(p.y*1.7+uTime*.31)+sin(p.z*2.3-uTime*.23),
+              sin(p.z*1.9-uTime*.27)+sin(p.x*2.1+uTime*.19),
+              sin(p.x*1.6+uTime*.29)+sin(p.y*2.4-uTime*.21));
 }
 vec3 sound(vec3 p, float on) {
   if (on < .5) return p;
@@ -28,23 +38,36 @@ vec3 sound(vec3 p, float on) {
   return vec3(p.x, p.yz*(.72+idle*.3+lift*1.9));
 }
 void main() {
-  float t = clamp((uMix*1.7 - aRand.x*.7), 0., 1.);
-  t = t*t*(3.-2.*t);
+  // A few grains are dust: they drift through the whole room, near and far.
+  bool dust = aRand.w > .966;
+  // Grains leave in a wave from left to right, each a little early or late.
+  float order = aRand.x*.45 + clamp((aFrom.x+1.3)/2.6, 0., 1.)*.4;
+  float t = clamp(uMix*1.85 - order, 0., 1.);
+  t = t*t*t*(t*(t*6.-15.)+10.);
   float fly = sin(3.14159*t);
-  vec3 a = sound(aFrom.xyz, uWaveA), b = sound(aTo.xyz, uWaveB);
-  vec3 p = mix(a, b, t);
-  float w = fly*(aRand.y-.2)*2.4;
+  vec3 p = mix(sound(aFrom.xyz, uWaveA), sound(aTo.xyz, uWaveB), t);
+  // In flight they burst outward and swirl, then settle into the new shape.
+  p += normalize(p + (aRand.xyz-.5)*.6 + 1e-4)*fly*(.3+.8*aRand.z);
+  float w = fly*(aRand.y-.35)*3.;
   p.xz = mat2(cos(w),-sin(w),sin(w),cos(w))*p.xz;
-  p += swirl(p*1.2+aRand.xyz)*fly*(.22+.4*aRand.z);
-  p += swirl(p*2.6+aRand.w*6.)*.006*uStill;
-  // A few loose grains drift around the shape.
-  float loose = step(.982, aRand.w)*uStill;
-  p += loose*(aRand.xyz-.5)*vec3(1.7,1.7,2.) + loose*.2*swirl(aRand.xyz*4.);
+  p += flow(p*1.1 + aRand.xyz*3.)*fly*.16;
+  p += flow(p*2.4 + aRand.w*7.)*.004*uStill;
+  // The entrance: from a wide cloud into the shape.
+  vec3 far = normalize(aRand.xyz-.5+1e-3)*(2.4+aRand.w*4.);
+  float e = clamp(uIntro*1.5 - aRand.y*.5, 0., 1.);
+  e = 1.-pow(1.-e, 3.);
+  p = mix(far + flow(far*.5)*.25, p, e);
 
-  vec4 world = modelMatrix*vec4(p,1.);
+  vec4 world = modelMatrix*vec4(p, 1.);
+  if (dust) {
+    vec3 d = (aRand.xyz-.5)*vec3(10., 6.5, 8.);
+    d += flow(d*.3 + aRand.w*20.)*.4;
+    d.y = mod(d.y + uTime*(.03+.06*aRand.z) + 3.25, 6.5) - 3.25;
+    world = vec4(d, 1.);
+  }
   float heat = 0.;
-  for (int i=0;i<${TRAIL};i++) {
-    vec2 d = world.xy-uTrail[i].xy;
+  for (int i=0; i<${TRAIL}; i++) {
+    vec2 d = world.xy - uTrail[i].xy;
     float g = exp(-dot(d,d)*9.);
     vec2 push = uTrail[i].zw*g*(.5+aRand.z);
     world.xy += push + normalize(d+1e-4)*length(push)*.45;
@@ -53,29 +76,38 @@ void main() {
   }
   vec4 eye = viewMatrix*world;
   gl_Position = projectionMatrix*eye;
-  gl_PointSize = uSize*(.65+.75*aRand.y)*(1.+fly*.5)/-eye.z;
+  float depth = -eye.z;
+  // Out of focus: bigger and fainter, as a lens would draw it.
+  float coc = abs(depth - ${FOCUS}.);
+  float blur = 1. + coc*coc*1.5;
+  gl_PointSize = uSize*(.35+.9*aRand.y*aRand.y)*(1.+fly*.6)*blur/depth;
+
   float tint = mix(aFrom.w*(1.-uFacetA), aTo.w*(1.-uFacetB), t);
   float facet = mix(aFrom.w*uFacetA, aTo.w*uFacetB, t);
-  vTint = tint;
-  float beat = abs(sin(facet*40.+uTurn*2.3+facet*9.));
-  float gem = mix(uFacetA,uFacetB,t);
-  vGlint = gem*pow(beat, 14.);
-  vShade = mix(1., .42+.75*pow(beat,1.6), gem);
-  vHeat = clamp(heat*5.,0.,1.)+fly*.18;
+  float gem = mix(uFacetA, uFacetB, t);
+  float beat = abs(sin(facet*40. + uTurn*2.3 + facet*9.));
+  float glint = gem*pow(beat, 10.);
+  float shade = mix(1., .3+.95*pow(beat, 1.5), gem);
+  float twinkle = pow(.5+.5*sin(uTime*(.7+aRand.z*2.3) + aRand.w*60.), 14.)*step(.84, aRand.z);
+  // Light falls off toward the back of the shape.
+  float front = clamp(1.2 - (depth - ${FOCUS}.)*.6, .3, 1.3);
+  vec3 c = mix(uMain, uSoft, tint)*shade*front;
+  c = mix(c, uHot, clamp(heat*5. + fly*.3, 0., 1.));
+  c += uSpark*(glint*1.6 + twinkle*1.3);
+  if (dust) c = mix(uMain, uSpark, .4)*.6;
+  vColor = c*uGain*(.35 + .65*e)/blur*(dust ? .6 : 1.);
+  vCore = clamp(glint + twinkle, 0., 1.);
 }`;
 const fragment = /* glsl */ `
-precision mediump float;
-uniform vec3 uMain, uSoft, uHot, uBack;
-varying float vTint, vHeat, vGlint, vShade;
+precision highp float;
+varying vec3 vColor; varying float vCore;
 void main() {
   vec2 q = gl_PointCoord*2.-1.;
-  float r = dot(q,q);
-  if (r>1.) discard;
-  float light = .62+.5*max(0., dot(vec3(q.x,-q.y,sqrt(1.-r)), normalize(vec3(-.5,.75,.6))));
-  vec3 c = mix(uMain, uSoft, vTint)*vShade*light;
-  c = mix(c, uHot, clamp(vHeat,0.,1.));
-  c = mix(c, vec3(1.,1.,.94), clamp(vGlint,0.,.9));
-  gl_FragColor = vec4(c,1.);
+  float r = dot(q, q);
+  if (r > 1.) discard;
+  // A soft halo around a bright core: the grain is light, not a dot.
+  float glow = exp(-r*4.5)*.5 + exp(-r*20.)*(1.+vCore*1.5);
+  gl_FragColor = vec4(vColor*glow, 1.);
   #include <colorspace_fragment>
 }`;
 
@@ -84,6 +116,7 @@ interface Look {
   main: T.Color;
   soft: T.Color;
   hot: T.Color;
+  spark: T.Color;
 }
 
 export function start(canvas: HTMLCanvasElement) {
@@ -91,14 +124,14 @@ export function start(canvas: HTMLCanvasElement) {
   const scenes = [...document.querySelectorAll<HTMLElement>("[data-shape]")];
   if (!scenes.length) return;
   const small = window.innerWidth < 760;
-  const n = small ? 20000 : FULL;
+  const n = small ? 32000 : 90000;
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: false,
     alpha: false,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.75 : 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   const names = scenes.map((s) => s.dataset.shape ?? "stone");
 
   const looks: Look[] = scenes.map((s) => {
@@ -108,17 +141,23 @@ export function start(canvas: HTMLCanvasElement) {
       back: c("--bg"),
       main: c("--grain"),
       soft: c("--grain-2"),
-      hot: c("--spark"),
+      hot: c("--hot"),
+      spark: c("--spark"),
     };
   });
+  // Each shape is carved the first time it is needed, so the opening stone
+  // does not wait for the rest.
   const buffers: Record<string, T.BufferAttribute> = {};
-  for (const k of new Set(names)) {
-    const points = carve(k, n, (real) => {
-      buffers[k].array.set(real);
-      buffers[k].needsUpdate = true;
-    });
-    buffers[k] = new T.BufferAttribute(points, 4);
-  }
+  const shape = (k: string) => {
+    if (!buffers[k]) {
+      const points: Shape = carve(k, n, (real) => {
+        buffers[k].array.set(real);
+        buffers[k].needsUpdate = true;
+      });
+      buffers[k] = new T.BufferAttribute(points, 4);
+    }
+    return buffers[k];
+  };
   const rand = new Float32Array(n * 4).map(() => Math.random());
   const geometry = new T.BufferGeometry();
   geometry.setAttribute(
@@ -130,6 +169,8 @@ export function start(canvas: HTMLCanvasElement) {
     uMix: { value: 0 },
     uTime: { value: 0 },
     uSize: { value: 1 },
+    uGain: { value: 1 },
+    uIntro: { value: still ? 1 : 0 },
     uStill: { value: still ? 0 : 1 },
     uTurn: { value: 0 },
     uFacetA: { value: 0 },
@@ -141,7 +182,7 @@ export function start(canvas: HTMLCanvasElement) {
     uMain: { value: new T.Color() },
     uSoft: { value: new T.Color() },
     uHot: { value: new T.Color() },
-    uBack: { value: new T.Color() },
+    uSpark: { value: new T.Color() },
   };
   const points = new T.Points(
     geometry,
@@ -149,6 +190,10 @@ export function start(canvas: HTMLCanvasElement) {
       uniforms,
       vertexShader: vertex,
       fragmentShader: fragment,
+      blending: T.AdditiveBlending,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
     }),
   );
   points.frustumCulled = false;
@@ -156,9 +201,21 @@ export function start(canvas: HTMLCanvasElement) {
   scene.background = new T.Color();
   scene.add(points);
   const camera = new T.PerspectiveCamera(32, 1, 0.1, 50);
-  camera.position.z = 6;
+  camera.position.z = FOCUS;
 
+  // The glow: only what is already bright spills light around it.
+  const composer = new EffectComposer(
+    renderer,
+    new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType }),
+  );
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new T.Vector2(1, 1), 0.85, 0.55, 0.32);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  // A machine that cannot keep up loses sharpness first, then grains, then glow.
   let cuts = 0;
+  let gain = 1;
   let halfH = 1;
   let halfW = 1;
   // The free space between the name and the words, in the scene's units.
@@ -167,9 +224,11 @@ export function start(canvas: HTMLCanvasElement) {
     const w = window.innerWidth;
     const h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
+    composer.setPixelRatio(renderer.getPixelRatio());
+    composer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    halfH = Math.tan((16 * Math.PI) / 180) * 6;
+    halfH = Math.tan((16 * Math.PI) / 180) * FOCUS;
     halfW = halfH * camera.aspect;
     const name = document.querySelector(".hero .display");
     const words = document.querySelector(".hero-say");
@@ -179,8 +238,13 @@ export function start(canvas: HTMLCanvasElement) {
       room.size = Math.max(0, ((to - from) / h) * 2 * halfH);
       room.middle = halfH * (1 - (from + to) / h);
     }
+    const drawn =
+      geometry.drawRange.count === Infinity ? n : geometry.drawRange.count;
+    // Fewer grains each carry more light, so a shape stays as bright.
     uniforms.uSize.value =
-      h * renderer.getPixelRatio() * (small ? 0.03 : 0.0215) * 1.14 ** cuts;
+      h * renderer.getPixelRatio() * (small ? 0.019 : 0.0165) * 1.12 ** cuts;
+    gain = Math.min(1.6, 0.62 * Math.sqrt(48000 / drawn));
+    bloom.strength = small ? 0.6 : 0.85;
   };
   window.addEventListener("resize", resize);
   resize();
@@ -227,20 +291,49 @@ export function start(canvas: HTMLCanvasElement) {
   let slow = 0;
   let turn = 0;
   let zoom = 1;
+  const face: Record<string, number> = {
+    knight: 0.25,
+    visor: -0.65,
+    market: -0.42,
+    wave: -0.35,
+    wall: -0.3,
+    board: 0.6,
+    people: 0.2,
+  };
+  const tilt: Record<string, number> = {
+    stone: 0.32,
+    board: 0.62,
+    visor: 0.24,
+    people: 0.26,
+    wall: 0.2,
+    market: 0.14,
+  };
+  // Some shapes are wide and flat, some tall: each fills the same space.
+  const fit: Record<string, number> = {
+    visor: 1.4,
+    market: 0.84,
+    wave: 0.86,
+    wall: 0.82,
+    board: 1.12,
+  };
 
   const frame = (now: number) => {
     const dt = Math.min(0.05, Math.max(0, now - before) / 1000);
-    // A machine that cannot keep up draws fewer grains rather than fewer frames.
     slow = now - before > 30 ? slow + 1 : Math.max(0, slow - 0.5);
     before = now;
-    if (slow > 24 && cuts < 3) {
+    if (slow > 24 && cuts < 4) {
       cuts++;
       slow = 0;
-      geometry.setDrawRange(0, Math.round(n * 0.62 ** cuts));
       if (cuts === 1) renderer.setPixelRatio(1);
+      if (cuts === 2) geometry.setDrawRange(0, Math.round(n * 0.6));
+      if (cuts === 3) bloom.enabled = false;
+      if (cuts === 4) geometry.setDrawRange(0, Math.round(n * 0.36));
       resize();
     }
-    if (!still) time += dt;
+    if (!still) {
+      time += dt;
+      uniforms.uIntro.value = Math.min(1, uniforms.uIntro.value + dt / 2.6);
+    }
     const target = place();
     if (Math.abs(target - at) > 1.6) at = target - Math.sign(target - at);
     at += (target - at) * (still ? 1 : 1 - Math.exp(-dt * 5.5));
@@ -248,8 +341,8 @@ export function start(canvas: HTMLCanvasElement) {
     const i = Math.min(scenes.length - 1, Math.floor(at));
     const j = Math.min(scenes.length - 1, i + 1);
     const m = at - i;
-    geometry.setAttribute("aFrom", buffers[names[i]]);
-    geometry.setAttribute("aTo", buffers[names[j]]);
+    geometry.setAttribute("aFrom", shape(names[i]));
+    geometry.setAttribute("aTo", shape(names[j]));
     uniforms.uMix.value = m;
     uniforms.uFacetA.value = names[i] === "stone" ? 1 : 0;
     uniforms.uFacetB.value = names[j] === "stone" ? 1 : 0;
@@ -261,6 +354,7 @@ export function start(canvas: HTMLCanvasElement) {
     uniforms.uMain.value.lerpColors(looks[i].main, looks[j].main, c);
     uniforms.uSoft.value.lerpColors(looks[i].soft, looks[j].soft, c);
     uniforms.uHot.value.lerpColors(looks[i].hot, looks[j].hot, c);
+    uniforms.uSpark.value.lerpColors(looks[i].spark, looks[j].spark, c);
     (scene.background as T.Color).lerpColors(looks[i].back, looks[j].back, c);
 
     if (!still) {
@@ -296,15 +390,6 @@ export function start(canvas: HTMLCanvasElement) {
     const near = names[Math.round(at)];
     turn += dt * (still ? 0 : 0.32);
     const isStone = near === "stone";
-    const face: Record<string, number> = {
-      knight: 0.25,
-      visor: -0.65,
-      market: -0.42,
-      wave: -0.35,
-      wall: -0.3,
-      board: 0.6,
-      people: 0.2,
-    };
     const goal = isStone
       ? turn
       : (face[near] ?? 0) + Math.sin(time * 0.45) * 0.28;
@@ -314,40 +399,26 @@ export function start(canvas: HTMLCanvasElement) {
     if (diff < -Math.PI) diff += full;
     points.rotation.y += diff * (isStone ? 0.12 : 0.045) + lean.x * 0.02;
     uniforms.uTurn.value = points.rotation.y;
-    const tilt: Record<string, number> = {
-      stone: 0.32,
-      board: 0.62,
-      visor: 0.24,
-      people: 0.26,
-      wall: 0.2,
-      market: 0.14,
-    };
     points.rotation.x +=
       ((tilt[near] ?? 0.04) - lean.y - points.rotation.x) * 0.06;
     const wide = camera.aspect > 1.05;
     const scale = wide
       ? Math.min(1.18, halfW * 0.44)
       : Math.min(0.9, halfW * 0.78);
-    // Some shapes are wide and flat, some tall: each fills the same space.
-    const fit: Record<string, number> = {
-      visor: 1.4,
-      market: 0.84,
-      wave: 0.86,
-      wall: 0.82,
-      board: 1.12,
-    };
     zoom += ((fit[near] ?? 1) - zoom) * 0.06;
     // On a phone the opening stone fits between the name and the words below it.
     const top = wide ? 0 : Math.max(0, 1 - at);
-    points.scale.setScalar(
-      (scale + (Math.min(scale, room.size * 0.6) - scale) * top) * zoom,
-    );
+    const size =
+      (scale + (Math.min(scale, room.size * 0.5) - scale) * top) * zoom;
+    points.scale.setScalar(size);
+    // A shape drawn smaller packs the same grains into less screen: each gives less light.
+    uniforms.uGain.value = gain * Math.min(1, (size / 1.18) ** 1.2 + 0.15);
     points.position.set(
       wide ? halfW * 0.44 : 0,
       wide ? 0 : halfH * 0.38 * (1 - top) + room.middle * top,
       0,
     );
-    renderer.render(scene, camera);
+    composer.render(dt);
   };
 
   const showing = new Set<Element>();

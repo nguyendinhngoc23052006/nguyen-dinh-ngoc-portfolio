@@ -9,7 +9,8 @@ served by Cloudflare. No server code, database, form or account. Open `GOALS.md`
 ## Where things are
 - `src/products/`: one file per product with everything said about it and the screens shown. `index.ts` puts them in order.
 - `src/home/`: the home page, a file per section; `words.ts` holds its words. `stone.ts` is the particles behind it: they take
-  the shape (`shapes.ts`) and colors (`styles/worlds.css`) of the section on screen.
+  the shape (`shapes.ts`) and colors (`styles/worlds.css`) of the section on screen, glow through a bloom pass, and assemble
+  from dust when the page opens. Every section with `data-name` shows in the chapter readout at the bottom right.
 - `src/work/`: what a product's own page adds. `src/cv/`: the CV and its words. `src/components/`: what the home page and a
   product's page both show. `src/pages/` only gives each page its address.
 - `src/words.test.ts` checks every word: both languages, a source for every figure, nothing private.
