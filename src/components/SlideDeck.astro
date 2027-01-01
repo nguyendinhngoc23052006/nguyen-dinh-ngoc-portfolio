@@ -1,11 +1,11 @@
 ---
-import screens from "../data/screens.json";
-import { decks } from "../data/slides";
+import { decks } from "../products";
+import screens from "../products/screens.json";
 // A product's screens in use: one large screen, what is happening on it, and a
 // row of thumbnails. One pair of arrows, the arrow keys, a swipe or a thumbnail
 // move it. Every slide is a plain image and text, so the deck reads in order
 // with no script, in print and in a screen reader.
-import type { Lang } from "../data/text";
+import type { Lang } from "../text";
 
 interface Props {
   deck: string;
@@ -15,7 +15,7 @@ interface Props {
 }
 const { deck, lang, label } = Astro.props;
 const d = decks[deck];
-if (!d) throw new Error(`no slide deck "${deck}" in src/data/slides.ts`);
+if (!d) throw new Error(`no screens for "${deck}" in src/products`);
 const size = screens as Record<string, { width: number; height: number }>;
 const total = d.slides.length;
 const L = {

@@ -1,0 +1,85 @@
+.reel-band {
+  padding-block: 3rem 2rem;
+  overflow: clip;
+}
+.reel-row {
+  display: flex;
+  width: max-content;
+  animation: reel 70s linear infinite;
+}
+.reel:hover .reel-row,
+.reel:focus-within .reel-row,
+.off .reel-row {
+  animation-play-state: paused;
+}
+.reel ul {
+  display: flex;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+.reel li {
+  height: clamp(13rem, 34vh, 22rem);
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #fff;
+}
+.reel li.wide {
+  aspect-ratio: 1.55;
+}
+.reel a {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+.reel img,
+.reel video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reel a:hover img,
+.reel a:hover video {
+  transform: scale(1.05);
+}
+.reel span {
+  position: absolute;
+  left: 0.625rem;
+  bottom: 0.625rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  background: rgb(0 30 22 / 0.88);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.reel-foot {
+  margin-top: 0.75rem;
+}
+.reel-foot button {
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+@keyframes reel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-row {
+    animation: none;
+    width: auto;
+  }
+  .reel {
+    overflow-x: auto;
+  }
+  .reel .copy {
+    display: none;
+  }
+}

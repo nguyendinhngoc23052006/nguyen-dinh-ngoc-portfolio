@@ -1,0 +1,28 @@
+---
+import type { Lang, T } from "../text";
+// How I work, verify and ship.
+import { howIShip, howIVerify, howIWork, shipRules } from "./how-i-work";
+import { home } from "./words";
+import "./Method.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = (x: T) => x[lang];
+---
+
+<section id="method" class="solid world w-paper"><div class="part wrap">
+  <h2 class="display">{t(home.methodHeading)}</h2>
+  <p class="lead">{t(home.methodIntro)}</p>
+  <ol class="steps">{howIWork.map((h) => <li><h3>{t(h.label)}</h3><p>{t(h.text)}</p></li>)}</ol>
+  <details>
+    <summary>{t(home.verifyHeading)}</summary>
+    <ul class="plain">{howIVerify.map((v) => <li>{t(v)}</li>)}</ul>
+  </details>
+  <details>
+    <summary>{t(home.shipHeading)}</summary>
+    {howIShip.map((x) => <><h3>{x.system}</h3><ul class="plain">{x.lines.map((l) => <li>{t(l)}</li>)}</ul></>)}
+    <p>{t(home.everySystem)} {shipRules.map((r) => t(r)).join(" ")}</p>
+  </details>
+</div></section>

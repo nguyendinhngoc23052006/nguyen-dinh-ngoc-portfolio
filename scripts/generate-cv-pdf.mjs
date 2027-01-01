@@ -122,7 +122,7 @@ async function main() {
       if (pages > MAX_PAGES) {
         throw new Error(
           `CV PDF is ${pages} pages; the ceiling is ${MAX_PAGES}. ` +
-            `Trim src/components/CvDocument.astro or src/data/cv.ts (compact cvSummary, ` +
+            `Trim src/cv/CvDocument.astro or src/cv/words.ts (compact cvSummary, ` +
             `shorten trait notes, cap projects/skills, tighten @media print CSS in ` +
             `src/styles/globals.css).`,
         );

@@ -1,0 +1,97 @@
+---
+import { flagship } from "../products";
+import type { Lang, T } from "../text";
+import { home } from "./words";
+import "./Reel.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = (x: T) => x[lang];
+const caseHref = (slug: string) => `/work/${slug}${lang === "vi" ? "/vi" : ""}`;
+const live = flagship("live-game-engine");
+const trading = flagship("auto-trading-terminal");
+const visor = flagship("ai-visor");
+const voice = flagship("voice-studio");
+// The strip under the name: real footage and screens, each leading to its product.
+const reel: {
+  href: string;
+  name: string;
+  video?: string;
+  image?: string;
+  wide?: boolean;
+}[] = [
+  { href: `#${live.slug}`, name: live.name, video: "champion-clash" },
+  {
+    href: `#${trading.slug}`,
+    name: trading.name,
+    image: "/work/auto-trading-terminal/01-session.webp",
+    wide: true,
+  },
+  { href: `#${live.slug}`, name: live.name, video: "boss-raid" },
+  {
+    href: `#${visor.slug}`,
+    name: visor.name,
+    image: "/media/visor.webp",
+    wide: true,
+  },
+  {
+    href: `#${voice.slug}`,
+    name: voice.name,
+    image: "/work/voice-studio/01-sentences.webp",
+    wide: true,
+  },
+  { href: `#${live.slug}`, name: live.name, video: "football-showdown" },
+  {
+    href: caseHref("ops-platform"),
+    name: "Ops Platform",
+    image: "/work/ops-platform/03-org-chart.webp",
+    wide: true,
+  },
+  {
+    href: "#projects",
+    name: "Dinh Ngoc Edu",
+    image: "/work/dinh-ngoc-edu/01-landing-top.webp",
+    wide: true,
+  },
+  {
+    href: caseHref("mau-heritage-hub"),
+    name: "Mau Heritage Hub",
+    image: "/work/mau-heritage-hub/04-owner-stores.webp",
+  },
+  {
+    href: "#projects",
+    name: "Nguyễn Ngọc Anh",
+    image: "/work/ngoc-anh/01-hero.webp",
+    wide: true,
+  },
+];
+---
+
+<section class="reel-band world w-jade solid">
+  {/* A moving copy of the index below, for the mouse; keyboards and screen readers use the index. */}
+  <div class="reel" aria-hidden="true" data-reel>
+    <div class="reel-row">
+      {[false, true].map((copy) => (
+        <ul class:list={[copy && "copy"]}>
+          {reel.map((r) => (
+            <li class:list={[r.wide && "wide"]}>
+              <a href={r.href} tabindex="-1">
+                {r.video ? (
+                  <video src={`/media/games/${r.video}.mp4`} poster={`/media/games/${r.video}.webp`} width="480" height="480" muted loop playsinline preload="none" data-loop aria-hidden="true" />
+                ) : (
+                  <img src={r.image} alt="" width="640" height="400" loading="lazy" decoding="async" />
+                )}
+                <span>{r.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <div class="wrap reel-foot">
+    <button type="button" data-reel-pause data-play={t(home.resume)} data-stop={t(home.pause)}>{t(home.pause)}</button>
+  </div>
+</section>

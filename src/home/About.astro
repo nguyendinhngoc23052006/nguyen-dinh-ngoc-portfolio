@@ -1,0 +1,28 @@
+---
+// Who I am, and what I work with.
+import { cvSkills, education, languages } from "../cv/words";
+import type { Lang, T } from "../text";
+import { aboutIntro, home, traits } from "./words";
+import "./About.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = (x: T) => x[lang];
+---
+
+<section id="about" class="solid world w-paper"><div class="part wrap about">
+  <div>
+    <img src="/jade-avatar.jpg" alt={t(home.avatarAlt)} width="280" height="280" loading="lazy" class="face" />
+    <h2 class="display">{t(home.aboutHeading)}</h2>
+    <p class="lead">{t(aboutIntro)}</p>
+    {education.map((e) => <p><b>{t(e.institution)}</b>, {t(e.degree)}. {t(e.period)}.</p>)}
+    <p>{t(languages)}</p>
+    <dl class="traits">{traits.map((x) => <div><dt>{t(x.label)}</dt><dd>{t(x.note)}</dd></div>)}</dl>
+  </div>
+  <div>
+    <h3 class="sub">{t(home.stackHeading)}</h3>
+    <dl class="skills">{cvSkills.map((g) => <div><dt>{t(g.group)}</dt><dd>{g.items.join(", ")}</dd></div>)}</dl>
+  </div>
+</div></section>

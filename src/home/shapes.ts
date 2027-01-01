@@ -1,7 +1,7 @@
 // What the stone is carved into. Every shape is N points of (x, y, z, tint) in a
 // box about two units wide. Two are sampled from real models by
 // scripts/carve-shapes.mjs; the rest are drawn here.
-import baskets from "../data/trading-baskets.json";
+import baskets from "../components/trading-baskets.json";
 
 export const FULL = 48000;
 export type Shape = Float32Array;

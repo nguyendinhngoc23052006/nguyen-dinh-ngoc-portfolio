@@ -1,0 +1,31 @@
+---
+import type { Lang, T } from "../text";
+// The bar at the top: the links, the other language, and the menu on a phone.
+import { home, navLinks } from "./words";
+import "./Bar.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = (x: T) => x[lang];
+const cvHref = lang === "en" ? "/cv" : "/cv/vi";
+const other: Lang = lang === "en" ? "vi" : "en";
+const homeOf = (l: Lang) => (l === "en" ? "/" : "/vi");
+const links = navLinks.map((l) => ({
+  href: l.href === "/cv" ? cvHref : l.href,
+  label: t(l.label),
+}));
+---
+
+<header class="bar world w-jade" data-bar>
+  <nav class="wrap" aria-label={t(home.mainNav)}>
+    <a href={homeOf(lang)} class="mark">Jade</a>
+    <div class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</div>
+    <a href={homeOf(other)} hreflang={other} lang={other} data-switch>{t(home.otherLanguage)}</a>
+    <button type="button" class="menu-btn" popovertarget="menu">{t(home.menu)}</button>
+  </nav>
+  <div id="menu" popover class="menu world w-jade" data-menu>
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </div>
+</header>

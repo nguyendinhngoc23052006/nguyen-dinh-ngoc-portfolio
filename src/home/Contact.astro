@@ -1,0 +1,29 @@
+---
+// How to reach me, with the stone back for the last screen.
+import { availability } from "../cv/words";
+import type { Lang, T } from "../text";
+import { contactInfo, home } from "./words";
+import "./Contact.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = (x: T) => x[lang];
+---
+
+<footer id="contact" class="scene contact world w-jade" data-shape="stone" data-world="jade">
+  <div class="scene-in wrap">
+    <div class="scene-say">
+      <h2 class="display" data-words>{t(home.contactHeading)}</h2>
+      <p class="scene-text">{t(availability)}</p>
+      <a class="mail" href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
+      <ul>
+        {contactInfo.phone && <li>{t(home.phone)} <a href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}>{contactInfo.phone}</a></li>}
+        <li><a href={contactInfo.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li>CV <a href="/cv" hreflang="en" lang="en">English</a> / <a href="/cv/vi" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+      </ul>
+      <p class="colophon">&copy; {new Date().getFullYear()} {t(home.footer)}</p>
+    </div>
+  </div>
+</footer>

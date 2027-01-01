@@ -1,23 +1,22 @@
 ---
 // One page per product: /work/<slug> in English, /work/<slug>/vi in
 // Vietnamese. The systems I built at work come from the case studies the CV
-// prints; the ones I built for myself come from flagships.ts.
+// prints; the ones I built for myself come from the same folder.
 
-import CaseStudyBody from "../../components/CaseStudyBody.astro";
 import GameWall from "../../components/GameWall.astro";
 import Head from "../../components/Head.astro";
 import SlideDeck from "../../components/SlideDeck.astro";
 import TradingChart from "../../components/TradingChart.astro";
 import VisorModel from "../../components/VisorModel.astro";
 import VoiceSamples from "../../components/VoiceSamples.astro";
-import { type CaseStudy, caseStudies } from "../../data/case-studies";
-import { type Flagship, flagships } from "../../data/flagships";
-import { SITE_URL } from "../../data/home";
-import { decks } from "../../data/slides";
-import type { Lang, T } from "../../data/text";
+import { SITE_URL } from "../../home/words";
+import { caseStudies, decks, flagships } from "../../products";
+import type { CaseStudy, Flagship } from "../../products/types";
+import type { Lang, T } from "../../text";
+import CaseStudyBody from "../../work/CaseStudyBody.astro";
 import "../../styles/globals.css";
 import "../../styles/worlds.css";
-import "../../styles/work.css";
+import "../../work/work.css";
 
 export function getStaticPaths() {
   return [

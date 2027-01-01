@@ -1,5 +1,5 @@
 // The home page's own words, its menu, and the owner's contact details.
-import type { T } from "./text";
+import type { T } from "../text";
 
 export const SITE_URL = "https://nguyendinhngoc.dev";
 
