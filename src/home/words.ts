@@ -4,8 +4,8 @@ import type { T } from "../text";
 export const SITE_URL = "https://nguyendinhngoc.dev";
 
 export const aboutIntro: T = {
-  en: "I study international economics at Foreign Trade University and taught myself engineering by needing things that did not exist. I ran the stores before I wrote their software, learned labour law before I calculated anyone's pay, and learned optics before I placed a lens. I direct AI agents as my engineering team; the design, the hard decisions and the final check are mine.",
-  vi: "Tôi học Kinh tế quốc tế tại Đại học Ngoại thương và tự học kỹ thuật vì cần những thứ chưa ai làm sẵn. Tôi quản lý cửa hàng trước khi viết phần mềm cho cửa hàng, tìm hiểu pháp luật lao động trước khi tính lương cho người khác, và học quang học trước khi đặt một thấu kính. Tôi điều phối các AI agent như đội ngũ kỹ sư của mình; thiết kế, quyết định khó và khâu kiểm tra cuối cùng là của tôi.",
+  en: "I study international economics at Foreign Trade University and taught myself engineering by needing things that did not exist. I learned labour law before I calculated anyone's pay, and optics before I placed a lens. I direct AI agents as my engineering team; the design, the hard decisions and the final check are mine.",
+  vi: "Tôi học Kinh tế quốc tế tại Đại học Ngoại thương và tự học kỹ thuật vì cần những thứ chưa ai làm sẵn. Tôi tìm hiểu pháp luật lao động trước khi tính lương cho người khác, và học quang học trước khi đặt một thấu kính. Tôi điều phối các AI agent như đội ngũ kỹ sư của mình; thiết kế, quyết định khó và khâu kiểm tra cuối cùng là của tôi.",
 };
 
 // Traits shown on the site's About section.
@@ -79,30 +79,16 @@ export const home = {
   name: { en: "Nguyen Dinh Ngoc", vi: "Nguyễn Đình Ngọc" },
   role: { en: "Full-stack Developer", vi: "Lập trình viên Full-stack" },
   claim: {
-    en: "{n} products. One developer, end to end.",
-    vi: "{n} sản phẩm. Một người làm, từ đầu đến cuối.",
+    en: "I ran the stores before I wrote their software.",
+    vi: "Tôi từng quản lý cửa hàng, rồi mới viết phần mềm cho chính những cửa hàng đó.",
   },
   heroText: {
-    en: "Business systems, desktop apps, AI, games and hardware. I design it, build it, test it and ship it myself.",
-    vi: "Hệ thống doanh nghiệp, ứng dụng máy tính, AI, game và phần cứng. Tôi tự thiết kế, xây dựng, kiểm thử và phát hành.",
+    en: "That is still how I work: learn the job first, then build for it. So far that is {n} products, all made on my own, from the payroll of a store chain to a trading bot running on my PC.",
+    vi: "Đến giờ tôi vẫn làm như vậy: hiểu công việc trước, rồi mới làm công cụ cho nó. Tới nay là {n} sản phẩm, đều do tôi tự làm, từ bảng lương của một chuỗi cửa hàng đến con bot giao dịch đang chạy trên máy tính của tôi.",
   },
-  kicker: {
-    en: "Portfolio · Hanoi, Vietnam",
-    vi: "Portfolio · Hà Nội, Việt Nam",
-  },
-  ranCompanies: {
-    en: "systems ran real companies",
-    vi: "hệ thống đã vận hành tại doanh nghiệp",
-  },
-  builtMyself: {
-    en: "products built for myself",
-    vi: "sản phẩm tự xây dựng",
-  },
-  remote: { en: "Open to remote work", vi: "Sẵn sàng làm việc từ xa" },
-  scroll: { en: "Scroll", vi: "Cuộn xuống" },
-  ngoc: {
-    en: "Ngọc is Vietnamese for jade.",
-    vi: "Ngọc, trong tiếng Anh là Jade.",
+  where: {
+    en: "Based in Hanoi, open to remote work.",
+    vi: "Sống tại Hà Nội, sẵn sàng làm việc từ xa.",
   },
   otherLanguage: { en: "Tiếng Việt", vi: "English" },
   menu: { en: "Menu", vi: "Danh mục" },
@@ -123,17 +109,19 @@ export const home = {
   },
   ownHeading: { en: "Built for myself", vi: "Xây dựng cho chính tôi" },
   ownIntro: {
-    en: "Nobody asked for these. I wanted them to exist, so I made them, alone and end to end.",
-    vi: "Không ai yêu cầu. Tôi muốn chúng tồn tại nên đã tự làm, một mình, từ đầu đến cuối.",
+    en: "Things I wanted and could not buy. Some run every day, some are still on the bench, and each one says which.",
+    vi: "Những thứ tôi muốn có mà không mua được. Có cái chạy hằng ngày, có cái vẫn đang làm dở, và cái nào cũng ghi rõ đang ở giai đoạn nào.",
   },
-  indexName: { en: "Index", vi: "Danh mục" },
-  methodName: { en: "How I work", vi: "Cách làm việc" },
-  aboutName: { en: "About", vi: "Giới thiệu" },
-  atWork: { en: "Built at work", vi: "Xây dựng cho công việc" },
   readCase: { en: "Read the case study", vi: "Đọc chi tiết" },
-  fullStory: { en: "The full story", vi: "Xem toàn bộ câu chuyện" },
+  fullStory: {
+    en: "How it works",
+    vi: "Cách nó hoạt động",
+  },
   howGotThere: { en: "How it got there", vi: "Hành trình đi đến kết quả" },
-  honest: { en: "To be clear", vi: "Nói rõ thêm" },
+  honest: {
+    en: "Caveat",
+    vi: "Lưu ý",
+  },
   line: {
     en: "Never crosses this line",
     vi: "Không bao giờ vượt qua ranh giới này",
@@ -166,12 +154,12 @@ export const home = {
   deckLabel: { en: "{title} screens", vi: "Màn hình {title}" },
   closeDeck: { en: "Close {title} screens", vi: "Đóng màn hình {title}" },
   methodHeading: {
-    en: "AI agents build. Gates decide what ships.",
-    vi: "AI agent xây dựng. Các bước kiểm soát quyết định điều gì được phát hành.",
+    en: "How one person ships this much",
+    vi: "Một người làm sao làm được chừng này",
   },
   methodIntro: {
-    en: "This is how one person ships this much without shipping junk: the agents are never simply trusted.",
-    vi: "Đây là cách một người làm được nhiều sản phẩm mà vẫn giữ chất lượng: không bao giờ chỉ dựa vào việc tin agent.",
+    en: "AI agents write most of the code. I write the spec they follow, and nothing ships until I have reviewed and tested it myself.",
+    vi: "Phần lớn mã do AI agent viết. Tôi viết đặc tả để chúng làm theo, và không có gì được phát hành trước khi tôi tự rà soát và kiểm thử.",
   },
   verifyHeading: {
     en: "How I know the agent did what it says",
@@ -188,8 +176,8 @@ export const home = {
   },
   stackHeading: { en: "What I work with", vi: "Công nghệ tôi sử dụng" },
   contactHeading: {
-    en: "Have something hard to build?",
-    vi: "Bạn có bài toán khó cần giải?",
+    en: "Hiring, or have a project? Call or write.",
+    vi: "Bạn đang tuyển người hay có dự án? Gọi hoặc nhắn cho tôi.",
   },
   phone: { en: "Phone", vi: "Điện thoại" },
   footer: {

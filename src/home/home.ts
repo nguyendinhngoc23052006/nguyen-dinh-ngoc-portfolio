@@ -1,29 +1,6 @@
 // The home page's moving parts that are not the stone itself.
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Headlines arrive word by word. The text stays whole for screen readers.
-for (const h of document.querySelectorAll<HTMLElement>("[data-words]")) {
-  if (still) break;
-  const text = h.textContent?.trim() ?? "";
-  h.setAttribute("aria-label", text);
-  h.replaceChildren(
-    ...text.split(/\s+/).flatMap((w, i) => {
-      const outer = document.createElement("span");
-      const inner = document.createElement("span");
-      outer.className = "w";
-      outer.setAttribute("aria-hidden", "true");
-      inner.textContent = w;
-      inner.style.setProperty("--d", `${i * 55}ms`);
-      outer.append(inner);
-      return [outer, document.createTextNode(" ")];
-    }),
-  );
-  new IntersectionObserver(
-    ([e]) => h.classList.toggle("in", e.isIntersecting),
-    { threshold: 0.2 },
-  ).observe(h);
-}
-
 // Clips play only while they are on screen, and not once the reader has
 // paused them. With reduced motion they start paused.
 let paused = still;
@@ -88,48 +65,9 @@ window.addEventListener(
 );
 dress();
 
-// A screen leans toward the pointer.
-if (!still)
-  for (const box of document.querySelectorAll<HTMLElement>("[data-tilt]"))
-    box.addEventListener("pointermove", (e) => {
-      const r = box.getBoundingClientRect();
-      box.style.setProperty(
-        "--rx",
-        `${((e.clientY - r.top) / r.height - 0.5) * -7}deg`,
-      );
-      box.style.setProperty(
-        "--ry",
-        `${((e.clientX - r.left) / r.width - 0.5) * 9}deg`,
-      );
-    });
-
 // The stone is heavy, so the words come first and it follows.
 const canvas = document.querySelector<HTMLCanvasElement>("#stone");
 if (canvas)
   requestAnimationFrame(() => {
     import("./stone").then((m) => m.start(canvas)).catch(() => canvas.remove());
   });
-
-// The chapter readout: the number and name of the section in the middle of the screen.
-const rail = document.querySelector<HTMLElement>("[data-rail]");
-const chapters = [...document.querySelectorAll<HTMLElement>("[data-name]")];
-if (rail && chapters.length) {
-  const num = rail.querySelector<HTMLElement>("[data-rail-num]");
-  const name = rail.querySelector<HTMLElement>("[data-rail-name]");
-  const total = String(chapters.length).padStart(2, "0");
-  const at = new IntersectionObserver(
-    (es) => {
-      for (const e of es) {
-        if (!e.isIntersecting) continue;
-        const i = chapters.indexOf(e.target as HTMLElement);
-        if (num)
-          num.textContent = `${String(i + 1).padStart(2, "0")} / ${total}`;
-        if (name) name.textContent = chapters[i].dataset.name ?? "";
-        // The opening screen has its own readout along the bottom.
-        rail.classList.toggle("first", i === 0);
-      }
-    },
-    { rootMargin: "-50% 0px -50% 0px" },
-  );
-  for (const c of chapters) at.observe(c);
-}
