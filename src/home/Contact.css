@@ -20,7 +20,6 @@
   letter-spacing: -0.02em;
   color: var(--hot);
   border-bottom: 1px solid var(--edge);
-  text-shadow: 0 0 2rem color-mix(in oklab, var(--hot) 50%, transparent);
   overflow-wrap: anywhere;
 }
 .mail:hover {
@@ -46,9 +45,7 @@
 }
 .colophon {
   margin-top: 3.5rem;
-  font-family: "JetBrains Mono", monospace;
   font-size: 0.75rem;
-  letter-spacing: 0.04em;
   color: var(--soft);
 }
 @media (max-width: 760px), (max-aspect-ratio: 1.05) {

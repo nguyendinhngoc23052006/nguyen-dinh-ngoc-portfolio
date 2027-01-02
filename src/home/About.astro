@@ -12,7 +12,7 @@ const { lang } = Astro.props;
 const t = (x: T) => x[lang];
 ---
 
-<section id="about" class="solid world w-paper" data-name={t(home.aboutName)}><div class="part wrap about">
+<section id="about" class="solid world w-paper"><div class="part wrap about">
   <div>
     <img src="/jade-avatar.jpg" alt={t(home.avatarAlt)} width="280" height="280" loading="lazy" class="face" />
     <h2 class="display">{t(home.aboutHeading)}</h2>

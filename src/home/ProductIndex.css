@@ -32,8 +32,7 @@
     background-color 0.2s;
 }
 .index a::before {
-  content: counter(row, decimal-leading-zero);
-  font-family: "JetBrains Mono", monospace;
+  content: counter(row);
   font-size: 0.75rem;
   padding-top: 0.2rem;
   color: var(--soft);
@@ -41,11 +40,7 @@
 .index a:hover {
   text-decoration: none;
   padding-inline: 1rem;
-  background: linear-gradient(
-    90deg,
-    color-mix(in oklab, var(--hot) 14%, transparent),
-    transparent
-  );
+  background: var(--panel);
 }
 .index a:hover::before,
 .index a:hover b {

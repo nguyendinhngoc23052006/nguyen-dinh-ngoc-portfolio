@@ -10,22 +10,15 @@ interface Props {
   name?: string;
   text: string;
   more?: { href: string; label: string };
-  /** Its place among the products, shown as 01, 02… */
-  index?: number;
-  /** Running right now: its dot beats. */
-  live?: boolean;
 }
-const { id, shape, world, status, title, name, text, more, index, live } =
-  Astro.props;
-const num = index === undefined ? "" : String(index).padStart(2, "0");
+const { id, shape, world, status, title, name, text, more } = Astro.props;
 ---
 
-<section id={id} class={`scene world w-${world}`} data-shape={shape} data-world={world} data-name={name ?? title}>
+<section id={id} class={`scene world w-${world}`} data-shape={shape} data-world={world}>
   <div class="scene-in wrap">
     <div class="scene-say">
-      {name && <p class="scene-tag label">{num && <span class="num">{num}</span>}<b>{name}</b></p>}
-      {status && <p class="pill"><span class:list={["dot", live && "live"]} />{status}</p>}
-      <h2 class="display" data-words>{title}</h2>
+      {name && <p class="scene-tag"><b>{name}</b>{status && <span>{status}</span>}</p>}
+      <h2 class="display">{title}</h2>
       <p class="scene-text">{text}</p>
       <slot />
       {more && <a class="btn btn-hot" href={more.href} aria-label={name ? `${more.label}: ${name}` : undefined}>{more.label}</a>}

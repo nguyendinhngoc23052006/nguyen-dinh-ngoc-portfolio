@@ -13,7 +13,6 @@
      gets its own without a second list of colours. */
   --panel: color-mix(in oklab, var(--bg) 92%, white);
   --line: color-mix(in oklab, var(--bg) 84%, white);
-  --glass: color-mix(in oklab, var(--hot) 7%, rgb(255 255 255 / 0.03));
   --edge: color-mix(in oklab, var(--hot) 34%, rgb(255 255 255 / 0.08));
   --background: var(--bg);
   --foreground: var(--fg);
@@ -115,102 +114,39 @@
   line-height: 1.02;
   text-wrap: balance;
 }
-/* Small instrument text: names, states, figures' units. */
+/* Small supporting text: a product's state, a figure's unit. */
 .label {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--soft);
-}
-/* The product's light in a word or a figure. */
-.lit {
-  background: linear-gradient(100deg, var(--fg) 10%, var(--hot) 95%);
-  background-clip: text;
-  color: transparent;
-}
-.dot {
-  display: inline-block;
-  width: 0.4375rem;
-  height: 0.4375rem;
-  border-radius: 50%;
-  background: var(--hot);
-  box-shadow: 0 0 0.75rem var(--hot);
-  flex: none;
-}
-.dot.live {
-  animation: beat 2.2s ease-in-out infinite;
-}
-@keyframes beat {
-  50% {
-    box-shadow:
-      0 0 0 0.4rem color-mix(in oklab, var(--hot) 0%, transparent),
-      0 0 1.25rem var(--hot);
-    opacity: 0.55;
-  }
 }
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  min-height: 3rem;
-  padding: 0.5rem 1.375rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.03);
-  backdrop-filter: blur(10px);
-  font-weight: 500;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.375rem;
+  font-weight: 600;
   font-size: 0.9375rem;
   transition:
-    background-color 0.3s,
-    border-color 0.3s,
-    box-shadow 0.3s,
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.btn::after {
-  content: "→";
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color 0.2s,
+    border-color 0.2s;
 }
 .btn:hover {
   text-decoration: none;
-  border-color: var(--hot);
-  background: color-mix(in oklab, var(--hot) 10%, transparent);
-}
-.btn:hover::after {
-  transform: translateX(0.25rem);
+  border-color: var(--fg);
 }
 .btn-hot {
   background: var(--hot);
   color: var(--on-hot);
   border-color: var(--hot);
-  font-weight: 600;
-  box-shadow: 0 0 2rem color-mix(in oklab, var(--hot) 40%, transparent);
 }
 .btn-hot:hover {
-  background: var(--hot);
-  box-shadow: 0 0 3.25rem color-mix(in oklab, var(--hot) 65%, transparent);
-  transform: translateY(-1px);
-}
-/* A frosted panel lit from its top edge by the product's colour. */
-.glass {
-  background:
-    radial-gradient(
-      120% 80% at 50% -20%,
-      color-mix(in oklab, var(--hot) 14%, transparent),
-      transparent 60%
-    ),
-    var(--glass);
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  border-color: var(--hot);
+  background: color-mix(in oklab, var(--hot) 85%, white);
 }
 .world :focus-visible {
   outline: 2px solid var(--hot);
   outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .dot.live {
-    animation: none;
-  }
 }
