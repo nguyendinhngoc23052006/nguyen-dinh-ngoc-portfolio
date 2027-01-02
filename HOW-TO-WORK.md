@@ -32,6 +32,7 @@ Then tell the owner in a few plain lines: where it stands, what you found, and w
 - How could this go wrong? Follow it from your first edit to someone using it a year from now. What if a step fails, stops halfway, runs twice, or is done by the wrong person? What already broke here?
 - Which few things must never break in this project? That is its floor. You set it, hold it with real tests, and move it as the project grows.
 - Is it simple, cheap to run, fast, reliable, secure, precise, able to grow, easy to configure and extend, and easy to find and understand? Aim for all of them together. Where two pull apart, say which you chose and why. Leave room for later without building it early.
+- Build every choice to hold for billions of users and any number of people building it at once. Never size it by who uses or builds it today.
 - Does each file, check, rule or package I am adding earn its place? If nobody would miss it, leave it out. If something already here does not earn its place, remove it.
 
 ## While you work
