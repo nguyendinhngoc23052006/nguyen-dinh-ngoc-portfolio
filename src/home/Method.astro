@@ -12,7 +12,7 @@ const { lang } = Astro.props;
 const t = (x: T) => x[lang];
 ---
 
-<section id="method" class="solid world w-paper" data-name={t(home.methodName)}><div class="part wrap">
+<section id="method" class="solid world w-paper"><div class="part wrap">
   <h2 class="display">{t(home.methodHeading)}</h2>
   <p class="lead">{t(home.methodIntro)}</p>
   <ol class="steps">{howIWork.map((h) => <li><h3>{t(h.label)}</h3><p>{t(h.text)}</p></li>)}</ol>
