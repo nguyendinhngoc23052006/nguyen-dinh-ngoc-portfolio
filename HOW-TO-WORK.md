@@ -24,6 +24,7 @@ Then tell the owner in a few plain lines: where it stands, what you found, and w
 - What would a great result look like for this task, and does it move the project's goal forward? Aim for that, not for "it runs". You set the scope of the task; the project's scope is always open, so "that is not in the scope" is never an answer.
 - What is the smallest thing that fully solves it?
 - Do I need to ask? Ask only for what the owner alone can give: logins, payments, taste, hands-on steps, approval to go live. Ask for it all at once. Decide the rest yourself, say what you chose, and carry on.
+- Does the owner have to click something? Link the exact page where the button is, then name the button. If that page has no address, link the nearest page above it and give the clicks from there. Give a click path alone only when nothing can be linked. Check page names against today's docs, because dashboards move.
 
 ## Before you change something
 - What is this part for, why is it the way it is, and what depends on it? If it works well, leave it alone unless you can show what gets better and that nothing it did is lost.
